@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Matteo's Game of Football</title>
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html, body, #root { height: 100%; }
+@media (min-width: 768px) {
+  #root { zoom: 1.4; }
+}
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script src="/p/_vendor/react.production.min.js" crossorigin></script>
+<script src="/p/_vendor/react-dom.production.min.js" crossorigin></script>
+<script>
+// jsx/jsxs signature: (type, props, key) — children inside props.children
+// createElement signature: (type, props, ...children) — children as extra args
+window.require = function(mod) {
+  if (mod === 'react') return React;
+  if (mod === 'react-dom') return ReactDOM;
+  if (mod === 'react/jsx-runtime') {
+    function jsxShim(type, props, key) {
+      var newProps = {};
+      var children;
+      for (var k in props) {
+        if (k === 'children') children = props[k];
+        else newProps[k] = props[k];
+      }
+      if (key !== undefined) newProps.key = key;
+      if (Array.isArray(children)) return React.createElement.apply(null, [type, newProps].concat(children));
+      if (children !== undefined) return React.createElement(type, newProps, children);
+      return React.createElement(type, newProps);
+    }
+    return { jsx: jsxShim, jsxs: jsxShim, Fragment: React.Fragment };
+  }
+  throw new Error('Module not found: ' + mod);
+};
+</script>
+<script src="app.js"></script>
+<script>
+var App = FootballModule.default || FootballModule.App || FootballModule;
+ReactDOM.createRoot(document.getElementById('root')).render(React.createElement(App));
+</script>
+</body>
+</html>

@@ -1,0 +1,55 @@
+/* Karla draws the ordinal indicators (º ª) like a plain "o"; use a two-glyph IBM Plex Mono subset for them. */
+@font-face {
+  font-family: 'Ordinal Mono';
+  src: url(/fonts/ordinal-mono-400.woff2) format('woff2');
+  unicode-range: U+AA, U+BA;
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Ordinal Mono';
+  src: url(/fonts/ordinal-mono-700.woff2) format('woff2');
+  unicode-range: U+AA, U+BA;
+  font-weight: 700;
+  font-display: swap;
+}
+
+/* Styles for pages added after the migration, plus the ordinal font. The old site utility CSS is in site.css. */
+.notfound-page {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: calc(var(--header-h, 64px) + 3rem) 1.25rem 4rem;
+  background: var(--color-paper, #fdf6e3);
+  color: var(--color-ink, #16110e);
+}
+
+.notfound-card {
+  width: 100%;
+  max-width: 26rem;
+  padding: 2rem;
+  background: #fff;
+  border: 2.5px solid var(--color-ink, #16110e);
+  border-radius: var(--radius-organic-lg, 24px);
+  box-shadow: 0 6px 0 var(--color-ink, #16110e);
+}
+
+.notfound-title {
+  font-family: var(--font-display, serif);
+  font-size: 2rem;
+  line-height: 1.1;
+  margin: 0 0 0.5rem;
+}
+
+.notfound-intro {
+  margin: 0 0 1.25rem;
+  color: var(--color-ink-2, #4a3f37);
+}
+
+.notfound-back {
+  display: inline-block;
+  margin-top: 1.25rem;
+  font-size: 0.9rem;
+  text-decoration: underline;
+}

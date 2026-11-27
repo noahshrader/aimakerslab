@@ -1,0 +1,2716 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Trapped in a Computer</title>
+<link rel="stylesheet" href="/p/_vendor/fonts/orbitron.css">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; cursor: none; }
+
+  :root {
+    --bg: #1a1f2e;
+    --taskbar: #0d1117;
+    --glass: rgba(255,255,255,0.07);
+    --glass-border: rgba(255,255,255,0.12);
+    --accent: #4fc3f7;
+    --text: #e8eaf0;
+    --icon-bg: rgba(255,255,255,0.08);
+    --chain: #8a7a5a;
+    --chain-dark: #5a4f38;
+    --lock-gold: #f0c040;
+  }
+
+  body {
+    font-family: 'Segoe UI', sans-serif;
+    background: var(--bg);
+    width: 100vw; height: 100vh;
+    overflow: hidden;
+    position: relative;
+  }
+
+  /* Custom cursor */
+  #cursor {
+    position: fixed;
+    width: 24px; height: 36px;
+    pointer-events: none;
+    z-index: 9999;
+    transform: translate(-4px, -2px);
+    filter: drop-shadow(0 2px 4px rgba(0,0,0,0.5));
+    transition: transform 0.05s;
+  }
+
+  /* Wallpaper - Moon surface */
+  #wallpaper {
+    position: absolute; inset: 0;
+    background: #000000;
+    z-index: 0;
+    overflow: hidden;
+  }
+
+  #wallpaper::before {
+    content: '';
+    position: absolute; inset: 0;
+    background:
+      radial-gradient(1px 1px at 5% 8%, #fff 100%, transparent),
+      radial-gradient(1.5px 1.5px at 12% 3%, #fff 100%, transparent),
+      radial-gradient(1px 1px at 18% 12%, #fff 100%, transparent),
+      radial-gradient(2px 2px at 25% 6%, #fff 100%, transparent),
+      radial-gradient(1px 1px at 32% 15%, #fff 100%, transparent),
+      radial-gradient(1px 1px at 38% 4%, #fff 100%, transparent),
+      radial-gradient(1.5px 1.5px at 44% 20%, #fff 100%, transparent),
+      radial-gradient(1px 1px at 50% 9%, #fff 100%, transparent),
+      radial-gradient(1px 1px at 57% 3%, #fff 100%, transparent),
+      radial-gradient(2px 2px at 63% 16%, #fff 100%, transparent),
+      radial-gradient(1px 1px at 69% 7%, #fff 100%, transparent),
+      radial-gradient(1px 1px at 75% 22%, #fff 100%, transparent),
+      radial-gradient(1.5px 1.5px at 81% 5%, #fff 100%, transparent),
+      radial-gradient(1px 1px at 87% 13%, #fff 100%, transparent),
+      radial-gradient(1px 1px at 93% 8%, #fff 100%, transparent),
+      radial-gradient(1px 1px at 98% 18%, #fff 100%, transparent),
+      radial-gradient(1px 1px at 8% 25%, #fff 100%, transparent),
+      radial-gradient(1px 1px at 22% 30%, #fff 100%, transparent),
+      radial-gradient(1.5px 1.5px at 36% 28%, #fff 100%, transparent),
+      radial-gradient(1px 1px at 48% 35%, #fff 100%, transparent),
+      radial-gradient(1px 1px at 60% 24%, #fff 100%, transparent),
+      radial-gradient(1px 1px at 74% 32%, #fff 100%, transparent),
+      radial-gradient(1px 1px at 88% 27%, #fff 100%, transparent),
+      radial-gradient(1px 1px at 15% 42%, #fff 100%, transparent),
+      radial-gradient(1px 1px at 42% 44%, #fff 100%, transparent),
+      radial-gradient(1px 1px at 66% 40%, #fff 100%, transparent),
+      radial-gradient(1px 1px at 90% 45%, #fff 100%, transparent);
+    z-index: 1;
+  }
+
+  #wallpaper::after {
+    display: none;
+  }
+
+  /* Desktop icons area */
+  #desktop {
+    position: absolute;
+    top: 20px; left: 20px; right: 20px;
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    gap: 0;
+    z-index: 10;
+  }
+
+  .col {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    align-items: center;
+  }
+
+  #desktop-topright {
+    position: absolute;
+    top: 20px; right: 20px;
+    display: grid;
+    grid-template-columns: repeat(2, 110px);
+    gap: 24px;
+    z-index: 10;
+  }
+
+  .app-icon {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    padding: 14px 10px;
+    border-radius: 14px;
+    border: 1px solid transparent;
+    transition: background 0.2s, border-color 0.2s;
+    user-select: none;
+  }
+
+  .app-icon:hover {
+    background: var(--glass);
+    border-color: var(--glass-border);
+  }
+
+  .app-icon .icon-img {
+    width: 88px; height: 88px;
+    border-radius: 18px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 50px;
+    box-shadow: 0 6px 16px rgba(0,0,0,0.5);
+  }
+
+  .app-icon .icon-label {
+    font-size: 13px;
+    color: var(--text);
+    text-align: center;
+    text-shadow: 0 1px 4px rgba(0,0,0,0.8);
+    font-weight: 600;
+    line-height: 1.2;
+  }
+
+  /* App icon colors */
+  .icon-minesweeper { background: linear-gradient(135deg, #2e7d32, #66bb6a); }
+  .icon-word        { background: linear-gradient(135deg, #1565c0, #42a5f5); }
+  .icon-paint       { background: linear-gradient(135deg, #6a1b9a, #ce93d8); }
+  .icon-excel       { background: linear-gradient(135deg, #1b5e20, #a5d6a7); }
+  .icon-video       { background: linear-gradient(135deg, #b71c1c, #ef9a9a); }
+  .icon-roblox      { background: linear-gradient(135deg, #1a1a1a, #e53935); }
+
+  /* Taskbar */
+  #taskbar {
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 48px;
+    background: rgba(10, 14, 22, 0.92);
+    backdrop-filter: blur(20px);
+    border-top: 1px solid rgba(255,255,255,0.08);
+    display: flex;
+    align-items: center;
+    padding: 0 12px;
+    z-index: 100;
+    gap: 8px;
+  }
+
+  /* Start button area */
+  #start-btn {
+    width: 36px; height: 36px;
+    background: var(--glass);
+    border: 1px solid var(--glass-border);
+    border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 20px;
+    transition: background 0.2s;
+  }
+  #start-btn:hover { background: rgba(255,255,255,0.15); }
+
+  #taskbar-spacer { flex: 1; }
+
+  /* Clock */
+  #clock {
+    font-size: 12px;
+    color: rgba(255,255,255,0.7);
+    text-align: right;
+    line-height: 1.4;
+    padding-right: 8px;
+    font-family: 'Segoe UI', sans-serif;
+  }
+
+  /* SHUTDOWN BUTTON with chains - now in taskbar */
+  #shutdown-area {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    width: 36px; height: 36px;
+  }
+
+  #shutdown-btn {
+    width: 32px; height: 32px;
+    background: linear-gradient(135deg, #1a2a3a, #2a3a4a);
+    border: 2px solid rgba(79,195,247,0.3);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    position: relative;
+    box-shadow: 0 0 20px rgba(79,195,247,0.1), inset 0 1px 0 rgba(255,255,255,0.1);
+    transition: box-shadow 0.2s;
+    z-index: 1;
+  }
+
+  #shutdown-btn:hover {
+    box-shadow: 0 0 30px rgba(79,195,247,0.2), inset 0 1px 0 rgba(255,255,255,0.1);
+  }
+
+  #shutdown-btn svg.power-icon {
+    width: 18px; height: 18px;
+    stroke: rgba(79,195,247,0.5);
+    fill: none;
+    stroke-width: 2.5;
+    stroke-linecap: round;
+  }
+
+  #shutdown-label { display: none; }
+
+  /* Chain SVG overlay over shutdown */
+  #chain-overlay {
+    position: absolute;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    width: 60px; height: 60px;
+    pointer-events: none;
+    z-index: 300;
+  }
+
+  /* Shake animation */
+  @keyframes shake {
+    0%   { transform: translate(0,0) rotate(0deg); }
+    10%  { transform: translate(-8px, -4px) rotate(-1deg); }
+    20%  { transform: translate(8px, 4px) rotate(1deg); }
+    30%  { transform: translate(-10px, 2px) rotate(-1.5deg); }
+    40%  { transform: translate(10px, -2px) rotate(1.5deg); }
+    50%  { transform: translate(-6px, 6px) rotate(-1deg); }
+    60%  { transform: translate(6px, -6px) rotate(1deg); }
+    70%  { transform: translate(-8px, 4px) rotate(-0.5deg); }
+    80%  { transform: translate(8px, -4px) rotate(0.5deg); }
+    90%  { transform: translate(-4px, 2px) rotate(0); }
+    100% { transform: translate(0,0) rotate(0deg); }
+  }
+
+  body.shaking {
+    animation: shake 0.5s ease-in-out;
+  }
+
+  /* Red flash */
+  #flash {
+    position: fixed; inset: 0;
+    background: rgba(200,0,0,0.25);
+    pointer-events: none;
+    opacity: 0;
+    z-index: 9000;
+    transition: opacity 0.1s;
+  }
+  #flash.active { opacity: 1; }
+
+  /* LOCKED tooltip */
+  #locked-msg {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%) scale(0.8);
+    background: rgba(10,14,22,0.95);
+    border: 1px solid rgba(200,50,50,0.6);
+    border-radius: 12px;
+    padding: 16px 28px;
+    color: #ff6b6b;
+    font-size: 15px;
+    font-weight: 600;
+    text-align: center;
+    opacity: 0;
+    pointer-events: none;
+    z-index: 8000;
+    transition: opacity 0.15s, transform 0.15s;
+    box-shadow: 0 0 30px rgba(200,50,50,0.3);
+  }
+  #locked-msg.show {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1);
+  }
+
+  /* ===== APP WINDOW ===== */
+  .app-window {
+    position: fixed;
+    top: 60px; left: 50%;
+    transform: translateX(-50%);
+    width: 480px;
+    background: #1e2233;
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 10px;
+    box-shadow: 0 24px 64px rgba(0,0,0,0.8);
+    z-index: 500;
+    display: none;
+    flex-direction: column;
+    overflow: hidden;
+    user-select: none;
+  }
+  .app-window.open { display: flex; }
+
+  .win-titlebar {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 12px;
+    background: #161b27;
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+    cursor: move;
+  }
+  .win-dots { display:flex; gap:6px; }
+  .win-dot {
+    width:12px; height:12px; border-radius:50%;
+  }
+  .win-dot.close { background:#ff5f57; }
+  .win-dot.min   { background:#febc2e; }
+  .win-dot.max   { background:#28c840; }
+  .win-title {
+    flex:1; text-align:center; font-size:12px;
+    color:rgba(255,255,255,0.5); letter-spacing:1px;
+  }
+
+  /* Minesweeper specific */
+  #minesweeper-window { top: 50px; width: 420px; }
+
+  #ms-header {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 10px 16px;
+    background: #c0c0c0;
+    border-bottom: 3px solid #808080;
+    font-family: 'Courier New', monospace;
+  }
+  #ms-mine-count, #ms-timer {
+    background: #000; color: #f00;
+    font-size: 22px; font-weight: bold;
+    padding: 2px 6px; min-width: 50px;
+    text-align: center; letter-spacing: 2px;
+  }
+  #ms-face-btn {
+    font-size: 24px; cursor: none;
+    background: #c0c0c0;
+    border: 3px outset #fff;
+    padding: 2px 6px; border-radius: 2px;
+  }
+
+  #ms-grid-container {
+    background: #c0c0c0;
+    padding: 8px;
+    border: 4px inset #808080;
+  }
+  #ms-grid {
+    display: grid;
+    grid-template-columns: repeat(9, 34px);
+    grid-template-rows: repeat(9, 34px);
+    gap: 2px;
+  }
+  .ms-cell {
+    width:34px; height:34px;
+    background: #c0c0c0;
+    border: 3px outset #fff;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 15px; font-weight: bold;
+    font-family: 'Courier New', monospace;
+    cursor: none;
+    position: relative;
+  }
+  .ms-cell.revealed {
+    border: 1px solid #808080;
+    background: #c8c8c8;
+  }
+  .ms-cell.flagged { background:#c0c0c0; }
+  .ms-cell.mine-explode { background:#ff4444; }
+
+  /* Draggable flag */
+  #drag-flag {
+    position: fixed;
+    font-size: 64px;
+    cursor: none;
+    z-index: 9990;
+    pointer-events: none;
+    display: none;
+    filter: drop-shadow(0 4px 8px rgba(0,0,0,0.8));
+    transition: transform 0.1s;
+  }
+
+  /* Flag hole on moon */
+  #flag-hole {
+    position: fixed;
+    bottom: 90px; left: 50%;
+    transform: translateX(-50%);
+    width: 48px; height: 24px;
+    border-radius: 50%;
+    background: radial-gradient(ellipse, #1a0e00 60%, #3a2a10 100%);
+    border: 2px solid #6a5a30;
+    z-index: 250;
+    pointer-events: none;
+    box-shadow: inset 0 4px 10px rgba(0,0,0,0.9), 0 0 0 0 rgba(255,220,80,0);
+    transition: box-shadow 0.3s;
+  }
+  #flag-hole.glowing {
+    box-shadow: inset 0 4px 10px rgba(0,0,0,0.9), 0 0 20px 8px rgba(255,220,80,0.5);
+    border-color: rgba(255,220,80,0.8);
+  }
+
+  /* Spaceman reveal */
+  #spaceman {
+    position: fixed;
+    bottom: 60px; right: 80px;
+    font-size: 80px;
+    z-index: 600;
+    display: none;
+    animation: floatUp 0.8s cubic-bezier(0.22,1,0.36,1) forwards;
+    filter: drop-shadow(0 0 20px rgba(255,220,80,0.6));
+  }
+  @keyframes floatUp {
+    from { transform: translateY(60px); opacity: 0; }
+    to   { transform: translateY(0);    opacity: 1; }
+  }
+
+  /* Story popup */
+  #story-popup {
+    position: fixed;
+    bottom: 160px; right: 40px;
+    background: rgba(10,14,22,0.97);
+    border: 1px solid rgba(255,220,80,0.5);
+    border-radius: 14px;
+    padding: 18px 22px;
+    max-width: 280px;
+    z-index: 700;
+    display: none;
+    box-shadow: 0 0 40px rgba(255,220,80,0.2);
+  }
+  #story-popup::after {
+    content: '';
+    position: absolute;
+    bottom: -14px; right: 30px;
+    border: 8px solid transparent;
+    border-top-color: rgba(255,220,80,0.5);
+  }
+  #story-popup::before {
+    content: '';
+    position: absolute;
+    bottom: -12px; right: 30px;
+    border: 8px solid transparent;
+    border-top-color: rgba(10,14,22,0.97);
+    z-index: 1;
+  }
+  #story-popup p {
+    color: #ffe080;
+    font-size: 13px;
+    line-height: 1.6;
+  }
+  #story-popup .story-name {
+    font-size: 11px; color: rgba(255,220,80,0.5);
+    margin-bottom: 6px; letter-spacing: 2px;
+    text-transform: uppercase;
+  }
+  #story-next-btn {
+    margin-top: 12px;
+    background: rgba(255,220,80,0.15);
+    border: 1px solid rgba(255,220,80,0.4);
+    color: #ffe080; font-size: 12px;
+    padding: 6px 14px; border-radius: 6px;
+    cursor: none; display: block; width: 100%;
+    text-align: center; letter-spacing: 1px;
+  }
+  #story-next-btn:hover { background: rgba(255,220,80,0.25); }
+
+  /* Planted flag on moon */
+  #planted-flag {
+    position: fixed;
+    bottom: 95px; left: 50%;
+    transform: translateX(-50%);
+    font-size: 72px;
+    z-index: 300;
+    display: none;
+    animation: plantAnim 0.4s ease-out;
+    filter: drop-shadow(0 4px 8px rgba(0,0,0,0.8));
+  }
+  @keyframes plantAnim {
+    0%   { transform: scale(0) rotate(-30deg); }
+    70%  { transform: scale(1.2) rotate(5deg); }
+    100% { transform: scale(1) rotate(0deg); }
+  }
+
+  /* Puzzle solved glow on shutdown */
+  #shutdown-btn.puzzle-done {
+    border-color: rgba(79,195,247,0.6);
+    box-shadow: 0 0 20px rgba(79,195,247,0.4), inset 0 1px 0 rgba(255,255,255,0.1);
+  }
+  #shutdown-btn.puzzle-done svg.power-icon {
+    stroke: rgba(79,195,247,0.9);
+  }
+
+  /* ms-info bar */
+  #ms-toolbar {
+    display: flex;
+    gap: 8px;
+    padding: 8px 10px;
+    background: #c0c0c0;
+    border-bottom: 2px solid #808080;
+  }
+  .ms-tool-btn {
+    flex: 1;
+    padding: 6px 0;
+    font-size: 14px;
+    font-weight: bold;
+    font-family: 'Courier New', monospace;
+    background: #c0c0c0;
+    border: 3px outset #fff;
+    border-radius: 2px;
+    cursor: none;
+    color: #222;
+    letter-spacing: 1px;
+    transition: background 0.1s;
+  }
+  .ms-tool-btn.active {
+    border: 3px inset #808080;
+    background: #a0a0a0;
+    color: #000;
+  }
+  .ms-tool-btn:hover:not(.active) {
+    background: #d8d8d8;
+  }
+
+  #ms-info {
+    background: #c0c0c0;
+    padding: 6px 10px 10px;
+    font-family: 'Courier New', monospace;
+    font-size: 11px;
+    color: #444;
+    text-align: center;
+    border-top: 1px solid #a0a0a0;
+  }
+
+/* Wrench in spaceman's pocket */
+  #pocket-wrench {
+    position: fixed;
+    bottom: 68px; right: 62px;
+    font-size: 24px;
+    z-index: 9989;
+    display: none;
+    opacity: 0.4;
+    pointer-events: all;
+    cursor: none;
+    transform: rotate(30deg);
+    transition: opacity 0.2s;
+  }
+  #pocket-wrench:hover { opacity: 1; }
+  #pocket-wrench.peek { display: block; }
+
+  #drag-wrench {
+    position: fixed;
+    font-size: 52px;
+    z-index: 9991;
+    pointer-events: none;
+    display: none;
+    transform: rotate(-30deg);
+    filter: drop-shadow(0 4px 8px rgba(255,200,0,0.6));
+  }
+
+  /* Chain unlock glow */
+  #shutdown-area.key-target {
+    outline: 2px dashed rgba(255,200,0,0.6);
+    border-radius: 50%;
+    box-shadow: 0 0 20px rgba(255,200,0,0.4);
+  }
+  #chain-overlay.broken {
+    opacity: 0.25;
+    transition: opacity 0.6s;
+  }
+
+  /* ===== CALCULATOR WINDOW ===== */
+  #calculator-window {
+    top: 80px; left: calc(50% + 60px);
+    width: 320px;
+    border-radius: 22px;
+    background: #1c1c1e;
+    border: 1px solid rgba(255,255,255,0.08);
+    box-shadow: 0 32px 80px rgba(0,0,0,0.9), 0 0 0 0.5px rgba(255,255,255,0.06);
+    overflow: hidden;
+  }
+
+  #calc-display-area {
+    padding: 16px 20px 8px;
+    text-align: right;
+    background: #1c1c1e;
+    min-height: 100px;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    position: relative;
+    overflow: hidden;
+  }
+
+  #calc-history {
+    font-size: 17px;
+    color: rgba(255,255,255,0.3);
+    font-family: 'SF Pro Display', -apple-system, 'Helvetica Neue', sans-serif;
+    font-weight: 300;
+    min-height: 24px;
+    letter-spacing: -0.5px;
+  }
+
+  /* 7-segment display */
+  #calc-display {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 3px;
+    margin-top: 8px;
+    min-height: 64px;
+    transition: transform 0.5s cubic-bezier(0.34,1.56,0.64,1);
+    transform-origin: center center;
+  }
+
+  #calc-display.flip {
+    transform: rotate(180deg) scaleX(-1);
+  }
+
+  .seg-digit { display: inline-block; }
+
+  /* The × that breaks off */
+  #flying-multiply {
+    position: fixed;
+    font-size: 36px;
+    color: #ff9f0a;
+    font-family: 'SF Pro Display', -apple-system, sans-serif;
+    font-weight: 300;
+    z-index: 9992;
+    display: none;
+    pointer-events: none;
+    filter: drop-shadow(0 0 12px rgba(255,159,10,0.8));
+    transition: none;
+  }
+  #flying-multiply.draggable {
+    pointer-events: all;
+    cursor: none;
+  }
+
+  /* Roblox glow target */
+  .icon-roblox-glow {
+    box-shadow: 0 0 0 3px rgba(255,159,10,0.6), 0 0 20px rgba(255,159,10,0.4) !important;
+    animation: roblox-pulse 1s ease-in-out infinite;
+  }
+  @keyframes roblox-pulse {
+    0%, 100% { box-shadow: 0 0 0 3px rgba(255,159,10,0.6), 0 0 20px rgba(255,159,10,0.4); }
+    50%       { box-shadow: 0 0 0 5px rgba(255,159,10,0.9), 0 0 35px rgba(255,159,10,0.6); }
+  }
+
+  /* Calc grid of buttons */
+  #calc-buttons {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1px;
+    background: #000;
+    border-top: 1px solid rgba(255,255,255,0.06);
+  }
+
+  .calc-btn {
+    height: 72px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 26px;
+    font-family: 'SF Pro Display', -apple-system, 'Helvetica Neue', sans-serif;
+    font-weight: 300;
+    cursor: none;
+    user-select: none;
+    transition: filter 0.1s;
+    position: relative;
+    overflow: hidden;
+  }
+  .calc-btn::after {
+    content: '';
+    position: absolute; inset: 0;
+    background: rgba(255,255,255,0);
+    transition: background 0.1s;
+  }
+  .calc-btn:hover::after { background: rgba(255,255,255,0.08); }
+  .calc-btn:active::after { background: rgba(255,255,255,0.18); }
+
+  .calc-btn.type-func  { background: #2a2a2c; color: #fff; }
+  .calc-btn.type-op    { background: #ff9f0a; color: #fff; font-weight: 400; }
+  .calc-btn.type-op.active-op { background: #fff; color: #ff9f0a; }
+  .calc-btn.type-num   { background: #1c1c1e; color: #fff; }
+  .calc-btn.type-zero  { background: #1c1c1e; color: #fff;
+    grid-column: span 2; justify-content: flex-start; padding-left: 28px; }
+  .calc-btn.type-eq    { background: #ff9f0a; color: #fff; font-weight: 400; }
+
+  /* Bottom row rounding */
+  .calc-btn:nth-last-child(1) { border-bottom-right-radius: 21px; }
+  .calc-btn:nth-last-child(4) { border-bottom-left-radius: 21px; }
+
+  /* Multiply button special — it can fall off */
+  #calc-btn-multiply {
+    position: relative;
+  }
+  #calc-btn-multiply .multiply-symbol {
+    display: inline-block;
+    transition: transform 0.3s;
+  }
+  #calc-btn-multiply.symbol-gone .multiply-symbol {
+    color: rgba(255,255,255,0.25);
+  }
+
+  /* "HI" hint tooltip */
+  #calc-hint {
+    position: fixed;
+    background: rgba(255,159,10,0.15);
+    border: 1px solid rgba(255,159,10,0.5);
+    border-radius: 8px;
+    padding: 8px 14px;
+    font-size: 12px;
+    color: #ff9f0a;
+    pointer-events: none;
+    z-index: 9000;
+    opacity: 0;
+    transition: opacity 0.3s;
+    white-space: nowrap;
+  }
+  #calc-hint.show { opacity: 1; }
+
+  @keyframes blink {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0; }
+  }
+
+  /* ===== WORD WINDOW ===== */
+  #word-window {
+    top: 40px;
+    left: calc(50% - 280px);
+    width: 560px;
+    height: 600px;
+    flex-direction: column;
+  }
+
+  #word-ribbon {
+    background: #2b579a;
+    padding: 0 12px;
+    display: flex;
+    align-items: center;
+    gap: 2px;
+    border-bottom: 1px solid #1e3f73;
+    flex-shrink: 0;
+  }
+
+  .word-tab {
+    padding: 8px 14px;
+    font-size: 12px;
+    color: rgba(255,255,255,0.75);
+    font-family: 'Segoe UI', sans-serif;
+    border-radius: 3px 3px 0 0;
+    cursor: none;
+    letter-spacing: 0.3px;
+  }
+  .word-tab:hover { background: rgba(255,255,255,0.12); color: #fff; }
+  .word-tab.active { background: #fff; color: #2b579a; font-weight: 600; }
+
+  #word-toolbar {
+    background: #f3f3f3;
+    border-bottom: 1px solid #d0d0d0;
+    padding: 6px 14px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-shrink: 0;
+    flex-wrap: wrap;
+  }
+
+  .word-tool-group {
+    display: flex;
+    align-items: center;
+    gap: 2px;
+    padding-right: 8px;
+    border-right: 1px solid #d0d0d0;
+  }
+  .word-tool-group:last-child { border-right: none; }
+
+  .word-btn {
+    padding: 4px 7px;
+    font-size: 13px;
+    color: #333;
+    border-radius: 3px;
+    cursor: none;
+    font-family: 'Segoe UI', sans-serif;
+    background: transparent;
+    border: 1px solid transparent;
+    line-height: 1;
+  }
+  .word-btn:hover { background: #e0e8f4; border-color: #b0c4de; }
+  .word-btn.active { background: #cce0ff; border-color: #2b579a; }
+  .word-btn.bold { font-weight: 700; }
+  .word-btn.italic { font-style: italic; }
+  .word-btn.underline { text-decoration: underline; }
+
+  #word-font-select {
+    font-size: 12px;
+    padding: 3px 6px;
+    border: 1px solid #c0c0c0;
+    border-radius: 3px;
+    background: #fff;
+    color: #333;
+    width: 130px;
+    font-family: 'Segoe UI', sans-serif;
+    cursor: none;
+  }
+
+  #word-font-size {
+    font-size: 12px;
+    padding: 3px 4px;
+    border: 1px solid #c0c0c0;
+    border-radius: 3px;
+    background: #fff;
+    color: #333;
+    width: 42px;
+    font-family: 'Segoe UI', sans-serif;
+    cursor: none;
+    text-align: center;
+  }
+
+  #word-page-area {
+    flex: 1;
+    background: #ababab;
+    overflow-y: auto;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+  }
+
+  #word-page {
+    background: #fff;
+    width: 480px;
+    min-height: 620px;
+    padding: 60px 64px;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.3);
+    font-family: 'Times New Roman', Times, serif;
+    font-size: 14px;
+    color: #111;
+    line-height: 1.8;
+    position: relative;
+    flex-shrink: 0;
+  }
+
+  #word-status {
+    background: #2b579a;
+    color: rgba(255,255,255,0.8);
+    font-size: 11px;
+    padding: 3px 14px;
+    display: flex;
+    justify-content: space-between;
+    font-family: 'Segoe UI', sans-serif;
+    flex-shrink: 0;
+  }
+
+  /* Motor item */
+  #drag-motor {
+    position: fixed;
+    z-index: 9993;
+    display: none;
+    pointer-events: none;
+    filter: drop-shadow(0 4px 12px rgba(255,200,0,0.5));
+    user-select: none;
+  }
+  #drag-motor.draggable { pointer-events: all; cursor: none; }
+
+  /* Roblox contraption — rips out of icon and becomes draggable */
+  #roblox-contraption {
+    position: fixed;
+    display: none;
+    z-index: 9994;
+    pointer-events: none;
+    user-select: none;
+    filter: drop-shadow(0 6px 16px rgba(0,0,0,0.7));
+  }
+  #roblox-contraption.draggable { pointer-events: all; cursor: none; }
+
+  /* Title overlay top */
+  #game-title {
+    position: absolute;
+    top: 18px; right: 20px;
+    font-family: 'Orbitron', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    color: rgba(79,195,247,0.3);
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    z-index: 10;
+  }
+</style>
+</head>
+<body>
+
+<!-- Custom cursor SVG -->
+<svg id="cursor" viewBox="0 0 24 36" xmlns="http://www.w3.org/2000/svg">
+  <path d="M2 2 L2 28 L8 22 L13 34 L16 33 L11 21 L20 21 Z" fill="white" stroke="#333" stroke-width="1.5" stroke-linejoin="round"/>
+</svg>
+
+<div id="wallpaper">
+  <svg style="position:absolute;inset:0;width:100%;height:100%;z-index:3;" viewBox="0 0 1000 600" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <radialGradient id="earthGrad" cx="35%" cy="30%" r="70%">
+        <stop offset="0%" style="stop-color:#4488ff"/>
+        <stop offset="60%" style="stop-color:#1a4aaa"/>
+        <stop offset="100%" style="stop-color:#0a1a4a"/>
+      </radialGradient>
+      <clipPath id="earthClip"><circle cx="620" cy="80" r="55"/></clipPath>
+      <radialGradient id="groundGrad" cx="50%" cy="0%" r="100%">
+        <stop offset="0%" style="stop-color:#d4b878"/>
+        <stop offset="50%" style="stop-color:#b89858"/>
+        <stop offset="100%" style="stop-color:#8a7040"/>
+      </radialGradient>
+    </defs>
+
+    <!-- EARTH - small, top right corner -->
+    <circle cx="620" cy="80" r="55" fill="url(#earthGrad)"/>
+    <g clip-path="url(#earthClip)">
+      <path d="M595 38 Q610 32 628 45 Q640 58 632 72 Q618 82 602 76 Q588 64 595 38Z" fill="#3a9a3a" opacity="0.9"/>
+      <path d="M640 50 Q652 44 660 56 Q664 70 654 82 Q642 88 635 78 Q632 65 640 50Z" fill="#4aaa4a" opacity="0.85"/>
+      <path d="M598 88 Q608 84 614 96 Q618 110 608 118 Q597 120 592 108 Q588 96 598 88Z" fill="#3a9a3a" opacity="0.85"/>
+      <ellipse cx="610" cy="55" rx="20" ry="6" fill="rgba(255,255,255,0.5)" transform="rotate(-10 610 55)"/>
+      <ellipse cx="640" cy="90" rx="16" ry="5" fill="rgba(255,255,255,0.4)"/>
+    </g>
+    <circle cx="620" cy="80" r="57" fill="none" stroke="rgba(120,200,255,0.5)" stroke-width="5"/>
+    <circle cx="620" cy="80" r="62" fill="none" stroke="rgba(120,200,255,0.12)" stroke-width="7"/>
+
+    <!-- MOON GROUND - big curved surface rising from bottom -->
+    <ellipse cx="500" cy="780" rx="1100" ry="420" fill="url(#groundGrad)"/>
+
+    <!-- Row 1 - very high up near horizon -->
+    <ellipse cx="200" cy="370" rx="50" ry="10" fill="none" stroke="#8a7040" stroke-width="2" opacity="0.45"/>
+    <ellipse cx="200" cy="371" rx="44" ry="7" fill="#a08848" opacity="0.15"/>
+    <ellipse cx="700" cy="360" rx="40" ry="8" fill="none" stroke="#8a7040" stroke-width="2" opacity="0.4"/>
+    <ellipse cx="700" cy="361" rx="35" ry="5" fill="#a08848" opacity="0.15"/>
+
+    <!-- Row 2 - high -->
+    <ellipse cx="100" cy="410" rx="65" ry="14" fill="none" stroke="#8a7040" stroke-width="2.5" opacity="0.55"/>
+    <ellipse cx="100" cy="412" rx="58" ry="10" fill="#a08848" opacity="0.2"/>
+    <ellipse cx="550" cy="400" rx="50" ry="12" fill="none" stroke="#8a7040" stroke-width="2.5" opacity="0.55"/>
+    <ellipse cx="550" cy="402" rx="44" ry="8" fill="#a08848" opacity="0.2"/>
+    <ellipse cx="900" cy="415" rx="45" ry="11" fill="none" stroke="#8a7040" stroke-width="2" opacity="0.5"/>
+    <ellipse cx="900" cy="417" rx="40" ry="8" fill="#a08848" opacity="0.2"/>
+
+    <!-- Row 3 - mid high -->
+    <ellipse cx="320" cy="450" rx="55" ry="14" fill="none" stroke="#8a7040" stroke-width="2.5" opacity="0.6"/>
+    <ellipse cx="320" cy="452" rx="49" ry="10" fill="#a08848" opacity="0.2"/>
+    <ellipse cx="750" cy="445" rx="48" ry="12" fill="none" stroke="#8a7040" stroke-width="2.5" opacity="0.55"/>
+    <ellipse cx="750" cy="447" rx="42" ry="8" fill="#a08848" opacity="0.2"/>
+
+    <!-- Row 4 - middle -->
+    <ellipse cx="130" cy="490" rx="70" ry="18" fill="none" stroke="#8a7040" stroke-width="3" opacity="0.65"/>
+    <ellipse cx="130" cy="492" rx="63" ry="13" fill="#a08848" opacity="0.22"/>
+    <ellipse cx="500" cy="480" rx="45" ry="12" fill="none" stroke="#8a7040" stroke-width="2.5" opacity="0.6"/>
+    <ellipse cx="500" cy="482" rx="39" ry="8" fill="#a08848" opacity="0.2"/>
+    <ellipse cx="870" cy="488" rx="55" ry="14" fill="none" stroke="#8a7040" stroke-width="2.5" opacity="0.6"/>
+    <ellipse cx="870" cy="490" rx="49" ry="10" fill="#a08848" opacity="0.2"/>
+
+    <!-- Row 5 - lower mid -->
+    <ellipse cx="280" cy="525" rx="35" ry="9" fill="none" stroke="#8a7040" stroke-width="2" opacity="0.55"/>
+    <ellipse cx="280" cy="526" rx="30" ry="6" fill="#a08848" opacity="0.18"/>
+    <ellipse cx="640" cy="520" rx="38" ry="10" fill="none" stroke="#8a7040" stroke-width="2" opacity="0.55"/>
+    <ellipse cx="640" cy="521" rx="33" ry="7" fill="#a08848" opacity="0.18"/>
+    <ellipse cx="970" cy="530" rx="30" ry="8" fill="none" stroke="#8a7040" stroke-width="2" opacity="0.5"/>
+
+    <!-- Row 6 - low foreground -->
+    <ellipse cx="80" cy="558" rx="22" ry="6" fill="none" stroke="#8a7040" stroke-width="1.5" opacity="0.45"/>
+    <ellipse cx="400" cy="555" rx="18" ry="5" fill="none" stroke="#8a7040" stroke-width="1.5" opacity="0.4"/>
+    <ellipse cx="700" cy="560" rx="24" ry="6" fill="none" stroke="#8a7040" stroke-width="1.5" opacity="0.4"/>
+    <ellipse cx="900" cy="553" rx="16" ry="5" fill="none" stroke="#8a7040" stroke-width="1.5" opacity="0.4"/>
+
+    <!-- Rocks at all heights -->
+    <ellipse cx="160" cy="378" rx="5" ry="2" fill="#7a6030" opacity="0.6"/>
+    <ellipse cx="450" cy="415" rx="6" ry="3" fill="#7a6030" opacity="0.7"/>
+    <ellipse cx="820" cy="430" rx="7" ry="3" fill="#7a6030" opacity="0.7"/>
+    <ellipse cx="230" cy="462" rx="8" ry="4" fill="#7a6030" opacity="0.8"/>
+    <ellipse cx="660" cy="458" rx="6" ry="3" fill="#7a6030" opacity="0.7"/>
+    <ellipse cx="390" cy="500" rx="7" ry="3" fill="#7a6030" opacity="0.7"/>
+    <ellipse cx="760" cy="510" rx="8" ry="4" fill="#7a6030" opacity="0.8"/>
+    <ellipse cx="550" cy="545" rx="6" ry="3" fill="#7a6030" opacity="0.7"/>
+    <ellipse cx="200" cy="560" rx="5" ry="2" fill="#7a6030" opacity="0.6"/>
+  </svg>
+</div>
+<div id="flash"></div>
+
+<div id="game-title">TRAPPED IN A COMPUTER</div>
+
+<!-- Desktop Icons - 5 columns along the top -->
+<div id="desktop">
+
+  <!-- Column 1: Video Player -->
+  <div class="col">
+    <div class="app-icon">
+      <div class="icon-img icon-video" style="overflow:hidden; background:linear-gradient(135deg,#b71c1c,#ef9a9a);">
+        <svg viewBox="0 0 48 48" width="58" height="58" xmlns="http://www.w3.org/2000/svg">
+          <rect x="6" y="18" width="36" height="24" rx="3" fill="#1a1a1a" stroke="#ffffff" stroke-width="1.5"/>
+          <line x1="6" y1="26" x2="42" y2="26" stroke="#444" stroke-width="1"/>
+          <line x1="6" y1="32" x2="42" y2="32" stroke="#444" stroke-width="1"/>
+          <line x1="6" y1="38" x2="42" y2="38" stroke="#444" stroke-width="1"/>
+          <rect x="6" y="14" width="36" height="5" rx="2" fill="#1a1a1a" stroke="#ffffff" stroke-width="1.5"/>
+          <clipPath id="clipBottom"><rect x="6" y="14" width="36" height="5" rx="2"/></clipPath>
+          <g clip-path="url(#clipBottom)">
+            <rect x="6"  y="14" width="6" height="5" fill="#ffffff"/>
+            <rect x="12" y="14" width="6" height="5" fill="#1a1a1a"/>
+            <rect x="18" y="14" width="6" height="5" fill="#ffffff"/>
+            <rect x="24" y="14" width="6" height="5" fill="#1a1a1a"/>
+            <rect x="30" y="14" width="6" height="5" fill="#ffffff"/>
+            <rect x="36" y="14" width="6" height="5" fill="#1a1a1a"/>
+          </g>
+          <g transform="rotate(-12, 8, 14)">
+            <rect x="8" y="7" width="34" height="5" rx="2" fill="#1a1a1a" stroke="#ffffff" stroke-width="1.5"/>
+            <clipPath id="clipTop"><rect x="8" y="7" width="34" height="5" rx="2"/></clipPath>
+            <g clip-path="url(#clipTop)">
+              <rect x="8"  y="7" width="6" height="5" fill="#ffffff"/>
+              <rect x="14" y="7" width="6" height="5" fill="#1a1a1a"/>
+              <rect x="20" y="7" width="6" height="5" fill="#ffffff"/>
+              <rect x="26" y="7" width="6" height="5" fill="#1a1a1a"/>
+              <rect x="32" y="7" width="6" height="5" fill="#ffffff"/>
+              <rect x="38" y="7" width="6" height="5" fill="#1a1a1a"/>
+            </g>
+          </g>
+          <circle cx="8" cy="14" r="2" fill="#aaa"/>
+        </svg>
+      </div>
+      <div class="icon-label">Video Player</div>
+    </div>
+  </div>
+
+  <!-- Column 2: Roblox -->
+  <div class="col">
+    <div class="app-icon">
+      <div class="icon-img icon-roblox" id="roblox-icon-img" style="background:linear-gradient(135deg,#1a3a8a,#4488ff); overflow:visible; position:relative;">
+        <svg id="roblox-svg" viewBox="0 0 48 48" width="56" height="56" xmlns="http://www.w3.org/2000/svg">
+          <!-- Star body -->
+          <polygon points="24,4 29,18 44,18 32,27 37,42 24,33 11,42 16,27 4,18 19,18" fill="#ffffff" stroke="#ffffff" stroke-width="1.5" stroke-linejoin="round"/>
+          <!-- X hole — empty gap waiting to be filled -->
+          <!-- Two thick diagonal bars cut out as dark slots -->
+          <line x1="19" y1="19" x2="29" y2="29" stroke="#2a4aaa" stroke-width="5" stroke-linecap="round"/>
+          <line x1="29" y1="19" x2="19" y2="29" stroke="#2a4aaa" stroke-width="5" stroke-linecap="round"/>
+          <!-- Thin bright outline so you can see the shape of the hole -->
+          <line x1="19" y1="19" x2="29" y2="29" stroke="rgba(100,160,255,0.4)" stroke-width="1.5" stroke-linecap="round"/>
+          <line x1="29" y1="19" x2="19" y2="29" stroke="rgba(100,160,255,0.4)" stroke-width="1.5" stroke-linecap="round"/>
+          <!-- Filled X piece (hidden until neck piece snaps in) -->
+          <g id="roblox-x-filled" opacity="0">
+            <line x1="19" y1="19" x2="29" y2="29" stroke="#ff9f0a" stroke-width="5" stroke-linecap="round"/>
+            <line x1="29" y1="19" x2="19" y2="29" stroke="#ff9f0a" stroke-width="5" stroke-linecap="round"/>
+          </g>
+        </svg>
+      </div>
+      <div class="icon-label">Roblox</div>
+    </div>
+  </div>
+
+  <!-- Column 3: Excel -->
+  <div class="col">
+    <div class="app-icon">
+      <div class="icon-img icon-excel">📊</div>
+      <div class="icon-label">Excel</div>
+    </div>
+  </div>
+
+  <!-- Column 4: Word + Paint -->
+  <div class="col">
+    <div class="app-icon" onclick="openWord()" style="cursor:none;">
+      <div class="icon-img icon-word">📄</div>
+      <div class="icon-label">Word</div>
+    </div>
+    <div class="app-icon">
+      <div class="icon-img icon-paint" style="overflow:hidden; background:linear-gradient(135deg,#6a1b9a,#ce93d8); display:flex; align-items:center; justify-content:center; position:relative;">
+        <span style="font-size:34px; position:relative; left:6px;">🎨</span>
+        <svg viewBox="0 0 28 52" width="22" height="44" xmlns="http://www.w3.org/2000/svg" style="position:relative; left:-8px;">
+          <ellipse cx="14" cy="7" rx="9" ry="5" fill="#f0f0f0"/>
+          <ellipse cx="6"  cy="6" rx="2" ry="3.5" fill="#eeeeee" transform="rotate(-15 6 6)"/>
+          <ellipse cx="22" cy="6" rx="2" ry="3.5" fill="#eeeeee" transform="rotate(15 22 6)"/>
+          <rect x="7" y="11" width="14" height="5" rx="1" fill="#aaaaaa" stroke="#888" stroke-width="1"/>
+          <rect x="11" y="16" width="6" height="32" rx="3" fill="#c8a064" stroke="#8a6030" stroke-width="1"/>
+        </svg>
+      </div>
+      <div class="icon-label">Paint</div>
+    </div>
+  </div>
+
+  <!-- Column 5: Minesweeper + Calculator -->
+  <div class="col">
+    <div class="app-icon" onclick="openMinesweeper()" style="cursor:none;">
+      <div class="icon-img icon-minesweeper">💣</div>
+      <div class="icon-label">Minesweeper</div>
+    </div>
+    <div class="app-icon" onclick="openCalculator()" style="cursor:none;">
+      <div class="icon-img" style="background:#2a2a2a; overflow:hidden;">
+        <svg viewBox="0 0 48 48" width="58" height="58" xmlns="http://www.w3.org/2000/svg">
+          <rect x="8" y="6" width="32" height="38" rx="4" fill="#1a1a1a" stroke="#555" stroke-width="1.5"/>
+          <rect x="11" y="9" width="26" height="10" rx="2" fill="#4a9e6b"/>
+          <text x="35" y="18" font-size="7" fill="#cfffdf" text-anchor="end" font-family="monospace">0</text>
+          <rect x="11" y="22" width="6" height="5" rx="1" fill="#444"/>
+          <rect x="19" y="22" width="6" height="5" rx="1" fill="#444"/>
+          <rect x="27" y="22" width="6" height="5" rx="1" fill="#444"/>
+          <rect x="35" y="22" width="4" height="5" rx="1" fill="#e07020"/>
+          <rect x="11" y="29" width="6" height="5" rx="1" fill="#333"/>
+          <rect x="19" y="29" width="6" height="5" rx="1" fill="#333"/>
+          <rect x="27" y="29" width="6" height="5" rx="1" fill="#333"/>
+          <rect x="35" y="29" width="4" height="5" rx="1" fill="#e07020"/>
+          <rect x="11" y="36" width="14" height="5" rx="1" fill="#333"/>
+          <rect x="27" y="36" width="6" height="5" rx="1" fill="#333"/>
+          <rect x="35" y="36" width="4" height="5" rx="1" fill="#e07020"/>
+        </svg>
+      </div>
+      <div class="icon-label">Calculator</div>
+    </div>
+  </div>
+
+</div>
+
+<!-- Taskbar -->
+<div id="taskbar">
+  <div id="start-btn">⊞</div>
+  <div id="taskbar-spacer"></div>
+  <div id="shutdown-area">
+    <div id="shutdown-btn" onclick="tryShutdown()">
+      <svg class="power-icon" viewBox="0 0 24 24">
+        <path d="M12 2v10M6.3 5.3A8 8 0 1 0 17.7 5.3"/>
+      </svg>
+    </div>
+    <svg id="chain-overlay" viewBox="0 0 60 60" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="linkGrad1" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" style="stop-color:#cccccc"/>
+          <stop offset="40%" style="stop-color:#555555"/>
+          <stop offset="100%" style="stop-color:#aaaaaa"/>
+        </linearGradient>
+        <linearGradient id="lockGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" style="stop-color:#aaaaaa"/>
+          <stop offset="100%" style="stop-color:#1a1a1a"/>
+        </linearGradient>
+      </defs>
+      <!-- Chain \ top-left to bottom-right -->
+      <g stroke="url(#linkGrad1)" fill="none" stroke-linecap="round">
+        <ellipse cx="8"  cy="8"  rx="3" ry="7" transform="rotate(-45 8 8)"   stroke-width="2.5"/>
+        <ellipse cx="8"  cy="8"  rx="1.5" ry="5" transform="rotate(-45 8 8)"   stroke-width="1" stroke="#333"/>
+        <ellipse cx="20" cy="20" rx="3" ry="7" transform="rotate(-45 20 20)" stroke-width="2.5"/>
+        <ellipse cx="20" cy="20" rx="1.5" ry="5" transform="rotate(-45 20 20)" stroke-width="1" stroke="#333"/>
+        <ellipse cx="32" cy="32" rx="3" ry="7" transform="rotate(-45 32 32)" stroke-width="2.5"/>
+        <ellipse cx="32" cy="32" rx="1.5" ry="5" transform="rotate(-45 32 32)" stroke-width="1" stroke="#333"/>
+        <ellipse cx="44" cy="44" rx="3" ry="7" transform="rotate(-45 44 44)" stroke-width="2.5"/>
+        <ellipse cx="44" cy="44" rx="1.5" ry="5" transform="rotate(-45 44 44)" stroke-width="1" stroke="#333"/>
+        <ellipse cx="56" cy="56" rx="3" ry="7" transform="rotate(-45 56 56)" stroke-width="2.5"/>
+        <ellipse cx="56" cy="56" rx="1.5" ry="5" transform="rotate(-45 56 56)" stroke-width="1" stroke="#333"/>
+      </g>
+      <!-- Chain / top-right to bottom-left -->
+      <g stroke="url(#linkGrad1)" fill="none" stroke-linecap="round">
+        <ellipse cx="52" cy="8"  rx="3" ry="7" transform="rotate(45 52 8)"   stroke-width="2.5"/>
+        <ellipse cx="52" cy="8"  rx="1.5" ry="5" transform="rotate(45 52 8)"   stroke-width="1" stroke="#333"/>
+        <ellipse cx="40" cy="20" rx="3" ry="7" transform="rotate(45 40 20)" stroke-width="2.5"/>
+        <ellipse cx="40" cy="20" rx="1.5" ry="5" transform="rotate(45 40 20)" stroke-width="1" stroke="#333"/>
+        <ellipse cx="28" cy="32" rx="3" ry="7" transform="rotate(45 28 32)" stroke-width="2.5"/>
+        <ellipse cx="28" cy="32" rx="1.5" ry="5" transform="rotate(45 28 32)" stroke-width="1" stroke="#333"/>
+        <ellipse cx="16" cy="44" rx="3" ry="7" transform="rotate(45 16 44)" stroke-width="2.5"/>
+        <ellipse cx="16" cy="44" rx="1.5" ry="5" transform="rotate(45 16 44)" stroke-width="1" stroke="#333"/>
+        <ellipse cx="4"  cy="56" rx="3" ry="7" transform="rotate(45 4 56)"  stroke-width="2.5"/>
+        <ellipse cx="4"  cy="56" rx="1.5" ry="5" transform="rotate(45 4 56)"  stroke-width="1" stroke="#333"/>
+      </g>
+      <!-- Padlock -->
+      <rect x="20" y="22" width="20" height="16" rx="3" fill="url(#lockGrad)" stroke="#444" stroke-width="1.5"/>
+      <path d="M24 22 v-6 a6 6 0 0 1 12 0 v6" fill="none" stroke="#444" stroke-width="2.5" stroke-linecap="round"/>
+      <circle cx="30" cy="30" r="3.5" fill="#111"/>
+      <rect x="28.5" y="30" width="3" height="5" rx="1.5" fill="#111"/>
+    </svg>
+  </div>
+  <div id="clock">
+    <div id="clock-time">--:--</div>
+    <div id="clock-date">Loading...</div>
+  </div>
+</div>
+
+<!-- Locked message -->
+<div id="locked-msg">🔒 NOT SO FAST!<br><span style="font-size:12px;color:rgba(255,255,255,0.5)">Solve the puzzles first...</span></div>
+
+<!-- Minesweeper Window -->
+<div id="minesweeper-window" class="app-window">
+  <div class="win-titlebar" id="ms-drag-handle">
+    <div class="win-dots">
+      <div class="win-dot close" onclick="closeMinesweeper()"></div>
+      <div class="win-dot min"></div>
+      <div class="win-dot max"></div>
+    </div>
+    <div class="win-title">💣 MINESWEEPER</div>
+  </div>
+  <div id="ms-header">
+    <div id="ms-mine-count">010</div>
+    <button id="ms-face-btn" onclick="resetMinesweeper()">🙂</button>
+    <div id="ms-timer">000</div>
+  </div>
+  <div id="ms-toolbar">
+    <button id="btn-shovel" class="ms-tool-btn active" onclick="setTool('shovel')">⛏️ DIG</button>
+    <button id="btn-flag"   class="ms-tool-btn"        onclick="setTool('flag')">🚩 FLAG</button>
+  </div>
+  <div id="ms-grid-container">
+    <div id="ms-grid"></div>
+  </div>
+  <div id="ms-info">Pick a tool above, then click squares!</div>
+</div>
+
+<!-- Draggable flag -->
+<div id="drag-flag">🚩</div>
+
+<!-- Flag hole on moon -->
+<div id="flag-hole"></div>
+
+<!-- Planted flag on moon -->
+<svg id="planted-flag" viewBox="0 0 40 100" width="40" height="100" xmlns="http://www.w3.org/2000/svg" style="display:none;position:fixed;bottom:88px;left:50%;transform:translateX(-50%);z-index:300;filter:drop-shadow(0 4px 8px rgba(0,0,0,0.8));">
+  <!-- Stick -->
+  <line x1="8" y1="100" x2="8" y2="5" stroke="#c8a050" stroke-width="3" stroke-linecap="round"/>
+  <!-- Flag -->
+  <polygon points="8,5 38,15 8,28" fill="#e03030"/>
+  <polygon points="8,5 38,15 8,28" fill="none" stroke="#c02020" stroke-width="1"/>
+</svg>
+
+
+
+
+<!-- Spaceman emoji on the right -->
+<div id="spaceman" style="position:fixed;bottom:60px;right:80px;font-size:80px;z-index:600;display:none;filter:drop-shadow(0 0 20px rgba(255,220,80,0.6));">👨‍🚀</div>
+<div id="pocket-wrench">🔧</div>
+<div id="drag-wrench">🔧</div>
+
+<!-- Story popup -->
+<div id="story-popup">
+  <div class="story-name">👨‍🚀 SPACEMAN</div>
+  <p id="story-text"></p>
+  <div id="story-next-btn" onclick="nextStory()">CONTINUE ▶</div>
+</div>
+
+<!-- Word Window -->
+<div id="word-window" class="app-window">
+  <div class="win-titlebar" id="word-drag-handle">
+    <div class="win-dots">
+      <div class="win-dot close" onclick="closeWord()"></div>
+      <div class="win-dot min"></div>
+      <div class="win-dot max"></div>
+    </div>
+    <div class="win-title">Document1 — Word</div>
+  </div>
+  <div id="word-ribbon">
+    <div class="word-tab active">Home</div>
+    <div class="word-tab">Insert</div>
+    <div class="word-tab">Layout</div>
+    <div class="word-tab">Review</div>
+    <div class="word-tab">View</div>
+  </div>
+  <div id="word-toolbar">
+    <div class="word-tool-group">
+      <select id="word-font-select">
+        <option>Times New Roman</option>
+        <option>Calibri</option>
+        <option>Arial</option>
+        <option>Comic Sans MS</option>
+        <option>Wingdings</option>
+      </select>
+      <input id="word-font-size" type="text" value="12"/>
+    </div>
+    <div class="word-tool-group">
+      <div class="word-btn bold">B</div>
+      <div class="word-btn italic">I</div>
+      <div class="word-btn underline">U</div>
+    </div>
+    <div class="word-tool-group">
+      <div class="word-btn">≡</div>
+      <div class="word-btn">☰</div>
+      <div class="word-btn">≣</div>
+    </div>
+    <div class="word-tool-group">
+      <div class="word-btn">🔍</div>
+      <div class="word-btn">↩</div>
+      <div class="word-btn">↪</div>
+    </div>
+  </div>
+  <div id="word-page-area">
+    <div id="word-page">
+      <div id="word-text" contenteditable="true" spellcheck="false" style="outline:none;min-height:500px;white-space:pre-wrap;word-break:break-word;font-family:'Times New Roman',Times,serif;font-size:14px;color:#111;line-height:1.8;caret-color:#111;"></div>
+    </div>
+  </div>
+  <div id="word-status">
+    <span>Page 1 of 1 &nbsp;|&nbsp; 0 words</span>
+    <span>English (US)</span>
+  </div>
+</div>
+<!-- Roblox contraption — star + motor, rips out when activated -->
+<div id="roblox-contraption">
+  <svg id="contraption-svg" viewBox="0 0 130 72" width="130" height="72" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <linearGradient id="mGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" style="stop-color:#999"/>
+        <stop offset="100%" style="stop-color:#333"/>
+      </linearGradient>
+    </defs>
+    <!-- Shaft: motor right edge x=46, star center x=90, star left edge x=72 so shaft x=46 to x=74 -->
+    <rect x="46" y="33" width="30" height="6" rx="2" fill="#cc8800" stroke="#aa6600" stroke-width="1"/>
+    <!-- Motor: x=2 to x=46 -->
+    <rect x="2" y="20" width="44" height="32" rx="4" fill="url(#mGrad)" stroke="#333" stroke-width="1.2"/>
+    <rect x="2" y="25" width="44" height="4" rx="1" fill="rgba(255,255,255,0.08)"/>
+    <rect x="2" y="32" width="44" height="4" rx="1" fill="rgba(255,255,255,0.08)"/>
+    <rect x="2" y="39" width="44" height="4" rx="1" fill="rgba(255,255,255,0.08)"/>
+    <text x="24" y="37" font-size="5" fill="rgba(255,255,255,0.45)" text-anchor="middle" font-family="monospace">MOTOR</text>
+    <circle id="contraption-power-dot" cx="24" cy="46" r="3.5" fill="#444"/>
+    <!-- Star centered at x=90,y=36. Radius ~18 so left edge=72, shaft ends at 76 — overlap by 4px so they look joined -->
+    <g id="contraption-saw" transform="translate(90,36)">
+      <polygon points="0,-18 3,-7 16,-7 6,1 10,13 0,7 -10,13 -6,1 -16,-7 -3,-7" fill="#ffffff" stroke="#ddd" stroke-width="1.5"/>
+      <line x1="-8" y1="-8" x2="8" y2="8" stroke="#ff9f0a" stroke-width="4" stroke-linecap="round"/>
+      <line x1="8"  y1="-8" x2="-8" y2="8" stroke="#ff9f0a" stroke-width="4" stroke-linecap="round"/>
+    </g>
+  </svg>
+</div>
+
+<!-- Draggable motor -->
+<div id="drag-motor">
+  <svg viewBox="0 0 64 64" width="64" height="64" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <linearGradient id="motorGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" style="stop-color:#aaaaaa"/>
+        <stop offset="50%" style="stop-color:#666666"/>
+        <stop offset="100%" style="stop-color:#333333"/>
+      </linearGradient>
+      <linearGradient id="motorShaft" x1="0%" y1="0%" x2="100%" y2="0%">
+        <stop offset="0%" style="stop-color:#ffdd88"/>
+        <stop offset="100%" style="stop-color:#cc8800"/>
+      </linearGradient>
+    </defs>
+    <!-- Motor body -->
+    <rect x="10" y="18" width="36" height="28" rx="5" fill="url(#motorGrad)" stroke="#444" stroke-width="1.5"/>
+    <!-- Ridges -->
+    <rect x="10" y="23" width="36" height="3" rx="1" fill="rgba(255,255,255,0.1)"/>
+    <rect x="10" y="30" width="36" height="3" rx="1" fill="rgba(255,255,255,0.1)"/>
+    <rect x="10" y="37" width="36" height="3" rx="1" fill="rgba(255,255,255,0.1)"/>
+    <!-- Shaft -->
+    <rect x="46" y="28" width="14" height="8" rx="3" fill="url(#motorShaft)" stroke="#aa6600" stroke-width="1"/>
+    <!-- Bolt holes -->
+    <circle cx="16" cy="24" r="2.5" fill="#222"/>
+    <circle cx="40" cy="24" r="2.5" fill="#222"/>
+    <circle cx="16" cy="40" r="2.5" fill="#222"/>
+    <circle cx="40" cy="40" r="2.5" fill="#222"/>
+    <!-- Label -->
+    <text x="28" y="34" font-size="6" fill="rgba(255,255,255,0.6)" text-anchor="middle" font-family="monospace" font-weight="bold">MOTOR</text>
+  </svg>
+</div>
+
+<div id="calculator-window" class="app-window">
+  <div class="win-titlebar" id="calc-drag-handle">
+    <div class="win-dots">
+      <div class="win-dot close" onclick="closeCalculator()"></div>
+      <div class="win-dot min"></div>
+      <div class="win-dot max"></div>
+    </div>
+    <div class="win-title">CALCULATOR</div>
+  </div>
+  <div id="calc-display-area">
+    <div id="calc-history"></div>
+    <div id="calc-display">0</div>
+  </div>
+  <div id="calc-buttons">
+    <!-- Row 1: func -->
+    <div class="calc-btn type-func" onclick="calcFunc('AC')">AC</div>
+    <div class="calc-btn type-func" onclick="calcFunc('+/-')">+/−</div>
+    <div class="calc-btn type-func" onclick="calcFunc('%')">%</div>
+    <div class="calc-btn type-op"   onclick="calcOp('÷')">÷</div>
+    <!-- Row 2 -->
+    <div class="calc-btn type-num"  onclick="calcNum('7')">7</div>
+    <div class="calc-btn type-num"  onclick="calcNum('8')">8</div>
+    <div class="calc-btn type-num"  onclick="calcNum('9')">9</div>
+    <div class="calc-btn type-op"   onclick="calcOp('×')" id="calc-btn-multiply"><span class="multiply-symbol">×</span></div>
+    <!-- Row 3 -->
+    <div class="calc-btn type-num"  onclick="calcNum('4')">4</div>
+    <div class="calc-btn type-num"  onclick="calcNum('5')">5</div>
+    <div class="calc-btn type-num"  onclick="calcNum('6')">6</div>
+    <div class="calc-btn type-op"   onclick="calcOp('−')">−</div>
+    <!-- Row 4 -->
+    <div class="calc-btn type-num"  onclick="calcNum('1')">1</div>
+    <div class="calc-btn type-num"  onclick="calcNum('2')">2</div>
+    <div class="calc-btn type-num"  onclick="calcNum('3')">3</div>
+    <div class="calc-btn type-op"   onclick="calcOp('+')">+</div>
+    <!-- Row 5 -->
+    <div class="calc-btn type-zero" onclick="calcNum('0')">0</div>
+    <div class="calc-btn type-num"  onclick="calcNum('.')">.</div>
+    <div class="calc-btn type-eq"   onclick="calcEquals()">=</div>
+  </div>
+</div>
+
+<!-- Flying × neck piece SVG that snaps into Roblox -->
+<div id="flying-multiply" style="position:fixed;display:none;z-index:9992;pointer-events:none;filter:drop-shadow(0 0 10px rgba(255,255,255,0.9));user-select:none;">
+  <svg viewBox="0 0 44 44" width="44" height="44" xmlns="http://www.w3.org/2000/svg">
+    <line x1="6" y1="6" x2="38" y2="38" stroke="#ffffff" stroke-width="8" stroke-linecap="round"/>
+    <line x1="38" y1="6" x2="6" y2="38" stroke="#ffffff" stroke-width="8" stroke-linecap="round"/>
+    <!-- Rivet dots at tips -->
+    <circle cx="6"  cy="6"  r="4" fill="#ffffff"/>
+    <circle cx="38" cy="6"  r="4" fill="#ffffff"/>
+    <circle cx="6"  cy="38" r="4" fill="#ffffff"/>
+    <circle cx="38" cy="38" r="4" fill="#ffffff"/>
+    <!-- Center bolt -->
+    <circle cx="22" cy="22" r="5" fill="#cccccc"/>
+    <circle cx="22" cy="22" r="3" fill="#ffffff"/>
+  </svg>
+</div>
+<!-- Hint tooltip -->
+<div id="calc-hint">💡 Flip it upside down...</div>
+
+<script>
+  // ===== CUSTOM CURSOR =====
+  const cursor = document.getElementById('cursor');
+  document.addEventListener('mousemove', e => {
+    cursor.style.left = e.clientX + 'px';
+    cursor.style.top = e.clientY + 'px';
+  });
+
+  // ===== CLOCK =====
+  function updateClock() {
+    const now = new Date();
+    const time = now.toLocaleTimeString('en-US', {hour:'2-digit', minute:'2-digit'});
+    const date = now.toLocaleDateString('en-US', {month:'short', day:'numeric'});
+    document.getElementById('clock-time').textContent = time;
+    document.getElementById('clock-date').textContent = date;
+  }
+  updateClock();
+  setInterval(updateClock, 1000);
+
+  // ===== GAME STATE =====
+  let minesweeperSolved = false;
+  let puzzlesSolved = 0;
+  const TOTAL_PUZZLES = 1; // will increase as we add more
+
+  // ===== SHUTDOWN =====
+  function tryShutdown() {
+    if (puzzlesSolved >= TOTAL_PUZZLES) {
+      alert("🎉 YOU ESCAPED! (More puzzles coming soon...)");
+      return;
+    }
+    document.body.classList.remove('shaking');
+    void document.body.offsetWidth;
+    document.body.classList.add('shaking');
+    const flash = document.getElementById('flash');
+    flash.classList.add('active');
+    setTimeout(() => flash.classList.remove('active'), 150);
+    playThud();
+    const msg = document.getElementById('locked-msg');
+    msg.classList.add('show');
+    setTimeout(() => msg.classList.remove('show'), 1800);
+    setTimeout(() => document.body.classList.remove('shaking'), 500);
+  }
+
+  function playThud() {
+    try {
+      const ctx = new (window.AudioContext || window.webkitAudioContext)();
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.connect(gain); gain.connect(ctx.destination);
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(80, ctx.currentTime);
+      osc.frequency.exponentialRampToValueAtTime(30, ctx.currentTime + 0.3);
+      gain.gain.setValueAtTime(1, ctx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.4);
+      osc.start(ctx.currentTime); osc.stop(ctx.currentTime + 0.4);
+    } catch(e) {}
+  }
+
+  function playClang() {
+    try {
+      const ctx = new (window.AudioContext || window.webkitAudioContext)();
+      [200, 180, 140].forEach((freq, i) => {
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.connect(gain); gain.connect(ctx.destination);
+        osc.type = 'sawtooth';
+        osc.frequency.value = freq;
+        const t = ctx.currentTime + i * 0.07;
+        gain.gain.setValueAtTime(0.4, t);
+        gain.gain.exponentialRampToValueAtTime(0.001, t + 0.4);
+        osc.start(t); osc.stop(t + 0.4);
+      });
+    } catch(e) {}
+  }
+
+  function playChime() {
+    try {
+      const ctx = new (window.AudioContext || window.webkitAudioContext)();
+      [523, 659, 784, 1047].forEach((freq, i) => {
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.connect(gain); gain.connect(ctx.destination);
+        osc.type = 'sine';
+        osc.frequency.value = freq;
+        const t = ctx.currentTime + i * 0.12;
+        gain.gain.setValueAtTime(0, t);
+        gain.gain.linearRampToValueAtTime(0.3, t + 0.05);
+        gain.gain.exponentialRampToValueAtTime(0.001, t + 0.5);
+        osc.start(t); osc.stop(t + 0.5);
+      });
+    } catch(e) {}
+  }
+
+  // ===== MINESWEEPER =====
+  const ROWS = 9, COLS = 9, MINES = 10;
+  let msBoard = [], msRevealed = [], msFlagged = [], msGameOver = false, msStarted = false, msTimerInterval = null, msSeconds = 0;
+  let msTool = 'shovel'; // 'shovel' or 'flag'
+
+  function setTool(tool) {
+    msTool = tool;
+    document.getElementById('btn-shovel').classList.toggle('active', tool === 'shovel');
+    document.getElementById('btn-flag').classList.toggle('active', tool === 'flag');
+    document.getElementById('ms-info').textContent = tool === 'flag'
+      ? '🚩 FLAG mode — click squares to mark bombs!'
+      : '⛏️ DIG mode — click squares to reveal them!';
+  }
+
+  function openMinesweeper() {
+    const win = document.getElementById('minesweeper-window');
+    win.classList.add('open');
+    buildMinesweeper();
+  }
+
+  function closeMinesweeper() {
+    document.getElementById('minesweeper-window').classList.remove('open');
+  }
+
+  function buildMinesweeper() {
+    msBoard = Array.from({length:ROWS}, () => Array(COLS).fill(0));
+    msRevealed = Array.from({length:ROWS}, () => Array(COLS).fill(false));
+    msFlagged = Array.from({length:ROWS}, () => Array(COLS).fill(false));
+    msGameOver = false; msStarted = false; msSeconds = 0;
+    clearInterval(msTimerInterval);
+    document.getElementById('ms-timer').textContent = '000';
+    document.getElementById('ms-mine-count').textContent = '0' + MINES;
+    document.getElementById('ms-face-btn').textContent = '🙂';
+
+    // Place mines — no corners, no center square
+    const corners = [[0,0],[0,8],[8,0],[8,8]];
+    const isBanned = (r,c) => corners.some(([cr,cc]) => cr===r && cc===c) || (r===4 && c===4);
+    let placed = 0;
+    while (placed < MINES) {
+      const r = Math.floor(Math.random()*ROWS), c = Math.floor(Math.random()*COLS);
+      if (msBoard[r][c] !== -1 && !isBanned(r,c)) { msBoard[r][c] = -1; placed++; }
+    }
+    // Calc numbers
+    for (let r=0;r<ROWS;r++) for (let c=0;c<COLS;c++) {
+      if (msBoard[r][c]===-1) continue;
+      let count=0;
+      for (let dr=-1;dr<=1;dr++) for (let dc=-1;dc<=1;dc++) {
+        const nr=r+dr, nc=c+dc;
+        if (nr>=0&&nr<ROWS&&nc>=0&&nc<COLS&&msBoard[nr][nc]===-1) count++;
+      }
+      msBoard[r][c]=count;
+    }
+    renderMsGrid();
+  }
+
+  function renderMsGrid() {
+    const grid = document.getElementById('ms-grid');
+    grid.innerHTML = '';
+    const colors = ['','#0000ff','#007b00','#ff0000','#00007b','#7b0000','#007b7b','#000000','#7b7b7b'];
+    for (let r=0;r<ROWS;r++) for (let c=0;c<COLS;c++) {
+      const cell = document.createElement('div');
+      cell.className = 'ms-cell';
+      cell.dataset.r = r; cell.dataset.c = c;
+      if (msRevealed[r][c]) {
+        cell.classList.add('revealed');
+        if (msBoard[r][c]===-1) { cell.textContent='💥'; cell.classList.add('mine-explode'); }
+        else if (msBoard[r][c]>0) { cell.textContent=msBoard[r][c]; cell.style.color=colors[msBoard[r][c]]; }
+      } else if (msFlagged[r][c]) {
+        cell.textContent='🚩';
+      }
+      cell.addEventListener('click', () => msClickCell(r,c));
+      cell.addEventListener('contextmenu', e => { e.preventDefault(); msFlagCell(r,c); });
+      grid.appendChild(cell);
+    }
+  }
+
+  function msClickCell(r,c) {
+    if (msGameOver || msRevealed[r][c]) return;
+    if (!msStarted) {
+      msStarted = true;
+      msTimerInterval = setInterval(() => {
+        msSeconds++;
+        document.getElementById('ms-timer').textContent = String(msSeconds).padStart(3,'0');
+      }, 1000);
+    }
+    if (msTool === 'flag') {
+      // FLAG MODE: toggle flag on square (allow flagging revealed bombs in cheat mode)
+      if (!msFlagged[r][c] && msFlagged.flat().filter(Boolean).length >= MINES) return;
+      if (msRevealed[r][c] && msBoard[r][c] !== -1) return; // can't flag a revealed safe square
+      msFlagged[r][c] = !msFlagged[r][c];
+      const remaining = MINES - msFlagged.flat().filter(Boolean).length;
+      document.getElementById('ms-mine-count').textContent = String(Math.max(0,remaining)).padStart(3,'0');
+      renderMsGrid();
+      checkMsWin();
+    } else {
+      // DIG MODE: reveal square
+      if (msFlagged[r][c]) return; // can't dig a flagged square
+      if (msBoard[r][c] === -1) {
+        // Hit a bomb!
+        msRevealed[r][c] = true;
+        msGameOver = true;
+        // Reveal all bombs
+        for(let rr=0;rr<ROWS;rr++) for(let cc=0;cc<COLS;cc++) {
+          if(msBoard[rr][cc]===-1) msRevealed[rr][cc]=true;
+        }
+        renderMsGrid();
+        document.getElementById('ms-face-btn').textContent='😵';
+        document.getElementById('ms-info').textContent='💥 BOOM! You hit a bomb! Press 🙂 to restart.';
+        clearInterval(msTimerInterval);
+        return;
+      }
+      msReveal(r,c);
+      renderMsGrid();
+      checkMsWin();
+    }
+  }
+
+  function msReveal(r,c) {
+    if (r<0||r>=ROWS||c<0||c>=COLS||msRevealed[r][c]||msFlagged[r][c]) return;
+    msRevealed[r][c]=true;
+    if (msBoard[r][c]===0) {
+      for(let dr=-1;dr<=1;dr++) for(let dc=-1;dc<=1;dc++) msReveal(r+dr,c+dc);
+    }
+  }
+
+  function checkMsWin() {
+    if (minesweeperSolved) return;
+    let correctFlags = 0, wrongFlags = 0;
+    let unrevealedSafe = 0;
+    for(let r=0;r<ROWS;r++) for(let c=0;c<COLS;c++) {
+      if(msFlagged[r][c] && msBoard[r][c]===-1) correctFlags++;
+      if(msFlagged[r][c] && msBoard[r][c]!==-1) wrongFlags++;
+      if(!msRevealed[r][c] && !msFlagged[r][c] && msBoard[r][c]!==-1) unrevealedSafe++;
+    }
+    // Show wrong flag warning
+    if (wrongFlags > 0) {
+      document.getElementById('ms-face-btn').textContent='😬';
+    } else {
+      document.getElementById('ms-face-btn').textContent='🙂';
+    }
+    // Win condition 1: all bombs flagged correctly
+    const flagWin = correctFlags===MINES && wrongFlags===0;
+    // Win condition 2: all safe squares dug out (nothing left to dig)
+    const digWin = unrevealedSafe===0;
+    if((flagWin || digWin) && !minesweeperSolved) {
+      minesweeperSolved = true;
+      msGameOver = true;
+      clearInterval(msTimerInterval);
+      document.getElementById('ms-face-btn').textContent='😎';
+      document.getElementById('ms-info').textContent='🏆 You escaped the minefield!';
+      playChime();
+      giveDraggableFlag();
+    }
+  }
+
+  function resetMinesweeper() { msTool = 'shovel'; setTool('shovel'); buildMinesweeper(); }
+
+  // ===== DRAGGABLE FLAG =====
+  let isDraggingFlag = false;
+
+  function giveDraggableFlag() {
+    if (minesweeperSolved) {
+      const flag = document.getElementById('drag-flag');
+      flag.style.display = 'block';
+      flag.style.left = (window.innerWidth / 2 - 32) + 'px';
+      flag.style.top  = (window.innerHeight / 2 - 32) + 'px';
+      flag.style.pointerEvents = 'all';
+      flag.addEventListener('mousedown', startFlagDrag);
+    }
+  }
+
+  function startFlagDrag(e) {
+    if (!minesweeperSolved) return;
+    isDraggingFlag = true;
+    e.preventDefault();
+  }
+
+  document.addEventListener('mousemove', e => {
+    if (isDraggingFlag) {
+      const flag = document.getElementById('drag-flag');
+      flag.style.left = (e.clientX - 32) + 'px';
+      flag.style.top  = (e.clientY - 32) + 'px';
+      // Glow the hole when flag is near it
+      const hole = document.getElementById('flag-hole');
+      const holeRect = hole.getBoundingClientRect();
+      const holeCX = holeRect.left + holeRect.width / 2;
+      const holeCY = holeRect.top + holeRect.height / 2;
+      const dist = Math.hypot(e.clientX - holeCX, e.clientY - holeCY);
+      hole.classList.toggle('glowing', dist < 100);
+    }
+  });
+
+  document.addEventListener('mouseup', e => {
+    if (!isDraggingFlag) return;
+    isDraggingFlag = false;
+    document.getElementById('flag-hole').classList.remove('glowing');
+    // Check if dropped near the hole
+    const hole = document.getElementById('flag-hole');
+    const holeRect = hole.getBoundingClientRect();
+    const holeCX = holeRect.left + holeRect.width / 2;
+    const holeCY = holeRect.top + holeRect.height / 2;
+    const dist = Math.hypot(e.clientX - holeCX, e.clientY - holeCY);
+    if (dist < 120) {
+      plantFlag();
+    }
+  });
+
+  function plantFlag() {
+    const flag = document.getElementById('drag-flag');
+    flag.style.display = 'none';
+    // Hide the hole, show planted flag snapped to it
+    document.getElementById('flag-hole').style.display = 'none';
+    const planted = document.getElementById('planted-flag');
+    planted.style.display = 'block';
+    planted.style.removeProperty('left');
+    planted.style.removeProperty('bottom');
+    // Boom sound
+    playChime();
+    // Show spaceman after short delay
+    setTimeout(() => {
+      document.getElementById('spaceman').style.display = 'block';
+      setTimeout(() => document.getElementById('pocket-wrench').classList.add('peek'), 800);
+      setTimeout(startSpacemanStory, 600);
+    }, 400);
+  }
+
+  // ===== SPACEMAN STORY =====
+  const storyLines = [
+    "*crackle* ...Hello? Is someone there? I've been stuck up here for AGES.",
+    "I knew someone would find me if they solved the Minesweeper! That game is diabolical.",
+    "Listen — I know a secret. The computer is held shut by chains. Each puzzle you solve breaks one.",
+    "I broke mine by planting this flag. Now YOU need to find the other chains...",
+    "Try the other apps. They're hiding secrets. And watch out for red herrings! 😤",
+    "Good luck. You'll need it. *transmission ends*"
+  ];
+  let storyIndex = 0;
+
+  function startSpacemanStory() {
+    storyIndex = 0;
+    document.getElementById('story-popup').style.display = 'block';
+    document.getElementById('story-text').textContent = storyLines[0];
+    // Mark first puzzle solved
+    puzzlesSolved = 1;
+    // Break one chain link (visual hint - we'll animate the chain overlay later)
+    animateChainBreak();
+  }
+
+  function nextStory() {
+    storyIndex++;
+    if (storyIndex >= storyLines.length) {
+      document.getElementById('story-popup').style.display = 'none';
+      return;
+    }
+    document.getElementById('story-text').textContent = storyLines[storyIndex];
+  }
+
+  function animateChainBreak() {
+    // Flash the chain overlay to hint at breaking
+    const chainEl = document.getElementById('chain-overlay');
+    chainEl.style.transition = 'opacity 0.2s';
+    let flashes = 0;
+    const flashChain = setInterval(() => {
+      chainEl.style.opacity = chainEl.style.opacity === '0' ? '1' : '0';
+      flashes++;
+      if (flashes > 5) {
+        clearInterval(flashChain);
+        chainEl.style.opacity = '0.5'; // visually weaker chain
+        // Glow the shutdown button as a tease
+        document.getElementById('shutdown-btn').classList.add('puzzle-done');
+        setTimeout(() => document.getElementById('shutdown-btn').classList.remove('puzzle-done'), 2000);
+      }
+    }, 150);
+  }
+
+  // ===== CHEAT CODE =====
+  let cheatBuffer = '';
+  const CHEAT_CODE = '!I WIN!';
+  document.addEventListener('keydown', e => {
+    cheatBuffer += e.key;
+    if (cheatBuffer.length > CHEAT_CODE.length) cheatBuffer = cheatBuffer.slice(-CHEAT_CODE.length);
+    if (cheatBuffer === CHEAT_CODE) {
+      activateCheat();
+      cheatBuffer = '';
+    }
+  });
+
+  function activateCheat() {
+    if (msGameOver && minesweeperSolved) return; // already won
+    // Open minesweeper if not open
+    document.getElementById('minesweeper-window').classList.add('open');
+    // Clear all flags first, then auto-flag every mine
+    for(let r=0;r<ROWS;r++) for(let c=0;c<COLS;c++) {
+      msFlagged[r][c] = false;
+    }
+    // Flash all bomb locations briefly so player sees them
+    let revealed = true;
+    let flashes = 0;
+    const flash = setInterval(() => {
+      for(let r=0;r<ROWS;r++) for(let c=0;c<COLS;c++) {
+        if(msBoard[r][c]===-1) msRevealed[r][c] = revealed;
+      }
+      renderMsGrid();
+      revealed = !revealed;
+      flashes++;
+      if (flashes >= 6) {
+        clearInterval(flash);
+        // Keep bombs visible on screen!
+        for(let r=0;r<ROWS;r++) for(let c=0;c<COLS;c++) {
+          if(msBoard[r][c]===-1) msRevealed[r][c] = true;
+        }
+        renderMsGrid();
+        document.getElementById('ms-info').textContent = '😈 There they are! Switch to FLAG and mark them all!';
+      }
+    }, 200);
+  }
+
+  // ===== WRENCH DRAG =====
+  let isDraggingWrench = false;
+  let wrenchTaken = false;
+
+  document.getElementById('pocket-wrench').addEventListener('mousedown', e => {
+    if (wrenchTaken) return;
+    isDraggingWrench = true;
+    document.getElementById('pocket-wrench').style.display = 'none';
+    const dw = document.getElementById('drag-wrench');
+    dw.style.display = 'block';
+    dw.style.left = (e.clientX - 16) + 'px';
+    dw.style.top  = (e.clientY - 16) + 'px';
+    e.preventDefault();
+  });
+
+  document.addEventListener('mousemove', e => {
+    if (!isDraggingWrench) return;
+    const dw = document.getElementById('drag-wrench');
+    dw.style.left = (e.clientX - 16) + 'px';
+    dw.style.top  = (e.clientY - 16) + 'px';
+    // Glow chains if near
+    const sa = document.getElementById('shutdown-area');
+    const r = sa.getBoundingClientRect();
+    const dist = Math.hypot(e.clientX - (r.left + r.width/2), e.clientY - (r.top + r.height/2));
+    sa.classList.toggle('key-target', dist < 80);
+  });
+
+  document.addEventListener('mouseup', e => {
+    if (!isDraggingWrench) return;
+    isDraggingWrench = false;
+    document.getElementById('drag-wrench').style.display = 'none';
+    document.getElementById('shutdown-area').classList.remove('key-target');
+    const sa = document.getElementById('shutdown-area');
+    const r = sa.getBoundingClientRect();
+    const dist = Math.hypot(e.clientX - (r.left + r.width/2), e.clientY - (r.top + r.height/2));
+    if (dist < 80) {
+      unlockChain();
+    } else {
+      // Drop it back
+      document.getElementById('pocket-wrench').style.display = 'block';
+    }
+  });
+
+  function unlockChain() {
+    wrenchTaken = true;
+    const sa = document.getElementById('shutdown-area');
+    const saRect = sa.getBoundingClientRect();
+    const dw = document.getElementById('drag-wrench');
+    // Position wrench above the chains to start
+    dw.style.display = 'block';
+    dw.style.fontSize = '52px';
+    dw.style.transition = 'none';
+
+    let hit = 0;
+    function doSwing() {
+      if (hit >= 3) {
+        // All done — break chain
+        dw.style.display = 'none';
+        document.getElementById('chain-overlay').classList.add('broken');
+        const flash = document.getElementById('flash');
+        flash.style.background = 'rgba(255,200,0,0.15)';
+        flash.classList.add('active');
+        setTimeout(() => { flash.classList.remove('active'); flash.style.background = 'rgba(200,0,0,0.25)'; }, 300);
+        const msg = document.getElementById('locked-msg');
+        msg.style.borderColor = 'rgba(255,200,0,0.6)';
+        msg.style.color = '#ffd060';
+        msg.innerHTML = '🔧 CLANG! Chain broken!<br><span style="font-size:12px;color:rgba(255,255,255,0.5)">Keep solving puzzles...</span>';
+        msg.classList.add('show');
+        setTimeout(() => {
+          msg.classList.remove('show');
+          msg.style.borderColor = '';
+          msg.style.color = '';
+          msg.innerHTML = '🔒 NOT SO FAST!<br><span style="font-size:12px;color:rgba(255,255,255,0.5)">Solve the puzzles first...</span>';
+        }, 2500);
+        return;
+      }
+      hit++;
+      // Raise up big
+      const cx = saRect.left + saRect.width/2;
+      const cy = saRect.top + saRect.height/2;
+      dw.style.transition = 'left 0.15s ease-in, top 0.15s ease-in, font-size 0.15s, transform 0.15s';
+      dw.style.left = (cx - 60) + 'px';
+      dw.style.top  = (cy - 120) + 'px';
+      dw.style.fontSize = (52 + hit * 16) + 'px';
+      dw.style.transform = 'rotate(-60deg)';
+      setTimeout(() => {
+        // Slam DOWN onto chains
+        dw.style.transition = 'left 0.08s ease-in, top 0.08s ease-in, transform 0.08s';
+        dw.style.left = (cx - 30) + 'px';
+        dw.style.top  = (cy - 20) + 'px';
+        dw.style.transform = 'rotate(10deg)';
+        // Shake chains on impact
+        playClang();
+        let s = 0;
+        const shakeIt = setInterval(() => {
+          sa.style.transform = s % 2 === 0 ? 'translateX(5px) rotate(4deg)' : 'translateX(-5px) rotate(-4deg)';
+          s++;
+          if (s > 5) { clearInterval(shakeIt); sa.style.transform = ''; }
+        }, 40);
+        setTimeout(doSwing, 500);
+      }, 200);
+    }
+    doSwing();
+  }
+
+  // ===== WINDOW DRAGGING =====
+  function makeDraggable(handleId, windowId) {
+    const handle = document.getElementById(handleId);
+    const win = document.getElementById(windowId);
+    let dragging = false, ox = 0, oy = 0;
+    handle.addEventListener('mousedown', e => {
+      dragging = true;
+      const rect = win.getBoundingClientRect();
+      ox = e.clientX - rect.left;
+      oy = e.clientY - rect.top;
+      win.style.transform = 'none';
+      win.style.left = rect.left + 'px';
+      win.style.top  = rect.top  + 'px';
+    });
+    document.addEventListener('mousemove', e => {
+      if (!dragging) return;
+      win.style.left = (e.clientX - ox) + 'px';
+      win.style.top  = (e.clientY - oy) + 'px';
+    });
+    document.addEventListener('mouseup', () => { dragging = false; });
+  }
+  makeDraggable('ms-drag-handle',   'minesweeper-window');
+  makeDraggable('calc-drag-handle', 'calculator-window');
+  makeDraggable('word-drag-handle', 'word-window');
+
+  // ===== WORD =====
+  function openWord() {
+    document.getElementById('word-window').classList.add('open');
+    setTimeout(() => document.getElementById('word-text').focus(), 100);
+  }
+  function closeWord() {
+    document.getElementById('word-window').classList.remove('open');
+  }
+
+  // ===== WORD TOOLBAR =====
+  function wordExec(cmd, val) {
+    document.getElementById('word-text').focus();
+    document.execCommand(cmd, false, val || null);
+  }
+
+  document.getElementById('word-font-select').addEventListener('change', function() {
+    wordExec('fontName', this.value);
+    document.getElementById('word-text').focus();
+  });
+
+  document.getElementById('word-font-size').addEventListener('change', function() {
+    // execCommand fontSize only takes 1-7, so we use a span trick
+    const size = parseInt(this.value) || 12;
+    document.getElementById('word-text').focus();
+    document.execCommand('fontSize', false, '7');
+    // Replace the last font size 7 spans with the actual px size
+    const spans = document.getElementById('word-text').querySelectorAll('font[size="7"]');
+    spans.forEach(span => {
+      span.removeAttribute('size');
+      span.style.fontSize = size + 'px';
+    });
+  });
+
+  document.getElementById('word-font-size').addEventListener('keydown', function(e) {
+    if (e.key === 'Enter') this.dispatchEvent(new Event('change'));
+  });
+
+  // B / I / U buttons
+  document.querySelectorAll('.word-btn').forEach(btn => {
+    if (btn.classList.contains('bold'))      btn.addEventListener('mousedown', e => { e.preventDefault(); wordExec('bold'); });
+    if (btn.classList.contains('italic'))    btn.addEventListener('mousedown', e => { e.preventDefault(); wordExec('italic'); });
+    if (btn.classList.contains('underline')) btn.addEventListener('mousedown', e => { e.preventDefault(); wordExec('underline'); });
+  });
+
+  // ===== WORD TYPING =====
+  let motorSpawned = false;
+
+  document.getElementById('word-text').addEventListener('input', () => {
+    const text = document.getElementById('word-text').innerText || '';
+    const words = text.trim().split(/\s+/).filter(w => w.length > 0).length;
+    document.querySelector('#word-status span').textContent =
+      `Page 1 of 1 \u00a0|\u00a0 ${words} word${words !== 1 ? 's' : ''}`;
+    if (!motorSpawned && text.toLowerCase().includes('motor')) {
+      motorSpawned = true;
+      spawnMotor();
+    }
+  });
+
+  // ===== MOTOR =====
+  let motorDelivered = false;
+  let isDraggingMotor = false;
+  let motorOffX = 0, motorOffY = 0;
+  let motorX = 0, motorY = 0;
+  let motorVY = 0;
+  let motorGroundY = 0;
+  let motorHeld = false;
+  let motorRAF = null;
+  let motorLast = 0;
+
+  function spawnMotor() {
+    const pageRect = document.getElementById('word-page').getBoundingClientRect();
+    const motor = document.getElementById('drag-motor');
+    motorX = pageRect.left + pageRect.width / 2 - 32;
+    motorY = pageRect.top  + pageRect.height / 2 - 32;
+    motorGroundY = window.innerHeight - 100;
+    motor.style.left = motorX + 'px';
+    motor.style.top  = motorY + 'px';
+    motor.style.display = 'block';
+    motor.style.opacity = '0';
+    motor.style.transform = 'scale(0.3)';
+    motor.style.transition = 'opacity 0.3s, transform 0.4s cubic-bezier(0.34,1.56,0.64,1)';
+    motor.style.pointerEvents = 'none';
+    playChime();
+    setTimeout(() => {
+      motor.style.opacity = '1';
+      motor.style.transform = 'scale(1)';
+      setTimeout(() => {
+        motor.style.transition = 'none';
+        motor.style.pointerEvents = 'all';
+        motorLast = 0;
+        motorRAF = requestAnimationFrame(motorPhysics);
+        motor.addEventListener('mousedown', motorMouseDown);
+      }, 420);
+    }, 30);
+  }
+
+  function motorMouseDown(e) {
+    if (motorDelivered) return;
+    isDraggingMotor = true;
+    motorHeld = true;
+    motorVY = 0;
+    motorOffX = e.clientX - motorX;
+    motorOffY = e.clientY - motorY;
+    window._mMouseX = e.clientX;
+    window._mMouseY = e.clientY;
+    e.preventDefault();
+    e.stopPropagation();
+  }
+
+  function motorPhysics(ts) {
+    if (motorDelivered) return;
+    const dt = motorLast ? Math.min((ts - motorLast) / 16.67, 3) : 1;
+    motorLast = ts;
+    if (motorHeld) {
+      motorX += ((window._mMouseX - motorOffX) - motorX) * 0.25 * dt;
+      motorY += ((window._mMouseY - motorOffY) - motorY) * 0.25 * dt;
+      motorVY = 0;
+    } else {
+      motorVY += 0.7 * dt;
+      motorY  += motorVY * dt;
+      if (motorY >= motorGroundY) {
+        motorY = motorGroundY;
+        motorVY *= -0.4;
+        if (Math.abs(motorVY) < 1) motorVY = 0;
+        else playThud();
+      }
+    }
+    const motor = document.getElementById('drag-motor');
+    motor.style.left = motorX + 'px';
+    motor.style.top  = motorY + 'px';
+    motorRAF = requestAnimationFrame(motorPhysics);
+  }
+
+  document.addEventListener('mousemove', e => {
+    if (isDraggingMotor) { window._mMouseX = e.clientX; window._mMouseY = e.clientY; }
+    if (isDraggingContraption) { window._cMouseX = e.clientX; window._cMouseY = e.clientY; }
+  });
+
+  document.addEventListener('mouseup', e => {
+    // Motor drop
+    if (isDraggingMotor) {
+      isDraggingMotor = false;
+      motorHeld = false;
+      const rIcon = document.getElementById('roblox-icon-img');
+      const r = rIcon.getBoundingClientRect();
+      if (Math.hypot(e.clientX - (r.left+r.width/2), e.clientY - (r.top+r.height/2)) < 80) {
+        tryAttachMotor();
+      }
+    }
+    // Contraption drop
+    if (isDraggingContraption) {
+      isDraggingContraption = false;
+      contraptionHeld = false;
+      if (robloxOn) {
+        const sa = document.getElementById('shutdown-area');
+        const r = sa.getBoundingClientRect();
+        if (Math.hypot(e.clientX - (r.left+r.width/2), e.clientY - (r.top+r.height/2)) < 80) {
+          contraptionDelivered = true;
+          cancelAnimationFrame(contraptionRAF);
+          stopSawSpin();
+          chainBreakAnimation();
+        }
+      }
+    }
+  });
+
+  function tryAttachMotor() {
+    if (motorDelivered) return;
+    if (!multiplyDelivered) {
+      // neck piece not in yet — just bounce back silently
+      return;
+    }
+    motorDelivered = true;
+    cancelAnimationFrame(motorRAF);
+    const motor = document.getElementById('drag-motor');
+    const rIcon = document.getElementById('roblox-icon-img');
+    const r = rIcon.getBoundingClientRect();
+    motor.style.transition = 'left 0.25s, top 0.25s, opacity 0.3s, transform 0.25s';
+    motor.style.left = (r.left + r.width/2 - 32) + 'px';
+    motor.style.top  = (r.top  + r.height/2 - 32) + 'px';
+    motor.style.transform = 'scale(1.2)';
+    playClang();
+    setTimeout(() => {
+      motor.style.opacity = '0';
+      setTimeout(() => motor.style.display = 'none', 300);
+      // Make icon clickable to power on
+      const appIcon = rIcon.closest('.app-icon');
+      appIcon.onclick = toggleRoblox;
+      rIcon.style.boxShadow = '0 0 20px rgba(255,200,50,0.7)';
+      rIcon.style.outline = '2px dashed rgba(255,200,50,0.5)';
+    }, 280);
+  }
+
+  // ===== ROBLOX ON/OFF + CONTRAPTION =====
+  let robloxOn = false;
+  let sawAngle = 0;
+  let sawRAF = null;
+
+  function toggleRoblox() {
+    if (!motorDelivered || !multiplyDelivered) return;
+    robloxOn = !robloxOn;
+    const rIcon = document.getElementById('roblox-icon-img');
+    if (robloxOn) {
+      rIcon.style.boxShadow = '0 0 24px rgba(100,255,100,0.7)';
+      rIcon.style.outline = '2px solid rgba(100,255,100,0.5)';
+      startSawSpin();
+      // Rumble then rip out
+      let n = 0;
+      const rumble = setInterval(() => {
+        rIcon.style.transform = n%2===0 ? 'rotate(-5deg) scale(1.1)' : 'rotate(5deg) scale(1.1)';
+        n++;
+        if (n > 7) { clearInterval(rumble); rIcon.style.transform = ''; ripOutContraption(); }
+      }, 70);
+    } else {
+      // Can only toggle off from the contraption itself once ripped out
+    }
+  }
+
+  function startSawSpin() {
+    if (sawRAF) return;
+    let last = 0;
+    function loop(ts) {
+      const dt = last ? Math.min((ts-last)/16.67,3) : 1;
+      last = ts;
+      sawAngle += 9 * dt;
+      // In the icon, spin roblox-x-filled around center of star (24,23)
+      const iconX = document.getElementById('roblox-x-filled');
+      if (iconX) {
+        iconX.style.transformOrigin = '24px 23px';
+        iconX.style.transformBox = 'fill-box';
+        iconX.style.transform = `rotate(${sawAngle}deg)`;
+      }
+      // In the contraption, spin the whole saw (star + X together)
+      // Must keep the translate AND add rotate — use attribute not style
+      const cX = document.getElementById('contraption-saw');
+      if (cX) cX.setAttribute('transform', `translate(90,36) rotate(${sawAngle})`);
+      sawRAF = requestAnimationFrame(loop);
+    }
+    sawRAF = requestAnimationFrame(loop);
+  }
+
+  function stopSawSpin() {
+    if (sawRAF) { cancelAnimationFrame(sawRAF); sawRAF = null; }
+  }
+
+  // ===== CONTRAPTION PHYSICS =====
+  let isDraggingContraption = false;
+  let contraptionX = 0, contraptionY = 0;
+  let contraptionVY = 0;
+  let contraptionHeld = false;
+  let contraptionGroundY = 0;
+  let contraptionRAF = null;
+  let contraptionDelivered = false;
+  let cLast = 0;
+
+  function ripOutContraption() {
+    if (contraptionDelivered) return;
+    const rIcon = document.getElementById('roblox-icon-img');
+    const rsvg  = document.getElementById('roblox-svg');
+    if (rsvg) rsvg.style.opacity = '0';
+    rIcon.style.background = 'linear-gradient(135deg,#0a1a44,#111)';
+    rIcon.style.boxShadow = 'none';
+    rIcon.style.outline = 'none';
+    rIcon.closest('.app-icon').onclick = null;
+
+    const r = rIcon.getBoundingClientRect();
+    contraptionX = r.left + r.width/2 - 55;
+    contraptionY = r.top  + r.height/2 - 40;
+    contraptionGroundY = window.innerHeight - 100;
+
+    const c = document.getElementById('roblox-contraption');
+    c.style.left = contraptionX + 'px';
+    c.style.top  = contraptionY + 'px';
+    c.style.display = 'block';
+    c.style.pointerEvents = 'all';
+
+    // Redirect spin to contraption X element
+    stopSawSpin();
+    sawRAF = null;
+    startSawSpin();
+
+    // power dot
+    document.getElementById('contraption-power-dot').style.fill = '#44ff44';
+
+    contraptionVY = -3;
+    cLast = 0;
+    contraptionRAF = requestAnimationFrame(contraptionPhysics);
+
+    c.addEventListener('mousedown', e => {
+      if (contraptionDelivered) return;
+      isDraggingContraption = true;
+      contraptionHeld = true;
+      contraptionVY = 0;
+      window._cMouseX = e.clientX;
+      window._cMouseY = e.clientY;
+      e.preventDefault(); e.stopPropagation();
+    });
+
+    // Click to toggle on/off (only fires if mouse didn't move much — i.e. a tap)
+    let _cDownX = 0, _cDownY = 0;
+    c.addEventListener('mousedown', e => { _cDownX = e.clientX; _cDownY = e.clientY; });
+    c.addEventListener('mouseup', e => {
+      if (contraptionDelivered) return;
+      if (Math.hypot(e.clientX-_cDownX, e.clientY-_cDownY) < 6) {
+        robloxOn = !robloxOn;
+        document.getElementById('contraption-power-dot').style.fill = robloxOn ? '#44ff44' : '#555';
+        if (robloxOn) startSawSpin(); else stopSawSpin();
+      }
+    });
+
+    playClang();
+  }
+
+  function contraptionPhysics(ts) {
+    if (contraptionDelivered) return;
+    const dt = cLast ? Math.min((ts-cLast)/16.67, 3) : 1;
+    cLast = ts;
+    if (contraptionHeld) {
+      contraptionX += ((window._cMouseX||contraptionX+55) - 55 - contraptionX) * 0.2 * dt;
+      contraptionY += ((window._cMouseY||contraptionY+40) - 40 - contraptionY) * 0.2 * dt;
+      contraptionVY = 0;
+    } else {
+      contraptionVY += 0.65 * dt;
+      contraptionY  += contraptionVY * dt;
+      contraptionX   = Math.max(0, Math.min(window.innerWidth-110, contraptionX));
+      if (contraptionY >= contraptionGroundY) {
+        contraptionY = contraptionGroundY;
+        contraptionVY *= -0.38;
+        if (Math.abs(contraptionVY) < 1) contraptionVY = 0;
+        else playThud();
+      }
+    }
+    const c = document.getElementById('roblox-contraption');
+    c.style.left = contraptionX + 'px';
+    c.style.top  = contraptionY + 'px';
+    contraptionRAF = requestAnimationFrame(contraptionPhysics);
+  }
+
+  function chainBreakAnimation() {
+    const c = document.getElementById('roblox-contraption');
+    const sa = document.getElementById('shutdown-area');
+    const r = sa.getBoundingClientRect();
+    c.style.transition = 'left 0.2s, top 0.2s';
+    c.style.left = (r.left - 30) + 'px';
+    c.style.top  = (r.top  - 15) + 'px';
+    playClang();
+    const flash = document.getElementById('flash');
+    flash.style.background = 'rgba(255,200,0,0.2)';
+    flash.classList.add('active');
+    setTimeout(() => { flash.classList.remove('active'); flash.style.background = 'rgba(200,0,0,0.25)'; }, 300);
+    document.getElementById('chain-overlay').classList.add('broken');
+    setTimeout(() => {
+      c.style.opacity = '0';
+      setTimeout(() => { c.style.display='none'; showCalcMsg('⛓️ CRACK! A chain snapped!'); }, 400);
+    }, 500);
+  }
+
+  // ===== CALCULATOR =====
+  let calcDisplay    = '0';
+  let calcHistory    = '';
+  let calcOperand    = null;
+  let calcOperator   = null;
+  let calcJustEvaled = false;
+  let calcMultiplyUsed = false; // track 7 × 2 sequence
+  let calcFlipped    = false;
+  let calcMultiplyGone = false;
+
+  // The magic sequence: 7 × 2 = 14 → flipped = "hi"
+  // We detect: after pressing =, if result is 14 and the operator was ×
+  // Also: if user types 7, then ×, then 2, and hits = → "14" → flip
+
+  function openCalculator() {
+    document.getElementById('calculator-window').classList.add('open');
+    calcReset();
+  }
+  function closeCalculator() {
+    document.getElementById('calculator-window').classList.remove('open');
+    calcReset();
+  }
+
+  // ===== 7-SEGMENT DISPLAY =====
+  // Segments: [top, top-left, top-right, middle, bot-left, bot-right, bottom]
+  const SEG_MAP = {
+    '0': [1,1,1,0,1,1,1],
+    '1': [0,0,1,0,0,1,0],
+    '2': [1,0,1,1,1,0,1],
+    '3': [1,0,1,1,0,1,1],
+    '4': [0,1,1,1,0,1,0],
+    '5': [1,1,0,1,0,1,1],
+    '6': [1,1,0,1,1,1,1],
+    '7': [1,0,1,0,0,1,0],
+    '8': [1,1,1,1,1,1,1],
+    '9': [1,1,1,1,0,1,1],
+    '-': [0,0,0,1,0,0,0],
+    'E': [1,1,0,1,1,0,1],
+    'r': [0,0,0,1,1,0,0],
+    'o': [0,0,0,1,1,1,1],
+  };
+
+  function makeSegSVG(ch, color) {
+    const s = SEG_MAP[ch] || [0,0,0,0,0,0,0];
+    const on = color || '#ffffff';
+    const off = 'rgba(255,255,255,0.07)';
+    const W = 28, H = 52, T = 5, R = 2;
+    // segments: top, tl, tr, mid, bl, br, bot
+    const segs = [
+      // top: horizontal top
+      `<rect x="${T}" y="1" width="${W-T*2}" height="${T}" rx="${R}" fill="${s[0]?on:off}"/>`,
+      // top-left: vertical
+      `<rect x="1" y="${T}" width="${T}" height="${H/2-T-2}" rx="${R}" fill="${s[1]?on:off}"/>`,
+      // top-right: vertical
+      `<rect x="${W-T-1}" y="${T}" width="${T}" height="${H/2-T-2}" rx="${R}" fill="${s[2]?on:off}"/>`,
+      // middle: horizontal mid
+      `<rect x="${T}" y="${H/2-T/2}" width="${W-T*2}" height="${T}" rx="${R}" fill="${s[3]?on:off}"/>`,
+      // bot-left: vertical
+      `<rect x="1" y="${H/2+2}" width="${T}" height="${H/2-T-2}" rx="${R}" fill="${s[4]?on:off}"/>`,
+      // bot-right: vertical
+      `<rect x="${W-T-1}" y="${H/2+2}" width="${T}" height="${H/2-T-2}" rx="${R}" fill="${s[5]?on:off}"/>`,
+      // bottom: horizontal bot
+      `<rect x="${T}" y="${H-T-1}" width="${W-T*2}" height="${T}" rx="${R}" fill="${s[6]?on:off}"/>`,
+    ];
+    return `<svg class="seg-digit" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" xmlns="http://www.w3.org/2000/svg">${segs.join('')}</svg>`;
+  }
+
+  function renderSegDisplay(val, color) {
+    const el = document.getElementById('calc-display');
+    const str = String(val);
+    el.innerHTML = str.split('').map(ch => makeSegSVG(ch, color)).join('');
+  }
+
+  function calcUpdateDisplay(val, hist) {
+    const el = document.getElementById('calc-display');
+    el.classList.remove('flip');
+    calcFlipped = false;
+    renderSegDisplay(val);
+    document.getElementById('calc-history').textContent = hist || '';
+  }
+
+  function calcReset() {
+    calcDisplay = '0'; calcHistory = ''; calcOperand = null;
+    calcOperator = null; calcJustEvaled = false; calcWaitingForOperand = false;
+    calcUpdateDisplay('0', '');
+  }
+
+  function calcFunc(fn) {
+    if (fn === 'AC') { calcReset(); return; }
+    let n = parseFloat(calcDisplay);
+    if (fn === '+/-') { n = -n; calcDisplay = String(n); calcUpdateDisplay(calcDisplay, calcHistory); }
+    if (fn === '%')   { n = n / 100; calcDisplay = String(n); calcUpdateDisplay(calcDisplay, calcHistory); }
+  }
+
+  let calcWaitingForOperand = false; // true after pressing an operator
+
+  function calcNum(d) {
+    if (calcJustEvaled || calcWaitingForOperand) {
+      calcDisplay = d === '.' ? '0.' : d;
+      calcJustEvaled = false;
+      calcWaitingForOperand = false;
+    } else if (calcDisplay === '0' && d !== '.') { calcDisplay = d; }
+    else if (d === '.' && calcDisplay.includes('.')) { return; }
+    else { calcDisplay += d; }
+    calcUpdateDisplay(calcDisplay, calcHistory);
+  }
+
+  function calcOp(op) {
+    // Highlight active op
+    document.querySelectorAll('.calc-btn.type-op').forEach(b => b.classList.remove('active-op'));
+    if (op === '×') {
+      document.getElementById('calc-btn-multiply').classList.add('active-op');
+      calcMultiplyUsed = parseFloat(calcDisplay);
+    }
+
+    if (calcOperator && !calcJustEvaled && !calcWaitingForOperand) {
+      // chain: evaluate previous first
+      calcDoMath();
+    }
+    calcOperand = parseFloat(calcDisplay);
+    calcOperator = op;
+    calcJustEvaled = false;
+    calcWaitingForOperand = true; // next number press should clear display
+    calcHistory = calcDisplay + ' ' + op;
+    calcUpdateDisplay(calcDisplay, calcHistory);
+  }
+
+  function calcDoMath() {
+    if (calcOperand === null || calcOperator === null) return;
+    const a = calcOperand, b = parseFloat(calcDisplay);
+    let result;
+    switch(calcOperator) {
+      case '+': result = a + b; break;
+      case '−': result = a - b; break;
+      case '×': result = a * b; break;
+      case '÷': result = b !== 0 ? a / b : 'Error'; break;
+      default: result = b;
+    }
+    calcHistory = a + ' ' + calcOperator + ' ' + b + ' =';
+    calcDisplay = String(result);
+    calcOperand = null; calcOperator = null;
+    return result;
+  }
+
+  function calcEquals() {
+    if (calcOperator === null) return;
+    document.querySelectorAll('.calc-btn.type-op').forEach(b => b.classList.remove('active-op'));
+
+    const firstOp = calcOperand;
+    const secondOp = parseFloat(calcDisplay);
+    const op = calcOperator;
+    const result = calcDoMath();
+    calcJustEvaled = true;
+    calcUpdateDisplay(calcDisplay, calcHistory);
+
+    // 🎉 MAGIC: any equation = 41 → flip → "hi"!
+    if (result === 41) {
+      triggerHiFlip();
+    }
+  }
+
+  function triggerHiFlip() {
+    if (calcFlipped) return;
+    calcFlipped = true;
+
+    // Small delay so player sees "41" first
+    setTimeout(() => {
+      const el = document.getElementById('calc-display');
+      // Render 41 in orange segments, then flip
+      renderSegDisplay('41', '#ff9f0a');
+      el.classList.add('flip');
+
+      // Show hint tooltip near display
+      const hint = document.getElementById('calc-hint');
+      const rect = document.getElementById('calc-display-area').getBoundingClientRect();
+      hint.style.left = (rect.left - 180) + 'px';
+      hint.style.top  = (rect.top + 20) + 'px';
+      hint.classList.add('show');
+      setTimeout(() => hint.classList.remove('show'), 2800);
+
+      playChime();
+
+      // After a moment, the × symbol breaks off
+      setTimeout(() => launchMultiplyBreakoff(), 1200);
+    }, 300);
+  }
+
+  function launchMultiplyBreakoff() {
+    if (calcMultiplyGone) return;
+    calcMultiplyGone = true;
+
+    const btn = document.getElementById('calc-btn-multiply');
+    btn.classList.add('symbol-gone');
+
+    const btnRect = btn.getBoundingClientRect();
+    const fly = document.getElementById('flying-multiply');
+
+    // Start at button position
+    fly.style.display = 'block';
+    fly.style.left = (btnRect.left + btnRect.width/2 - 22) + 'px';
+    fly.style.top  = (btnRect.top  + btnRect.height/2 - 22) + 'px';
+    fly.style.transition = 'none';
+
+    // Shake and fall
+    playClang();
+    let shakes = 0;
+    const shakeIt = setInterval(() => {
+      fly.style.transform = shakes % 2 === 0 ? 'rotate(-15deg) scale(1.2)' : 'rotate(15deg) scale(0.9)';
+      shakes++;
+      if (shakes > 5) {
+        clearInterval(shakeIt);
+        // Now fall down to taskbar area
+        fly.style.transition = 'left 0.7s cubic-bezier(0.4,0,1,1), top 0.7s cubic-bezier(0.4,0,1,1), transform 0.7s';
+        fly.style.top  = (window.innerHeight - 90) + 'px';
+        fly.style.left = (btnRect.left + 20) + 'px';
+        fly.style.transform = 'rotate(360deg) scale(0.9)';
+        setTimeout(() => {
+          // Now it's draggable — start physics loop
+          fly.classList.add('draggable');
+          fly.style.pointerEvents = 'all';
+          fly.style.transition = 'none';
+          fly.style.transform = 'rotate(0deg)';
+          fly.style.cursor = 'none';
+          // Record where it landed as ground level
+          const r = fly.getBoundingClientRect();
+          pieceX = r.left;
+          pieceY = r.top;
+          groundY = pieceY;
+          window._mouseX = r.left + 22;
+          window._mouseY = r.top + 22;
+          startMultiplyDrag();
+          lastFrameTime = 0;
+          pieceAnimFrame = requestAnimationFrame(piecePhysicsLoop);
+        }, 750);
+      }
+    }, 80);
+  }
+
+  // ===== DRAGGING THE × SYMBOL =====
+  let isDraggingMultiply = false;
+  let multiplyDelivered = false;
+  let dragOffX = 0, dragOffY = 0;
+
+  function startMultiplyDrag() {
+    const fly = document.getElementById('flying-multiply');
+    fly.addEventListener('mousedown', e => {
+      if (multiplyDelivered) return;
+      isDraggingMultiply = true;
+      pieceHeld = true;
+      window._mouseX = e.clientX;
+      window._mouseY = e.clientY;
+      e.preventDefault();
+      e.stopPropagation();
+    });
+  }
+
+  // ===== HEAVY PIECE PHYSICS =====
+  // The piece position is separate from the mouse — it lerps slowly toward mouse
+  // When released it falls back to the ground with gravity
+
+  let pieceX = 0, pieceY = 0;
+  let pieceVY = 0;
+  let groundY = 0;
+  let pieceHeld = false;
+  let pieceAnimFrame = null;
+  let lastFrameTime = 0;
+  const LERP_FAR  = 0.10;   // fast when far
+  const LERP_NEAR = 0.002;  // nearly frozen up close
+  const DRAG_START = 500;   // px — where drag starts increasing
+  const SNAP_DIST  = 70;    // px — snap into Roblox
+  const GRAVITY = 0.6;
+  const BOUNCE_DAMP = 0.35;
+
+  document.addEventListener('mousemove', e => {
+    if (!isDraggingMultiply) return;
+    window._mouseX = e.clientX;
+    window._mouseY = e.clientY;
+  });
+
+  function piecePhysicsLoop(ts) {
+    const fly = document.getElementById('flying-multiply');
+    if (!fly || multiplyDelivered) return;
+
+    // Delta time scaling — keeps speed consistent across frame rates
+    const dt = lastFrameTime ? Math.min((ts - lastFrameTime) / 16.67, 3) : 1;
+    lastFrameTime = ts;
+
+    if (pieceHeld) {
+      const robloxIcon = document.getElementById('roblox-icon-img');
+      let lerp = LERP_FAR;
+      let dist = Infinity;
+      if (robloxIcon) {
+        const r = robloxIcon.getBoundingClientRect();
+        const cx = r.left + r.width/2, cy = r.top + r.height/2;
+        dist = Math.hypot(pieceX + 22 - cx, pieceY + 22 - cy);
+        // Exponential curve — drag gets extreme fast once within DRAG_START
+        const t = Math.min(1, Math.max(0, (dist - SNAP_DIST) / (DRAG_START - SNAP_DIST)));
+        lerp = LERP_NEAR + (LERP_FAR - LERP_NEAR) * (t * t);
+      }
+
+      const tx = (window._mouseX || pieceX) - 22;
+      const ty = (window._mouseY || pieceY) - 22;
+      const lerpDt = 1 - Math.pow(1 - lerp, dt);
+      pieceX += (tx - pieceX) * lerpDt;
+      pieceY += (ty - pieceY) * lerpDt;
+      pieceVY = 0;
+
+      if (dist < SNAP_DIST) {
+        pieceHeld = false;
+        isDraggingMultiply = false;
+        cancelAnimationFrame(pieceAnimFrame);
+        deliverMultiplyToRoblox();
+        return;
+      }
+    } else {
+      pieceVY += GRAVITY * dt;
+      pieceY  += pieceVY * dt;
+      if (pieceY >= groundY) {
+        pieceY = groundY;
+        pieceVY *= -BOUNCE_DAMP;
+        if (Math.abs(pieceVY) < 1) pieceVY = 0;
+        else playThud();
+      }
+    }
+
+    fly.style.left = pieceX + 'px';
+    fly.style.top  = pieceY + 'px';
+
+    pieceAnimFrame = requestAnimationFrame(piecePhysicsLoop);
+  }
+
+  document.addEventListener('mouseup', e => {
+    if (!isDraggingMultiply) return;
+    isDraggingMultiply = false;
+    pieceHeld = false;
+    // Let it fall
+  });
+
+  function deliverMultiplyToRoblox() {
+    if (multiplyDelivered) return;
+    multiplyDelivered = true;
+    const fly = document.getElementById('flying-multiply');
+    const robloxIcon = document.getElementById('roblox-icon-img');
+    robloxIcon.classList.remove('icon-roblox-glow');
+
+    // Snap neck piece onto Roblox icon center
+    const r = robloxIcon.getBoundingClientRect();
+    fly.style.transition = 'left 0.3s cubic-bezier(0.34,1.56,0.64,1), top 0.3s cubic-bezier(0.34,1.56,0.64,1), transform 0.3s, opacity 0.3s';
+    fly.style.left = (r.left + r.width/2 - 22) + 'px';
+    fly.style.top  = (r.top  + r.height/2 - 22) + 'px';
+    fly.style.transform = 'scale(1.4) rotate(0deg)';
+    playClang();
+
+    setTimeout(() => {
+      // Piece snaps into the hole — fill the X with orange
+      fly.style.opacity = '0';
+      setTimeout(() => fly.style.display = 'none', 300);
+
+      // Reveal the orange filled X inside Roblox SVG
+      const filled = document.getElementById('roblox-x-filled');
+      filled.style.transition = 'opacity 0.4s';
+      filled.style.opacity = '1';
+
+      // Shake and glow the icon
+      let s = 0;
+      const shakeIcon = setInterval(() => {
+        robloxIcon.style.transform = s % 2 === 0 ? 'scale(1.12) rotate(-3deg)' : 'scale(1.12) rotate(3deg)';
+        s++;
+        if (s > 5) {
+          clearInterval(shakeIcon);
+          robloxIcon.style.transform = '';
+          robloxIcon.style.boxShadow = '0 0 18px rgba(255,159,10,0.5)';
+        }
+      }, 70);
+
+      playChime();
+      // No message — silent snap
+    }, 320);
+  }
+
+  function showCalcMsg(text) {
+    const msg = document.getElementById('locked-msg');
+    const orig = msg.innerHTML;
+    const origBorder = msg.style.borderColor;
+    const origColor  = msg.style.color;
+    msg.style.borderColor = 'rgba(255,159,10,0.6)';
+    msg.style.color = '#ff9f0a';
+    msg.innerHTML = text;
+    msg.classList.add('show');
+    setTimeout(() => {
+      msg.classList.remove('show');
+      setTimeout(() => {
+        msg.innerHTML = orig;
+        msg.style.borderColor = origBorder;
+        msg.style.color = origColor;
+      }, 200);
+    }, 2800);
+  }
+
+  // Init segment display once all functions are defined
+  renderSegDisplay('0');
+</script>
+</body>
+</html>
