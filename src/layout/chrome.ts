@@ -11,7 +11,6 @@ export interface Cta {
 
 export interface HeaderConfig {
   variant: HeaderVariant
-  whatsapp: boolean
   cta: Cta | null
 }
 
@@ -37,24 +36,23 @@ export function getChrome(pathname: string): Chrome {
   const lang = langFromPath(path)
   const is = (key: keyof typeof PAGE_PATHS) => path === PAGE_PATHS[key][lang]
   const under = (key: keyof typeof PAGE_PATHS) => path.startsWith(PAGE_PATHS[key][lang] + '/')
-  const minimal = (c: Cta | null, whatsapp = true): Chrome => ({
-    header: { variant: 'minimal', whatsapp, cta: c },
+  const minimal = (c: Cta | null): Chrome => ({
+    header: { variant: 'minimal', cta: c },
     footer: true,
   })
 
-  if (is('home'))
-    return { header: { variant: 'home', whatsapp: false, cta: cta('signUp', lang, '#contact') }, footer: true }
-  if (is('blog') || under('blog'))
-    return { header: { variant: 'full', whatsapp: true, cta: cta('signUp', lang, '#contact') }, footer: true }
+  if (is('home')) return { header: { variant: 'home', cta: cta('signUp', lang, '#contact') }, footer: true }
+  if (is('about') || is('blog') || under('blog'))
+    return { header: { variant: 'full', cta: cta('signUp', lang, '#contact') }, footer: true }
   if (under('projects') && path.endsWith('/play')) return { header: null, footer: false }
   // Project pages render the footer themselves, inside their collapsible sign-up panel.
   if (under('projects')) return { header: minimal(cta('signUp', lang, '#signup')).header, footer: false }
-  if (is('projects')) return minimal(cta('signUp', lang, '#contact'), false)
+  if (is('projects')) return minimal(cta('signUp', lang, '#contact'))
   if (is('schools')) return minimal(cta('getStarted', lang, '#school-contact'))
   if (is('partners')) return minimal(cta('getInTouch', lang, '#partner-contact'))
-  if (is('hackathon')) return minimal(cta('messageUs', lang, SITE.whatsapp))
+  if (is('hackathon')) return minimal(cta('messageUs', lang, `mailto:${SITE.email}`))
   if (is('privacy')) return minimal(cta('signUp', lang, PAGE_PATHS.home[lang] + '#contact'))
   if (is('demoDay')) return minimal(null)
   if (is('camp') || is('afterSchool') || is('robotics')) return minimal(cta('signUp', lang, '#contact'))
-  return minimal(null, false)
+  return minimal(null)
 }

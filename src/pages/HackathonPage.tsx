@@ -198,7 +198,7 @@ const META = {
 function En() {
   return (
     <main>
-      <section className="relative flex min-h-dvh flex-col items-center justify-center overflow-hidden bg-plum px-6 pb-32 pt-16 text-center">
+      <section className="relative flex min-h-dvh flex-col items-center justify-center overflow-hidden bg-night px-6 pb-32 pt-16 text-center">
         <img
           src="/design/logo-bulb-paper.png"
           alt=""
@@ -211,7 +211,7 @@ function En() {
         <h1 className="max-w-[18ch] font-display text-5xl font-normal leading-[1.05] text-paper md:text-6xl lg:text-event-hero">
           Hackathon Santibáñez 2026
         </h1>
-        <p className="mt-10 font-display text-2xl font-normal text-highlighter md:text-3xl lg:text-event-title">
+        <p className="mt-10 font-display text-2xl font-normal text-sun md:text-3xl lg:text-event-title">
           AI Makers Lab
         </p>
         <a
@@ -235,7 +235,7 @@ function En() {
           </svg>
         </a>
       </section>
-      <section id="projects" className="relative overflow-hidden bg-plum-deep px-5 py-16 md:px-6 lg:py-20">
+      <section id="projects" className="relative overflow-hidden bg-night-deep px-5 py-16 md:px-6 lg:py-20">
         <div className="starfield" aria-hidden="true">
           <div className="starfield-region starfield-band starfield-wide" aria-hidden="true">
             <svg
@@ -247,25 +247,25 @@ function En() {
               focusable="false"
             >
               <defs>
-                <pattern id="starfield-plum-1440-20260731-35" patternUnits="userSpaceOnUse" width="1440" height="420">
+                <pattern id="starfield-night-1440-20260731-35" patternUnits="userSpaceOnUse" width="1440" height="420">
                   <path
-                    fill="#8B6A82"
+                    fill="#8394a8"
                     opacity="0.5"
                     d="M16 168h4v4h-4ZM464 72h2v2h-2ZM462 74h2v2h-2ZM464 74h2v2h-2ZM466 74h2v2h-2ZM464 76h2v2h-2ZM342 218h2v2h-2ZM146 182h2v2h-2ZM1354 256h2v2h-2ZM894 28h4v4h-4ZM1382 12h4v4h-4ZM452 100h2v2h-2ZM634 312h2v2h-2ZM630 316h2v2h-2ZM634 316h2v2h-2ZM638 316h2v2h-2ZM634 320h2v2h-2ZM12 380h4v4h-4ZM210 30h2v2h-2ZM208 32h2v2h-2ZM210 32h2v2h-2ZM212 32h2v2h-2ZM210 34h2v2h-2ZM512 172h2v2h-2ZM510 174h2v2h-2ZM512 174h2v2h-2ZM514 174h2v2h-2ZM512 176h2v2h-2ZM690 374h4v4h-4ZM72 142h4v4h-4ZM1432 390h2v2h-2ZM820 394h4v4h-4ZM330 242h4v4h-4ZM1044 64h2v2h-2ZM276 140h2v2h-2ZM312 278h4v4h-4ZM608 228h2v2h-2ZM98 106h4v4h-4ZM18 322h2v2h-2ZM16 324h2v2h-2ZM18 324h2v2h-2ZM20 324h2v2h-2ZM18 326h2v2h-2ZM1226 160h2v2h-2ZM898 374h2v2h-2ZM230 214h2v2h-2ZM228 216h2v2h-2ZM230 216h2v2h-2ZM232 216h2v2h-2ZM230 218h2v2h-2ZM10 222h2v2h-2ZM418 50h2v2h-2ZM768 128h2v2h-2ZM766 130h2v2h-2ZM768 130h2v2h-2ZM770 130h2v2h-2ZM768 132h2v2h-2ZM1066 198h2v2h-2ZM28 402h2v2h-2ZM914 264h4v4h-4ZM336 340h4v4h-4ZM510 390h4v4h-4ZM20 230h2v2h-2ZM18 232h2v2h-2ZM20 232h2v2h-2ZM22 232h2v2h-2ZM20 234h2v2h-2Z"
                   />
                   <path
-                    fill="#7A5A72"
+                    fill="#6f8197"
                     opacity="0.38"
                     d="M1246 68h4v4h-4ZM398 4h2v2h-2ZM398 424h2v2h-2ZM1344 328h2v2h-2ZM708 208h2v2h-2ZM352 110h2v2h-2ZM222 350h4v4h-4ZM196 136h2v2h-2ZM716 396h2v2h-2ZM1264 12h2v2h-2ZM1262 14h2v2h-2ZM1264 14h2v2h-2ZM1266 14h2v2h-2ZM1264 16h2v2h-2ZM266 316h4v4h-4ZM350 398h2v2h-2ZM1338 84h4v4h-4ZM1334 88h4v4h-4ZM1338 88h4v4h-4ZM1342 88h4v4h-4ZM1338 92h4v4h-4ZM152 338h2v2h-2ZM150 340h2v2h-2ZM152 340h2v2h-2ZM154 340h2v2h-2ZM152 342h2v2h-2ZM1248 188h4v4h-4ZM236 306h2v2h-2ZM232 310h2v2h-2ZM236 310h2v2h-2ZM240 310h2v2h-2ZM236 314h2v2h-2ZM1002 276h2v2h-2ZM324 246h4v4h-4ZM450 86h2v2h-2ZM448 88h2v2h-2ZM450 88h2v2h-2ZM452 88h2v2h-2ZM450 90h2v2h-2ZM726 360h2v2h-2ZM598 32h2v2h-2ZM1320 256h2v2h-2ZM1318 258h2v2h-2ZM1320 258h2v2h-2ZM1322 258h2v2h-2ZM1320 260h2v2h-2ZM1192 4h2v2h-2ZM1192 424h2v2h-2ZM1374 256h2v2h-2ZM1248 250h4v4h-4ZM82 98h4v4h-4ZM592 348h2v2h-2ZM284 332h2v2h-2ZM282 334h2v2h-2ZM284 334h2v2h-2ZM286 334h2v2h-2ZM284 336h2v2h-2ZM282 94h4v4h-4ZM1114 286h2v2h-2ZM1112 288h2v2h-2ZM1114 288h2v2h-2ZM1116 288h2v2h-2ZM1114 290h2v2h-2ZM854 304h2v2h-2ZM852 306h2v2h-2ZM854 306h2v2h-2ZM856 306h2v2h-2ZM854 308h2v2h-2ZM478 164h2v2h-2ZM324 266h2v2h-2ZM1252 24h4v4h-4ZM166 64h4v4h-4ZM50 402h2v2h-2Z"
                   />
                   <path
-                    fill="#FFC93D"
+                    fill="#ffd23f"
                     opacity="0.34"
                     d="M262 394h2v2h-2ZM260 396h2v2h-2ZM262 396h2v2h-2ZM264 396h2v2h-2ZM262 398h2v2h-2ZM1218 264h2v2h-2ZM922 346h2v2h-2ZM24 356h2v2h-2ZM708 354h2v2h-2ZM968 358h4v4h-4ZM1288 66h4v4h-4ZM728 242h2v2h-2ZM994 196h2v2h-2ZM992 198h2v2h-2ZM994 198h2v2h-2ZM996 198h2v2h-2ZM994 200h2v2h-2ZM720 96h2v2h-2ZM1012 312h2v2h-2ZM1008 316h2v2h-2ZM1012 316h2v2h-2ZM1016 316h2v2h-2ZM1012 320h2v2h-2ZM1344 44h2v2h-2ZM1342 46h2v2h-2ZM1344 46h2v2h-2ZM1346 46h2v2h-2ZM1344 48h2v2h-2ZM454 218h4v4h-4ZM546 38h4v4h-4ZM782 152h2v2h-2ZM900 234h2v2h-2ZM898 236h2v2h-2ZM900 236h2v2h-2ZM902 236h2v2h-2ZM900 238h2v2h-2Z"
                   />
                 </pattern>
               </defs>
-              <rect width="1440" height="100%" fill="url(#starfield-plum-1440-20260731-35)" />
+              <rect width="1440" height="100%" fill="url(#starfield-night-1440-20260731-35)" />
             </svg>
           </div>
           <div className="starfield-region starfield-band starfield-narrow" aria-hidden="true">
@@ -278,25 +278,25 @@ function En() {
               focusable="false"
             >
               <defs>
-                <pattern id="starfield-plum-380-20260731-9" patternUnits="userSpaceOnUse" width="380" height="420">
+                <pattern id="starfield-night-380-20260731-9" patternUnits="userSpaceOnUse" width="380" height="420">
                   <path
-                    fill="#8B6A82"
+                    fill="#8394a8"
                     opacity="0.5"
                     d="M4 168h4v4h-4ZM122 72h2v2h-2ZM120 74h2v2h-2ZM122 74h2v2h-2ZM124 74h2v2h-2ZM122 76h2v2h-2ZM90 218h2v2h-2ZM38 182h2v2h-2ZM358 256h2v2h-2ZM236 28h4v4h-4ZM364 12h4v4h-4ZM120 100h2v2h-2ZM168 312h2v2h-2ZM164 316h2v2h-2ZM168 316h2v2h-2ZM172 316h2v2h-2ZM168 320h2v2h-2Z"
                   />
                   <path
-                    fill="#7A5A72"
+                    fill="#6f8197"
                     opacity="0.38"
                     d="M330 68h4v4h-4ZM106 4h2v2h-2ZM106 424h2v2h-2ZM354 328h2v2h-2ZM186 208h2v2h-2ZM92 110h2v2h-2ZM58 350h4v4h-4ZM52 136h2v2h-2ZM190 396h2v2h-2ZM334 12h2v2h-2ZM332 14h2v2h-2ZM334 14h2v2h-2ZM336 14h2v2h-2ZM334 16h2v2h-2Z"
                   />
                   <path
-                    fill="#FFC93D"
+                    fill="#ffd23f"
                     opacity="0.34"
                     d="M70 394h2v2h-2ZM68 396h2v2h-2ZM70 396h2v2h-2ZM72 396h2v2h-2ZM70 398h2v2h-2ZM322 264h2v2h-2ZM244 346h2v2h-2ZM6 356h2v2h-2Z"
                   />
                 </pattern>
               </defs>
-              <rect width="380" height="100%" fill="url(#starfield-plum-380-20260731-9)" />
+              <rect width="380" height="100%" fill="url(#starfield-night-380-20260731-9)" />
             </svg>
           </div>
         </div>
@@ -309,9 +309,9 @@ function En() {
               <span className="tape tape-a">RRL Chefs</span>
               <Link
                 to="/projects/restaurante-rrl"
-                className="group flex h-full w-full min-w-0 flex-col overflow-hidden rounded-organic-lg bg-plum-raised text-left text-paper shadow-[inset_0_0_0_2px_rgba(253,246,227,0.42)] transition-colors duration-150 hover:bg-plum-hi focus-visible:outline-none focus-visible:ring-[2.5px] focus-visible:ring-highlighter focus-visible:ring-offset-2 focus-visible:ring-offset-plum-deep"
+                className="group flex h-full w-full min-w-0 flex-col overflow-hidden rounded-organic-lg bg-night-raised text-left text-paper shadow-[inset_0_0_0_2px_rgba(255,253,247,0.42)] transition-colors duration-150 hover:bg-night-hi focus-visible:outline-none focus-visible:ring-[2.5px] focus-visible:ring-sun focus-visible:ring-offset-2 focus-visible:ring-offset-night-deep"
               >
-                <span className="relative block aspect-game w-full overflow-hidden bg-plum-deep">
+                <span className="relative block aspect-game w-full overflow-hidden bg-night-deep">
                   <img
                     src="/p/hackathon-santibanez/restaurante-rrl.webp"
                     alt="Restaurante RRL"
@@ -326,7 +326,7 @@ function En() {
                     Restaurante RRL
                   </span>
                   <span
-                    className="flex-none text-paper/50 transition-colors duration-150 group-hover:text-highlighter"
+                    className="flex-none text-paper/50 transition-colors duration-150 group-hover:text-sun"
                     aria-hidden="true"
                   >
                     <svg
@@ -352,9 +352,9 @@ function En() {
               <span className="tape tape-b">Los Greenes</span>
               <Link
                 to="/projects/3d-dam-builder"
-                className="group flex h-full w-full min-w-0 flex-col overflow-hidden rounded-organic-lg bg-plum-raised text-left text-paper shadow-[inset_0_0_0_2px_rgba(253,246,227,0.42)] transition-colors duration-150 hover:bg-plum-hi focus-visible:outline-none focus-visible:ring-[2.5px] focus-visible:ring-highlighter focus-visible:ring-offset-2 focus-visible:ring-offset-plum-deep"
+                className="group flex h-full w-full min-w-0 flex-col overflow-hidden rounded-organic-lg bg-night-raised text-left text-paper shadow-[inset_0_0_0_2px_rgba(255,253,247,0.42)] transition-colors duration-150 hover:bg-night-hi focus-visible:outline-none focus-visible:ring-[2.5px] focus-visible:ring-sun focus-visible:ring-offset-2 focus-visible:ring-offset-night-deep"
               >
-                <span className="relative block aspect-game w-full overflow-hidden bg-plum-deep">
+                <span className="relative block aspect-game w-full overflow-hidden bg-night-deep">
                   <img
                     src="/p/hackathon-santibanez/3d-dam-builder.webp"
                     alt="3D Dam Builder"
@@ -369,7 +369,7 @@ function En() {
                     3D Dam Builder
                   </span>
                   <span
-                    className="flex-none text-paper/50 transition-colors duration-150 group-hover:text-highlighter"
+                    className="flex-none text-paper/50 transition-colors duration-150 group-hover:text-sun"
                     aria-hidden="true"
                   >
                     <svg
@@ -395,9 +395,9 @@ function En() {
               <span className="tape tape-c">Los Greenes</span>
               <Link
                 to="/projects/3d-bike-dodger"
-                className="group flex h-full w-full min-w-0 flex-col overflow-hidden rounded-organic-lg bg-plum-raised text-left text-paper shadow-[inset_0_0_0_2px_rgba(253,246,227,0.42)] transition-colors duration-150 hover:bg-plum-hi focus-visible:outline-none focus-visible:ring-[2.5px] focus-visible:ring-highlighter focus-visible:ring-offset-2 focus-visible:ring-offset-plum-deep"
+                className="group flex h-full w-full min-w-0 flex-col overflow-hidden rounded-organic-lg bg-night-raised text-left text-paper shadow-[inset_0_0_0_2px_rgba(255,253,247,0.42)] transition-colors duration-150 hover:bg-night-hi focus-visible:outline-none focus-visible:ring-[2.5px] focus-visible:ring-sun focus-visible:ring-offset-2 focus-visible:ring-offset-night-deep"
               >
-                <span className="relative block aspect-game w-full overflow-hidden bg-plum-deep">
+                <span className="relative block aspect-game w-full overflow-hidden bg-night-deep">
                   <img
                     src="/p/hackathon-santibanez/3d-bike-dodger.webp"
                     alt="3D Bike Dodger"
@@ -412,7 +412,7 @@ function En() {
                     3D Bike Dodger
                   </span>
                   <span
-                    className="flex-none text-paper/50 transition-colors duration-150 group-hover:text-highlighter"
+                    className="flex-none text-paper/50 transition-colors duration-150 group-hover:text-sun"
                     aria-hidden="true"
                   >
                     <svg
@@ -438,9 +438,9 @@ function En() {
               <span className="tape tape-a">Las Biciclets</span>
               <Link
                 to="/projects/gran-carrera-de-la-isla"
-                className="group flex h-full w-full min-w-0 flex-col overflow-hidden rounded-organic-lg bg-plum-raised text-left text-paper shadow-[inset_0_0_0_2px_rgba(253,246,227,0.42)] transition-colors duration-150 hover:bg-plum-hi focus-visible:outline-none focus-visible:ring-[2.5px] focus-visible:ring-highlighter focus-visible:ring-offset-2 focus-visible:ring-offset-plum-deep"
+                className="group flex h-full w-full min-w-0 flex-col overflow-hidden rounded-organic-lg bg-night-raised text-left text-paper shadow-[inset_0_0_0_2px_rgba(255,253,247,0.42)] transition-colors duration-150 hover:bg-night-hi focus-visible:outline-none focus-visible:ring-[2.5px] focus-visible:ring-sun focus-visible:ring-offset-2 focus-visible:ring-offset-night-deep"
               >
-                <span className="relative block aspect-game w-full overflow-hidden bg-plum-deep">
+                <span className="relative block aspect-game w-full overflow-hidden bg-night-deep">
                   <img
                     src="/p/hackathon-santibanez/gran-carrera-de-la-isla.webp"
                     alt="Gran Carrera de la Isla"
@@ -455,7 +455,7 @@ function En() {
                     Gran Carrera de la Isla
                   </span>
                   <span
-                    className="flex-none text-paper/50 transition-colors duration-150 group-hover:text-highlighter"
+                    className="flex-none text-paper/50 transition-colors duration-150 group-hover:text-sun"
                     aria-hidden="true"
                   >
                     <svg
@@ -481,9 +481,9 @@ function En() {
               <span className="tape tape-b">Las Biciclets</span>
               <Link
                 to="/projects/salto-de-unicornio"
-                className="group flex h-full w-full min-w-0 flex-col overflow-hidden rounded-organic-lg bg-plum-raised text-left text-paper shadow-[inset_0_0_0_2px_rgba(253,246,227,0.42)] transition-colors duration-150 hover:bg-plum-hi focus-visible:outline-none focus-visible:ring-[2.5px] focus-visible:ring-highlighter focus-visible:ring-offset-2 focus-visible:ring-offset-plum-deep"
+                className="group flex h-full w-full min-w-0 flex-col overflow-hidden rounded-organic-lg bg-night-raised text-left text-paper shadow-[inset_0_0_0_2px_rgba(255,253,247,0.42)] transition-colors duration-150 hover:bg-night-hi focus-visible:outline-none focus-visible:ring-[2.5px] focus-visible:ring-sun focus-visible:ring-offset-2 focus-visible:ring-offset-night-deep"
               >
-                <span className="relative block aspect-game w-full overflow-hidden bg-plum-deep">
+                <span className="relative block aspect-game w-full overflow-hidden bg-night-deep">
                   <img
                     src="/p/hackathon-santibanez/salto-de-unicornio.webp"
                     alt="Salto de Unicornio"
@@ -498,7 +498,7 @@ function En() {
                     Salto de Unicornio
                   </span>
                   <span
-                    className="flex-none text-paper/50 transition-colors duration-150 group-hover:text-highlighter"
+                    className="flex-none text-paper/50 transition-colors duration-150 group-hover:text-sun"
                     aria-hidden="true"
                   >
                     <svg
@@ -524,9 +524,9 @@ function En() {
               <span className="tape tape-c">Zanzibar</span>
               <Link
                 to="/projects/mi-tienda-animada"
-                className="group flex h-full w-full min-w-0 flex-col overflow-hidden rounded-organic-lg bg-plum-raised text-left text-paper shadow-[inset_0_0_0_2px_rgba(253,246,227,0.42)] transition-colors duration-150 hover:bg-plum-hi focus-visible:outline-none focus-visible:ring-[2.5px] focus-visible:ring-highlighter focus-visible:ring-offset-2 focus-visible:ring-offset-plum-deep"
+                className="group flex h-full w-full min-w-0 flex-col overflow-hidden rounded-organic-lg bg-night-raised text-left text-paper shadow-[inset_0_0_0_2px_rgba(255,253,247,0.42)] transition-colors duration-150 hover:bg-night-hi focus-visible:outline-none focus-visible:ring-[2.5px] focus-visible:ring-sun focus-visible:ring-offset-2 focus-visible:ring-offset-night-deep"
               >
-                <span className="relative block aspect-game w-full overflow-hidden bg-plum-deep">
+                <span className="relative block aspect-game w-full overflow-hidden bg-night-deep">
                   <img
                     src="/p/hackathon-santibanez/mi-tienda-animada.webp"
                     alt="Mi Tienda Animada"
@@ -541,7 +541,7 @@ function En() {
                     Mi Tienda Animada
                   </span>
                   <span
-                    className="flex-none text-paper/50 transition-colors duration-150 group-hover:text-highlighter"
+                    className="flex-none text-paper/50 transition-colors duration-150 group-hover:text-sun"
                     aria-hidden="true"
                   >
                     <svg
@@ -567,9 +567,9 @@ function En() {
               <span className="tape tape-a">Zanzibar</span>
               <Link
                 to="/projects/mi-tiendita"
-                className="group flex h-full w-full min-w-0 flex-col overflow-hidden rounded-organic-lg bg-plum-raised text-left text-paper shadow-[inset_0_0_0_2px_rgba(253,246,227,0.42)] transition-colors duration-150 hover:bg-plum-hi focus-visible:outline-none focus-visible:ring-[2.5px] focus-visible:ring-highlighter focus-visible:ring-offset-2 focus-visible:ring-offset-plum-deep"
+                className="group flex h-full w-full min-w-0 flex-col overflow-hidden rounded-organic-lg bg-night-raised text-left text-paper shadow-[inset_0_0_0_2px_rgba(255,253,247,0.42)] transition-colors duration-150 hover:bg-night-hi focus-visible:outline-none focus-visible:ring-[2.5px] focus-visible:ring-sun focus-visible:ring-offset-2 focus-visible:ring-offset-night-deep"
               >
-                <span className="relative block aspect-game w-full overflow-hidden bg-plum-deep">
+                <span className="relative block aspect-game w-full overflow-hidden bg-night-deep">
                   <img
                     src="/p/hackathon-santibanez/mi-tiendita.webp"
                     alt="Mi Tiendita"
@@ -584,7 +584,7 @@ function En() {
                     Mi Tiendita
                   </span>
                   <span
-                    className="flex-none text-paper/50 transition-colors duration-150 group-hover:text-highlighter"
+                    className="flex-none text-paper/50 transition-colors duration-150 group-hover:text-sun"
                     aria-hidden="true"
                   >
                     <svg
@@ -610,9 +610,9 @@ function En() {
               <span className="tape tape-b">Luchadores de Santibáñez</span>
               <Link
                 to="/projects/batalla-por-santibanez"
-                className="group flex h-full w-full min-w-0 flex-col overflow-hidden rounded-organic-lg bg-plum-raised text-left text-paper shadow-[inset_0_0_0_2px_rgba(253,246,227,0.42)] transition-colors duration-150 hover:bg-plum-hi focus-visible:outline-none focus-visible:ring-[2.5px] focus-visible:ring-highlighter focus-visible:ring-offset-2 focus-visible:ring-offset-plum-deep"
+                className="group flex h-full w-full min-w-0 flex-col overflow-hidden rounded-organic-lg bg-night-raised text-left text-paper shadow-[inset_0_0_0_2px_rgba(255,253,247,0.42)] transition-colors duration-150 hover:bg-night-hi focus-visible:outline-none focus-visible:ring-[2.5px] focus-visible:ring-sun focus-visible:ring-offset-2 focus-visible:ring-offset-night-deep"
               >
-                <span className="relative block aspect-game w-full overflow-hidden bg-plum-deep">
+                <span className="relative block aspect-game w-full overflow-hidden bg-night-deep">
                   <img
                     src="/p/hackathon-santibanez/batalla-por-santibanez.webp"
                     alt="Batalla por Santibáñez"
@@ -627,7 +627,7 @@ function En() {
                     Batalla por Santibáñez
                   </span>
                   <span
-                    className="flex-none text-paper/50 transition-colors duration-150 group-hover:text-highlighter"
+                    className="flex-none text-paper/50 transition-colors duration-150 group-hover:text-sun"
                     aria-hidden="true"
                   >
                     <svg
@@ -653,9 +653,9 @@ function En() {
               <span className="tape tape-c">Laprensa.es</span>
               <Link
                 to="/projects/en-bici-por-leon"
-                className="group flex h-full w-full min-w-0 flex-col overflow-hidden rounded-organic-lg bg-plum-raised text-left text-paper shadow-[inset_0_0_0_2px_rgba(253,246,227,0.42)] transition-colors duration-150 hover:bg-plum-hi focus-visible:outline-none focus-visible:ring-[2.5px] focus-visible:ring-highlighter focus-visible:ring-offset-2 focus-visible:ring-offset-plum-deep"
+                className="group flex h-full w-full min-w-0 flex-col overflow-hidden rounded-organic-lg bg-night-raised text-left text-paper shadow-[inset_0_0_0_2px_rgba(255,253,247,0.42)] transition-colors duration-150 hover:bg-night-hi focus-visible:outline-none focus-visible:ring-[2.5px] focus-visible:ring-sun focus-visible:ring-offset-2 focus-visible:ring-offset-night-deep"
               >
-                <span className="relative block aspect-game w-full overflow-hidden bg-plum-deep">
+                <span className="relative block aspect-game w-full overflow-hidden bg-night-deep">
                   <img
                     src="/p/hackathon-santibanez/en-bici-por-leon.webp"
                     alt="En Bici por León"
@@ -670,7 +670,7 @@ function En() {
                     En Bici por León
                   </span>
                   <span
-                    className="flex-none text-paper/50 transition-colors duration-150 group-hover:text-highlighter"
+                    className="flex-none text-paper/50 transition-colors duration-150 group-hover:text-sun"
                     aria-hidden="true"
                   >
                     <svg
@@ -696,9 +696,9 @@ function En() {
               <span className="tape tape-a">Laprensa.es</span>
               <Link
                 to="/projects/viaje-a-teleno"
-                className="group flex h-full w-full min-w-0 flex-col overflow-hidden rounded-organic-lg bg-plum-raised text-left text-paper shadow-[inset_0_0_0_2px_rgba(253,246,227,0.42)] transition-colors duration-150 hover:bg-plum-hi focus-visible:outline-none focus-visible:ring-[2.5px] focus-visible:ring-highlighter focus-visible:ring-offset-2 focus-visible:ring-offset-plum-deep"
+                className="group flex h-full w-full min-w-0 flex-col overflow-hidden rounded-organic-lg bg-night-raised text-left text-paper shadow-[inset_0_0_0_2px_rgba(255,253,247,0.42)] transition-colors duration-150 hover:bg-night-hi focus-visible:outline-none focus-visible:ring-[2.5px] focus-visible:ring-sun focus-visible:ring-offset-2 focus-visible:ring-offset-night-deep"
               >
-                <span className="relative block aspect-game w-full overflow-hidden bg-plum-deep">
+                <span className="relative block aspect-game w-full overflow-hidden bg-night-deep">
                   <img
                     src="/p/hackathon-santibanez/viaje-a-teleno.webp"
                     alt="Viaje a la Isla"
@@ -713,7 +713,7 @@ function En() {
                     Viaje a la Isla
                   </span>
                   <span
-                    className="flex-none text-paper/50 transition-colors duration-150 group-hover:text-highlighter"
+                    className="flex-none text-paper/50 transition-colors duration-150 group-hover:text-sun"
                     aria-hidden="true"
                   >
                     <svg
@@ -739,9 +739,9 @@ function En() {
               <span className="tape tape-b">Esniaga</span>
               <Link
                 to="/projects/carrera-en-santibanez"
-                className="group flex h-full w-full min-w-0 flex-col overflow-hidden rounded-organic-lg bg-plum-raised text-left text-paper shadow-[inset_0_0_0_2px_rgba(253,246,227,0.42)] transition-colors duration-150 hover:bg-plum-hi focus-visible:outline-none focus-visible:ring-[2.5px] focus-visible:ring-highlighter focus-visible:ring-offset-2 focus-visible:ring-offset-plum-deep"
+                className="group flex h-full w-full min-w-0 flex-col overflow-hidden rounded-organic-lg bg-night-raised text-left text-paper shadow-[inset_0_0_0_2px_rgba(255,253,247,0.42)] transition-colors duration-150 hover:bg-night-hi focus-visible:outline-none focus-visible:ring-[2.5px] focus-visible:ring-sun focus-visible:ring-offset-2 focus-visible:ring-offset-night-deep"
               >
-                <span className="relative block aspect-game w-full overflow-hidden bg-plum-deep">
+                <span className="relative block aspect-game w-full overflow-hidden bg-night-deep">
                   <img
                     src="/p/hackathon-santibanez/carrera-en-santibanez.webp"
                     alt="Carrera en Santibáñez"
@@ -756,7 +756,7 @@ function En() {
                     Carrera en Santibáñez
                   </span>
                   <span
-                    className="flex-none text-paper/50 transition-colors duration-150 group-hover:text-highlighter"
+                    className="flex-none text-paper/50 transition-colors duration-150 group-hover:text-sun"
                     aria-hidden="true"
                   >
                     <svg
@@ -788,7 +788,7 @@ function En() {
 function Es() {
   return (
     <main>
-      <section className="relative flex min-h-dvh flex-col items-center justify-center overflow-hidden bg-plum px-6 pb-32 pt-16 text-center">
+      <section className="relative flex min-h-dvh flex-col items-center justify-center overflow-hidden bg-night px-6 pb-32 pt-16 text-center">
         <img
           src="/design/logo-bulb-paper.png"
           alt=""
@@ -801,7 +801,7 @@ function Es() {
         <h1 className="max-w-[18ch] font-display text-5xl font-normal leading-[1.05] text-paper md:text-6xl lg:text-event-hero">
           Hackathon Santibáñez 2026
         </h1>
-        <p className="mt-10 font-display text-2xl font-normal text-highlighter md:text-3xl lg:text-event-title">
+        <p className="mt-10 font-display text-2xl font-normal text-sun md:text-3xl lg:text-event-title">
           AI Makers Lab
         </p>
         <a
@@ -825,7 +825,7 @@ function Es() {
           </svg>
         </a>
       </section>
-      <section id="projects" className="relative overflow-hidden bg-plum-deep px-5 py-16 md:px-6 lg:py-20">
+      <section id="projects" className="relative overflow-hidden bg-night-deep px-5 py-16 md:px-6 lg:py-20">
         <div className="starfield" aria-hidden="true">
           <div className="starfield-region starfield-band starfield-wide" aria-hidden="true">
             <svg
@@ -837,25 +837,25 @@ function Es() {
               focusable="false"
             >
               <defs>
-                <pattern id="starfield-plum-1440-20260731-35" patternUnits="userSpaceOnUse" width="1440" height="420">
+                <pattern id="starfield-night-1440-20260731-35" patternUnits="userSpaceOnUse" width="1440" height="420">
                   <path
-                    fill="#8B6A82"
+                    fill="#8394a8"
                     opacity="0.5"
                     d="M16 168h4v4h-4ZM464 72h2v2h-2ZM462 74h2v2h-2ZM464 74h2v2h-2ZM466 74h2v2h-2ZM464 76h2v2h-2ZM342 218h2v2h-2ZM146 182h2v2h-2ZM1354 256h2v2h-2ZM894 28h4v4h-4ZM1382 12h4v4h-4ZM452 100h2v2h-2ZM634 312h2v2h-2ZM630 316h2v2h-2ZM634 316h2v2h-2ZM638 316h2v2h-2ZM634 320h2v2h-2ZM12 380h4v4h-4ZM210 30h2v2h-2ZM208 32h2v2h-2ZM210 32h2v2h-2ZM212 32h2v2h-2ZM210 34h2v2h-2ZM512 172h2v2h-2ZM510 174h2v2h-2ZM512 174h2v2h-2ZM514 174h2v2h-2ZM512 176h2v2h-2ZM690 374h4v4h-4ZM72 142h4v4h-4ZM1432 390h2v2h-2ZM820 394h4v4h-4ZM330 242h4v4h-4ZM1044 64h2v2h-2ZM276 140h2v2h-2ZM312 278h4v4h-4ZM608 228h2v2h-2ZM98 106h4v4h-4ZM18 322h2v2h-2ZM16 324h2v2h-2ZM18 324h2v2h-2ZM20 324h2v2h-2ZM18 326h2v2h-2ZM1226 160h2v2h-2ZM898 374h2v2h-2ZM230 214h2v2h-2ZM228 216h2v2h-2ZM230 216h2v2h-2ZM232 216h2v2h-2ZM230 218h2v2h-2ZM10 222h2v2h-2ZM418 50h2v2h-2ZM768 128h2v2h-2ZM766 130h2v2h-2ZM768 130h2v2h-2ZM770 130h2v2h-2ZM768 132h2v2h-2ZM1066 198h2v2h-2ZM28 402h2v2h-2ZM914 264h4v4h-4ZM336 340h4v4h-4ZM510 390h4v4h-4ZM20 230h2v2h-2ZM18 232h2v2h-2ZM20 232h2v2h-2ZM22 232h2v2h-2ZM20 234h2v2h-2Z"
                   />
                   <path
-                    fill="#7A5A72"
+                    fill="#6f8197"
                     opacity="0.38"
                     d="M1246 68h4v4h-4ZM398 4h2v2h-2ZM398 424h2v2h-2ZM1344 328h2v2h-2ZM708 208h2v2h-2ZM352 110h2v2h-2ZM222 350h4v4h-4ZM196 136h2v2h-2ZM716 396h2v2h-2ZM1264 12h2v2h-2ZM1262 14h2v2h-2ZM1264 14h2v2h-2ZM1266 14h2v2h-2ZM1264 16h2v2h-2ZM266 316h4v4h-4ZM350 398h2v2h-2ZM1338 84h4v4h-4ZM1334 88h4v4h-4ZM1338 88h4v4h-4ZM1342 88h4v4h-4ZM1338 92h4v4h-4ZM152 338h2v2h-2ZM150 340h2v2h-2ZM152 340h2v2h-2ZM154 340h2v2h-2ZM152 342h2v2h-2ZM1248 188h4v4h-4ZM236 306h2v2h-2ZM232 310h2v2h-2ZM236 310h2v2h-2ZM240 310h2v2h-2ZM236 314h2v2h-2ZM1002 276h2v2h-2ZM324 246h4v4h-4ZM450 86h2v2h-2ZM448 88h2v2h-2ZM450 88h2v2h-2ZM452 88h2v2h-2ZM450 90h2v2h-2ZM726 360h2v2h-2ZM598 32h2v2h-2ZM1320 256h2v2h-2ZM1318 258h2v2h-2ZM1320 258h2v2h-2ZM1322 258h2v2h-2ZM1320 260h2v2h-2ZM1192 4h2v2h-2ZM1192 424h2v2h-2ZM1374 256h2v2h-2ZM1248 250h4v4h-4ZM82 98h4v4h-4ZM592 348h2v2h-2ZM284 332h2v2h-2ZM282 334h2v2h-2ZM284 334h2v2h-2ZM286 334h2v2h-2ZM284 336h2v2h-2ZM282 94h4v4h-4ZM1114 286h2v2h-2ZM1112 288h2v2h-2ZM1114 288h2v2h-2ZM1116 288h2v2h-2ZM1114 290h2v2h-2ZM854 304h2v2h-2ZM852 306h2v2h-2ZM854 306h2v2h-2ZM856 306h2v2h-2ZM854 308h2v2h-2ZM478 164h2v2h-2ZM324 266h2v2h-2ZM1252 24h4v4h-4ZM166 64h4v4h-4ZM50 402h2v2h-2Z"
                   />
                   <path
-                    fill="#FFC93D"
+                    fill="#ffd23f"
                     opacity="0.34"
                     d="M262 394h2v2h-2ZM260 396h2v2h-2ZM262 396h2v2h-2ZM264 396h2v2h-2ZM262 398h2v2h-2ZM1218 264h2v2h-2ZM922 346h2v2h-2ZM24 356h2v2h-2ZM708 354h2v2h-2ZM968 358h4v4h-4ZM1288 66h4v4h-4ZM728 242h2v2h-2ZM994 196h2v2h-2ZM992 198h2v2h-2ZM994 198h2v2h-2ZM996 198h2v2h-2ZM994 200h2v2h-2ZM720 96h2v2h-2ZM1012 312h2v2h-2ZM1008 316h2v2h-2ZM1012 316h2v2h-2ZM1016 316h2v2h-2ZM1012 320h2v2h-2ZM1344 44h2v2h-2ZM1342 46h2v2h-2ZM1344 46h2v2h-2ZM1346 46h2v2h-2ZM1344 48h2v2h-2ZM454 218h4v4h-4ZM546 38h4v4h-4ZM782 152h2v2h-2ZM900 234h2v2h-2ZM898 236h2v2h-2ZM900 236h2v2h-2ZM902 236h2v2h-2ZM900 238h2v2h-2Z"
                   />
                 </pattern>
               </defs>
-              <rect width="1440" height="100%" fill="url(#starfield-plum-1440-20260731-35)" />
+              <rect width="1440" height="100%" fill="url(#starfield-night-1440-20260731-35)" />
             </svg>
           </div>
           <div className="starfield-region starfield-band starfield-narrow" aria-hidden="true">
@@ -868,25 +868,25 @@ function Es() {
               focusable="false"
             >
               <defs>
-                <pattern id="starfield-plum-380-20260731-9" patternUnits="userSpaceOnUse" width="380" height="420">
+                <pattern id="starfield-night-380-20260731-9" patternUnits="userSpaceOnUse" width="380" height="420">
                   <path
-                    fill="#8B6A82"
+                    fill="#8394a8"
                     opacity="0.5"
                     d="M4 168h4v4h-4ZM122 72h2v2h-2ZM120 74h2v2h-2ZM122 74h2v2h-2ZM124 74h2v2h-2ZM122 76h2v2h-2ZM90 218h2v2h-2ZM38 182h2v2h-2ZM358 256h2v2h-2ZM236 28h4v4h-4ZM364 12h4v4h-4ZM120 100h2v2h-2ZM168 312h2v2h-2ZM164 316h2v2h-2ZM168 316h2v2h-2ZM172 316h2v2h-2ZM168 320h2v2h-2Z"
                   />
                   <path
-                    fill="#7A5A72"
+                    fill="#6f8197"
                     opacity="0.38"
                     d="M330 68h4v4h-4ZM106 4h2v2h-2ZM106 424h2v2h-2ZM354 328h2v2h-2ZM186 208h2v2h-2ZM92 110h2v2h-2ZM58 350h4v4h-4ZM52 136h2v2h-2ZM190 396h2v2h-2ZM334 12h2v2h-2ZM332 14h2v2h-2ZM334 14h2v2h-2ZM336 14h2v2h-2ZM334 16h2v2h-2Z"
                   />
                   <path
-                    fill="#FFC93D"
+                    fill="#ffd23f"
                     opacity="0.34"
                     d="M70 394h2v2h-2ZM68 396h2v2h-2ZM70 396h2v2h-2ZM72 396h2v2h-2ZM70 398h2v2h-2ZM322 264h2v2h-2ZM244 346h2v2h-2ZM6 356h2v2h-2Z"
                   />
                 </pattern>
               </defs>
-              <rect width="380" height="100%" fill="url(#starfield-plum-380-20260731-9)" />
+              <rect width="380" height="100%" fill="url(#starfield-night-380-20260731-9)" />
             </svg>
           </div>
         </div>
@@ -899,9 +899,9 @@ function Es() {
               <span className="tape tape-a">RRL Chefs</span>
               <Link
                 to="/es/proyectos/restaurante-rrl"
-                className="group flex h-full w-full min-w-0 flex-col overflow-hidden rounded-organic-lg bg-plum-raised text-left text-paper shadow-[inset_0_0_0_2px_rgba(253,246,227,0.42)] transition-colors duration-150 hover:bg-plum-hi focus-visible:outline-none focus-visible:ring-[2.5px] focus-visible:ring-highlighter focus-visible:ring-offset-2 focus-visible:ring-offset-plum-deep"
+                className="group flex h-full w-full min-w-0 flex-col overflow-hidden rounded-organic-lg bg-night-raised text-left text-paper shadow-[inset_0_0_0_2px_rgba(255,253,247,0.42)] transition-colors duration-150 hover:bg-night-hi focus-visible:outline-none focus-visible:ring-[2.5px] focus-visible:ring-sun focus-visible:ring-offset-2 focus-visible:ring-offset-night-deep"
               >
-                <span className="relative block aspect-game w-full overflow-hidden bg-plum-deep">
+                <span className="relative block aspect-game w-full overflow-hidden bg-night-deep">
                   <img
                     src="/p/hackathon-santibanez/restaurante-rrl.webp"
                     alt="Restaurante RRL"
@@ -916,7 +916,7 @@ function Es() {
                     Restaurante RRL
                   </span>
                   <span
-                    className="flex-none text-paper/50 transition-colors duration-150 group-hover:text-highlighter"
+                    className="flex-none text-paper/50 transition-colors duration-150 group-hover:text-sun"
                     aria-hidden="true"
                   >
                     <svg
@@ -942,9 +942,9 @@ function Es() {
               <span className="tape tape-b">Los Greenes</span>
               <Link
                 to="/es/proyectos/3d-dam-builder"
-                className="group flex h-full w-full min-w-0 flex-col overflow-hidden rounded-organic-lg bg-plum-raised text-left text-paper shadow-[inset_0_0_0_2px_rgba(253,246,227,0.42)] transition-colors duration-150 hover:bg-plum-hi focus-visible:outline-none focus-visible:ring-[2.5px] focus-visible:ring-highlighter focus-visible:ring-offset-2 focus-visible:ring-offset-plum-deep"
+                className="group flex h-full w-full min-w-0 flex-col overflow-hidden rounded-organic-lg bg-night-raised text-left text-paper shadow-[inset_0_0_0_2px_rgba(255,253,247,0.42)] transition-colors duration-150 hover:bg-night-hi focus-visible:outline-none focus-visible:ring-[2.5px] focus-visible:ring-sun focus-visible:ring-offset-2 focus-visible:ring-offset-night-deep"
               >
-                <span className="relative block aspect-game w-full overflow-hidden bg-plum-deep">
+                <span className="relative block aspect-game w-full overflow-hidden bg-night-deep">
                   <img
                     src="/p/hackathon-santibanez/3d-dam-builder.webp"
                     alt="3D Dam Builder"
@@ -959,7 +959,7 @@ function Es() {
                     3D Dam Builder
                   </span>
                   <span
-                    className="flex-none text-paper/50 transition-colors duration-150 group-hover:text-highlighter"
+                    className="flex-none text-paper/50 transition-colors duration-150 group-hover:text-sun"
                     aria-hidden="true"
                   >
                     <svg
@@ -985,9 +985,9 @@ function Es() {
               <span className="tape tape-c">Los Greenes</span>
               <Link
                 to="/es/proyectos/3d-bike-dodger"
-                className="group flex h-full w-full min-w-0 flex-col overflow-hidden rounded-organic-lg bg-plum-raised text-left text-paper shadow-[inset_0_0_0_2px_rgba(253,246,227,0.42)] transition-colors duration-150 hover:bg-plum-hi focus-visible:outline-none focus-visible:ring-[2.5px] focus-visible:ring-highlighter focus-visible:ring-offset-2 focus-visible:ring-offset-plum-deep"
+                className="group flex h-full w-full min-w-0 flex-col overflow-hidden rounded-organic-lg bg-night-raised text-left text-paper shadow-[inset_0_0_0_2px_rgba(255,253,247,0.42)] transition-colors duration-150 hover:bg-night-hi focus-visible:outline-none focus-visible:ring-[2.5px] focus-visible:ring-sun focus-visible:ring-offset-2 focus-visible:ring-offset-night-deep"
               >
-                <span className="relative block aspect-game w-full overflow-hidden bg-plum-deep">
+                <span className="relative block aspect-game w-full overflow-hidden bg-night-deep">
                   <img
                     src="/p/hackathon-santibanez/3d-bike-dodger.webp"
                     alt="3D Bike Dodger"
@@ -1002,7 +1002,7 @@ function Es() {
                     3D Bike Dodger
                   </span>
                   <span
-                    className="flex-none text-paper/50 transition-colors duration-150 group-hover:text-highlighter"
+                    className="flex-none text-paper/50 transition-colors duration-150 group-hover:text-sun"
                     aria-hidden="true"
                   >
                     <svg
@@ -1028,9 +1028,9 @@ function Es() {
               <span className="tape tape-a">Las Biciclets</span>
               <Link
                 to="/es/proyectos/gran-carrera-de-la-isla"
-                className="group flex h-full w-full min-w-0 flex-col overflow-hidden rounded-organic-lg bg-plum-raised text-left text-paper shadow-[inset_0_0_0_2px_rgba(253,246,227,0.42)] transition-colors duration-150 hover:bg-plum-hi focus-visible:outline-none focus-visible:ring-[2.5px] focus-visible:ring-highlighter focus-visible:ring-offset-2 focus-visible:ring-offset-plum-deep"
+                className="group flex h-full w-full min-w-0 flex-col overflow-hidden rounded-organic-lg bg-night-raised text-left text-paper shadow-[inset_0_0_0_2px_rgba(255,253,247,0.42)] transition-colors duration-150 hover:bg-night-hi focus-visible:outline-none focus-visible:ring-[2.5px] focus-visible:ring-sun focus-visible:ring-offset-2 focus-visible:ring-offset-night-deep"
               >
-                <span className="relative block aspect-game w-full overflow-hidden bg-plum-deep">
+                <span className="relative block aspect-game w-full overflow-hidden bg-night-deep">
                   <img
                     src="/p/hackathon-santibanez/gran-carrera-de-la-isla.webp"
                     alt="Gran Carrera de la Isla"
@@ -1045,7 +1045,7 @@ function Es() {
                     Gran Carrera de la Isla
                   </span>
                   <span
-                    className="flex-none text-paper/50 transition-colors duration-150 group-hover:text-highlighter"
+                    className="flex-none text-paper/50 transition-colors duration-150 group-hover:text-sun"
                     aria-hidden="true"
                   >
                     <svg
@@ -1071,9 +1071,9 @@ function Es() {
               <span className="tape tape-b">Las Biciclets</span>
               <Link
                 to="/es/proyectos/salto-de-unicornio"
-                className="group flex h-full w-full min-w-0 flex-col overflow-hidden rounded-organic-lg bg-plum-raised text-left text-paper shadow-[inset_0_0_0_2px_rgba(253,246,227,0.42)] transition-colors duration-150 hover:bg-plum-hi focus-visible:outline-none focus-visible:ring-[2.5px] focus-visible:ring-highlighter focus-visible:ring-offset-2 focus-visible:ring-offset-plum-deep"
+                className="group flex h-full w-full min-w-0 flex-col overflow-hidden rounded-organic-lg bg-night-raised text-left text-paper shadow-[inset_0_0_0_2px_rgba(255,253,247,0.42)] transition-colors duration-150 hover:bg-night-hi focus-visible:outline-none focus-visible:ring-[2.5px] focus-visible:ring-sun focus-visible:ring-offset-2 focus-visible:ring-offset-night-deep"
               >
-                <span className="relative block aspect-game w-full overflow-hidden bg-plum-deep">
+                <span className="relative block aspect-game w-full overflow-hidden bg-night-deep">
                   <img
                     src="/p/hackathon-santibanez/salto-de-unicornio.webp"
                     alt="Salto de Unicornio"
@@ -1088,7 +1088,7 @@ function Es() {
                     Salto de Unicornio
                   </span>
                   <span
-                    className="flex-none text-paper/50 transition-colors duration-150 group-hover:text-highlighter"
+                    className="flex-none text-paper/50 transition-colors duration-150 group-hover:text-sun"
                     aria-hidden="true"
                   >
                     <svg
@@ -1114,9 +1114,9 @@ function Es() {
               <span className="tape tape-c">Zanzibar</span>
               <Link
                 to="/es/proyectos/mi-tienda-animada"
-                className="group flex h-full w-full min-w-0 flex-col overflow-hidden rounded-organic-lg bg-plum-raised text-left text-paper shadow-[inset_0_0_0_2px_rgba(253,246,227,0.42)] transition-colors duration-150 hover:bg-plum-hi focus-visible:outline-none focus-visible:ring-[2.5px] focus-visible:ring-highlighter focus-visible:ring-offset-2 focus-visible:ring-offset-plum-deep"
+                className="group flex h-full w-full min-w-0 flex-col overflow-hidden rounded-organic-lg bg-night-raised text-left text-paper shadow-[inset_0_0_0_2px_rgba(255,253,247,0.42)] transition-colors duration-150 hover:bg-night-hi focus-visible:outline-none focus-visible:ring-[2.5px] focus-visible:ring-sun focus-visible:ring-offset-2 focus-visible:ring-offset-night-deep"
               >
-                <span className="relative block aspect-game w-full overflow-hidden bg-plum-deep">
+                <span className="relative block aspect-game w-full overflow-hidden bg-night-deep">
                   <img
                     src="/p/hackathon-santibanez/mi-tienda-animada.webp"
                     alt="Mi Tienda Animada"
@@ -1131,7 +1131,7 @@ function Es() {
                     Mi Tienda Animada
                   </span>
                   <span
-                    className="flex-none text-paper/50 transition-colors duration-150 group-hover:text-highlighter"
+                    className="flex-none text-paper/50 transition-colors duration-150 group-hover:text-sun"
                     aria-hidden="true"
                   >
                     <svg
@@ -1157,9 +1157,9 @@ function Es() {
               <span className="tape tape-a">Zanzibar</span>
               <Link
                 to="/es/proyectos/mi-tiendita"
-                className="group flex h-full w-full min-w-0 flex-col overflow-hidden rounded-organic-lg bg-plum-raised text-left text-paper shadow-[inset_0_0_0_2px_rgba(253,246,227,0.42)] transition-colors duration-150 hover:bg-plum-hi focus-visible:outline-none focus-visible:ring-[2.5px] focus-visible:ring-highlighter focus-visible:ring-offset-2 focus-visible:ring-offset-plum-deep"
+                className="group flex h-full w-full min-w-0 flex-col overflow-hidden rounded-organic-lg bg-night-raised text-left text-paper shadow-[inset_0_0_0_2px_rgba(255,253,247,0.42)] transition-colors duration-150 hover:bg-night-hi focus-visible:outline-none focus-visible:ring-[2.5px] focus-visible:ring-sun focus-visible:ring-offset-2 focus-visible:ring-offset-night-deep"
               >
-                <span className="relative block aspect-game w-full overflow-hidden bg-plum-deep">
+                <span className="relative block aspect-game w-full overflow-hidden bg-night-deep">
                   <img
                     src="/p/hackathon-santibanez/mi-tiendita.webp"
                     alt="Mi Tiendita"
@@ -1174,7 +1174,7 @@ function Es() {
                     Mi Tiendita
                   </span>
                   <span
-                    className="flex-none text-paper/50 transition-colors duration-150 group-hover:text-highlighter"
+                    className="flex-none text-paper/50 transition-colors duration-150 group-hover:text-sun"
                     aria-hidden="true"
                   >
                     <svg
@@ -1200,9 +1200,9 @@ function Es() {
               <span className="tape tape-b">Luchadores de Santibáñez</span>
               <Link
                 to="/es/proyectos/batalla-por-santibanez"
-                className="group flex h-full w-full min-w-0 flex-col overflow-hidden rounded-organic-lg bg-plum-raised text-left text-paper shadow-[inset_0_0_0_2px_rgba(253,246,227,0.42)] transition-colors duration-150 hover:bg-plum-hi focus-visible:outline-none focus-visible:ring-[2.5px] focus-visible:ring-highlighter focus-visible:ring-offset-2 focus-visible:ring-offset-plum-deep"
+                className="group flex h-full w-full min-w-0 flex-col overflow-hidden rounded-organic-lg bg-night-raised text-left text-paper shadow-[inset_0_0_0_2px_rgba(255,253,247,0.42)] transition-colors duration-150 hover:bg-night-hi focus-visible:outline-none focus-visible:ring-[2.5px] focus-visible:ring-sun focus-visible:ring-offset-2 focus-visible:ring-offset-night-deep"
               >
-                <span className="relative block aspect-game w-full overflow-hidden bg-plum-deep">
+                <span className="relative block aspect-game w-full overflow-hidden bg-night-deep">
                   <img
                     src="/p/hackathon-santibanez/batalla-por-santibanez.webp"
                     alt="Batalla por Santibáñez"
@@ -1217,7 +1217,7 @@ function Es() {
                     Batalla por Santibáñez
                   </span>
                   <span
-                    className="flex-none text-paper/50 transition-colors duration-150 group-hover:text-highlighter"
+                    className="flex-none text-paper/50 transition-colors duration-150 group-hover:text-sun"
                     aria-hidden="true"
                   >
                     <svg
@@ -1243,9 +1243,9 @@ function Es() {
               <span className="tape tape-c">Laprensa.es</span>
               <Link
                 to="/es/proyectos/en-bici-por-leon"
-                className="group flex h-full w-full min-w-0 flex-col overflow-hidden rounded-organic-lg bg-plum-raised text-left text-paper shadow-[inset_0_0_0_2px_rgba(253,246,227,0.42)] transition-colors duration-150 hover:bg-plum-hi focus-visible:outline-none focus-visible:ring-[2.5px] focus-visible:ring-highlighter focus-visible:ring-offset-2 focus-visible:ring-offset-plum-deep"
+                className="group flex h-full w-full min-w-0 flex-col overflow-hidden rounded-organic-lg bg-night-raised text-left text-paper shadow-[inset_0_0_0_2px_rgba(255,253,247,0.42)] transition-colors duration-150 hover:bg-night-hi focus-visible:outline-none focus-visible:ring-[2.5px] focus-visible:ring-sun focus-visible:ring-offset-2 focus-visible:ring-offset-night-deep"
               >
-                <span className="relative block aspect-game w-full overflow-hidden bg-plum-deep">
+                <span className="relative block aspect-game w-full overflow-hidden bg-night-deep">
                   <img
                     src="/p/hackathon-santibanez/en-bici-por-leon.webp"
                     alt="En Bici por León"
@@ -1260,7 +1260,7 @@ function Es() {
                     En Bici por León
                   </span>
                   <span
-                    className="flex-none text-paper/50 transition-colors duration-150 group-hover:text-highlighter"
+                    className="flex-none text-paper/50 transition-colors duration-150 group-hover:text-sun"
                     aria-hidden="true"
                   >
                     <svg
@@ -1286,9 +1286,9 @@ function Es() {
               <span className="tape tape-a">Laprensa.es</span>
               <Link
                 to="/es/proyectos/viaje-a-teleno"
-                className="group flex h-full w-full min-w-0 flex-col overflow-hidden rounded-organic-lg bg-plum-raised text-left text-paper shadow-[inset_0_0_0_2px_rgba(253,246,227,0.42)] transition-colors duration-150 hover:bg-plum-hi focus-visible:outline-none focus-visible:ring-[2.5px] focus-visible:ring-highlighter focus-visible:ring-offset-2 focus-visible:ring-offset-plum-deep"
+                className="group flex h-full w-full min-w-0 flex-col overflow-hidden rounded-organic-lg bg-night-raised text-left text-paper shadow-[inset_0_0_0_2px_rgba(255,253,247,0.42)] transition-colors duration-150 hover:bg-night-hi focus-visible:outline-none focus-visible:ring-[2.5px] focus-visible:ring-sun focus-visible:ring-offset-2 focus-visible:ring-offset-night-deep"
               >
-                <span className="relative block aspect-game w-full overflow-hidden bg-plum-deep">
+                <span className="relative block aspect-game w-full overflow-hidden bg-night-deep">
                   <img
                     src="/p/hackathon-santibanez/viaje-a-teleno.webp"
                     alt="Viaje a la Isla"
@@ -1303,7 +1303,7 @@ function Es() {
                     Viaje a la Isla
                   </span>
                   <span
-                    className="flex-none text-paper/50 transition-colors duration-150 group-hover:text-highlighter"
+                    className="flex-none text-paper/50 transition-colors duration-150 group-hover:text-sun"
                     aria-hidden="true"
                   >
                     <svg
@@ -1329,9 +1329,9 @@ function Es() {
               <span className="tape tape-b">Esniaga</span>
               <Link
                 to="/es/proyectos/carrera-en-santibanez"
-                className="group flex h-full w-full min-w-0 flex-col overflow-hidden rounded-organic-lg bg-plum-raised text-left text-paper shadow-[inset_0_0_0_2px_rgba(253,246,227,0.42)] transition-colors duration-150 hover:bg-plum-hi focus-visible:outline-none focus-visible:ring-[2.5px] focus-visible:ring-highlighter focus-visible:ring-offset-2 focus-visible:ring-offset-plum-deep"
+                className="group flex h-full w-full min-w-0 flex-col overflow-hidden rounded-organic-lg bg-night-raised text-left text-paper shadow-[inset_0_0_0_2px_rgba(255,253,247,0.42)] transition-colors duration-150 hover:bg-night-hi focus-visible:outline-none focus-visible:ring-[2.5px] focus-visible:ring-sun focus-visible:ring-offset-2 focus-visible:ring-offset-night-deep"
               >
-                <span className="relative block aspect-game w-full overflow-hidden bg-plum-deep">
+                <span className="relative block aspect-game w-full overflow-hidden bg-night-deep">
                   <img
                     src="/p/hackathon-santibanez/carrera-en-santibanez.webp"
                     alt="Carrera en Santibáñez"
@@ -1346,7 +1346,7 @@ function Es() {
                     Carrera en Santibáñez
                   </span>
                   <span
-                    className="flex-none text-paper/50 transition-colors duration-150 group-hover:text-highlighter"
+                    className="flex-none text-paper/50 transition-colors duration-150 group-hover:text-sun"
                     aria-hidden="true"
                   >
                     <svg

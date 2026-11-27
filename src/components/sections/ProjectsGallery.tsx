@@ -5,6 +5,7 @@ import CreamStarfield from '@/components/projects/CreamStarfield'
 import { PROJECTS, projectPath, type Project } from '@/content/projects'
 import type { Lang } from '@/lib/lang'
 import { SITE } from '@/lib/site'
+import Button from '@/components/Button'
 
 export interface ProjectsGalleryProps {
   lang: Lang
@@ -32,10 +33,7 @@ const IMAGE_CLASS =
   'object-cover object-top transition-transform duration-500 group-hover:scale-105 motion-reduce:transition-none motion-reduce:group-hover:scale-100 h-full w-full'
 
 const CARD_LINK_CLASS =
-  'group block h-full overflow-hidden rounded-organic-lg bg-paper shadow-[inset_0_0_0_2.5px_#16110E] transition-[transform,background-color] duration-150 group-hover/card:translate-x-[6px] group-hover/card:translate-y-[6px] group-hover/card:bg-linen motion-reduce:transition-none motion-reduce:group-hover/card:translate-x-0 motion-reduce:group-hover/card:translate-y-0'
-
-const CTA_CLASS =
-  'inline-flex items-center justify-center gap-2 font-sans font-extrabold transition-[background-color,transform,box-shadow] duration-150 text-center focus-visible:outline-none focus-visible:ring-[2.5px] focus-visible:ring-ember focus-visible:ring-offset-2 px-6 py-3.5 text-base rounded-cut bg-ember text-white shadow-[inset_0_0_0_2.5px_#16110E,0_5px_0_#8A2C07] hover:bg-ember-hover hover:translate-y-[3px] hover:shadow-[inset_0_0_0_2.5px_#16110E,0_2px_0_#8A2C07] active:translate-y-[3px] active:shadow-[inset_0_0_0_2.5px_#16110E,0_2px_0_#8A2C07]'
+  'group block h-full overflow-hidden rounded-organic-lg bg-paper shadow-[inset_0_0_0_2.5px_#12171d] transition-[transform,background-color] duration-150 group-hover/card:translate-x-[6px] group-hover/card:translate-y-[6px] group-hover/card:bg-mist motion-reduce:transition-none motion-reduce:group-hover/card:translate-x-0 motion-reduce:group-hover/card:translate-y-0'
 
 function tiltClass(index: number): string {
   const position = TILTED_POSITIONS.indexOf(index % TILT_PERIOD)
@@ -57,7 +55,7 @@ function CardImage({ project, priority }: { project: Project; priority: boolean 
 
   if (failed) {
     return (
-      <div className="absolute inset-0 flex items-center justify-center overflow-hidden bg-plum-deep">
+      <div className="absolute inset-0 flex items-center justify-center overflow-hidden bg-night-deep">
         <span className="font-display text-3xl font-normal text-paper/70">{initials(project.name)}</span>
       </div>
     )
@@ -86,18 +84,18 @@ interface ProjectCardProps {
 function ProjectCard({ project, lang, index }: ProjectCardProps) {
   return (
     <div
-      className={`displaces-field group/card relative min-w-0 ${tiltClass(index)} rounded-organic-lg shadow-[6px_6px_0_rgba(22,17,14,0.12)] transition-shadow duration-150 hover:shadow-none motion-reduce:transition-none`}
+      className={`displaces-field group/card relative min-w-0 ${tiltClass(index)} rounded-organic-lg shadow-[6px_6px_0_rgba(18,23,29,0.12)] transition-shadow duration-150 hover:shadow-none motion-reduce:transition-none`}
     >
       <Link to={projectPath(lang, project.slug)} className={CARD_LINK_CLASS}>
-        <div className="relative aspect-photo overflow-hidden bg-plum-deep">
+        <div className="relative aspect-photo overflow-hidden bg-night-deep">
           <CardImage project={project} priority={index === 0} />
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute inset-0 rounded-organic-lg rounded-bl-none rounded-br-none shadow-[inset_0_0_0_2px_rgba(22,17,14,0.85)]"
+            className="pointer-events-none absolute inset-0 rounded-organic-lg rounded-bl-none rounded-br-none shadow-[inset_0_0_0_2px_rgba(18,23,29,0.85)]"
           />
         </div>
         <div className="border-t-[2.5px] border-ink px-4 pb-4 pt-3">
-          <p className="font-display text-lg font-normal leading-tight text-ink transition-colors group-hover:text-ember-hover">
+          <p className="font-display text-lg font-normal leading-tight text-ink transition-colors group-hover:text-cobalt-hover">
             {project.name}
           </p>
         </div>
@@ -124,7 +122,7 @@ export default function ProjectsGallery({ lang }: ProjectsGalleryProps) {
             </div>
           </section>
           <section className="relative z-10 px-6 pb-16">
-            <div className="mx-auto max-w-5xl">
+            <div className="mx-auto max-w-6xl">
               <div className="grid gap-x-6 gap-y-9 sm:grid-cols-2 lg:grid-cols-3">
                 {PROJECTS.map((project, index) => (
                   <ProjectCard key={project.slug} project={project} lang={lang} index={index} />
@@ -133,12 +131,10 @@ export default function ProjectsGallery({ lang }: ProjectsGalleryProps) {
             </div>
           </section>
         </div>
-        <section className="bg-linen px-6 py-16">
+        <section className="bg-mist px-6 py-16">
           <div className="mx-auto max-w-3xl text-center">
             <h2 className="font-display font-normal text-2xl md:text-3xl mb-6">{copy.ctaHeadline}</h2>
-            <a href="#contact" className={CTA_CLASS}>
-              {copy.ctaText}
-            </a>
+            <Button href="#contact">{copy.ctaText}</Button>
           </div>
         </section>
       </main>

@@ -17,12 +17,12 @@ const COPY = {
 } as const satisfies Record<Lang, Record<string, string>>
 
 const BUTTON_CLASS =
-  'inline-flex items-center justify-center gap-2 font-sans font-extrabold transition-[background-color,transform,box-shadow] duration-150 text-center focus-visible:outline-none focus-visible:ring-[2.5px] focus-visible:ring-ember focus-visible:ring-offset-2 px-6 py-3.5 text-base rounded-cut bg-ember text-white shadow-[inset_0_0_0_2.5px_#16110E,0_5px_0_#8A2C07] hover:bg-ember-hover hover:translate-y-[3px] hover:shadow-[inset_0_0_0_2.5px_#16110E,0_2px_0_#8A2C07] active:translate-y-[3px] active:shadow-[inset_0_0_0_2.5px_#16110E,0_2px_0_#8A2C07]'
+  'inline-flex items-center justify-center gap-2 font-sans font-extrabold transition-[background-color,transform,box-shadow] duration-150 text-center focus-visible:outline-none focus-visible:ring-[2.5px] focus-visible:ring-cobalt focus-visible:ring-offset-2 px-6 py-3.5 text-base rounded-cut bg-cobalt text-white shadow-[inset_0_0_0_2.5px_#12171d,0_5px_0_#26359a] hover:bg-cobalt-hover hover:translate-y-[3px] hover:shadow-[inset_0_0_0_2.5px_#12171d,0_2px_0_#26359a] active:translate-y-[3px] active:shadow-[inset_0_0_0_2.5px_#12171d,0_2px_0_#26359a]'
 
 interface BlogCtaProps {
   lang: Lang
-  /** Background utility for the band: the index uses linen, posts use paper. */
-  background: 'bg-linen' | 'bg-paper'
+  /** Background utility for the band: the index uses mist, posts use paper. */
+  background: 'bg-mist' | 'bg-paper'
   withSchoolsLink?: boolean
 }
 
@@ -39,7 +39,7 @@ export default function BlogCta({ lang, background, withSchoolsLink = false }: B
           <div className="mt-7">
             <Link
               to={PAGE_PATHS.schools[lang]}
-              className="inline-flex min-h-11 items-center gap-2 rounded-organic-sm px-1 text-base font-bold text-ember-deep transition-colors hover:text-ember focus-visible:outline-none focus-visible:shadow-[inset_0_0_0_2.5px_#FF6B5B]"
+              className="inline-flex min-h-11 items-center gap-2 rounded-organic-sm px-1 text-base font-bold text-cobalt-deep transition-colors hover:text-cobalt focus-visible:outline-none focus-visible:shadow-[inset_0_0_0_2.5px_#FF6B5B]"
             >
               {copy.schools}
               <span aria-hidden="true">→</span>

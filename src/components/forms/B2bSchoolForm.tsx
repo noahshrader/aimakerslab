@@ -3,7 +3,7 @@ import { PAGE_PATHS } from '@/i18n/routes'
 import { SITE } from '@/lib/site'
 import FormError from './FormError'
 import { Honeypot, PrivacyNote, RadioOption, SubmitButton, TextAreaField, TextField } from './FormFields'
-import { CARD_PLUM, LEGEND_CLASS, formTheme } from './theme'
+import { CARD_NIGHT, LEGEND_CLASS, formTheme } from './theme'
 import { formText, useLeadForm } from './useLeadForm'
 
 interface B2bSchoolFormProps {
@@ -66,7 +66,7 @@ const COPY = {
   },
 } as const
 
-const theme = formTheme('plum')
+const theme = formTheme('night')
 
 export default function B2bSchoolForm({ lang, onSubmittedChange }: B2bSchoolFormProps) {
   const copy = COPY[lang]
@@ -102,7 +102,7 @@ export default function B2bSchoolForm({ lang, onSubmittedChange }: B2bSchoolForm
 
   if (status === 'success') {
     return (
-      <div className={`text-left ${CARD_PLUM} md:p-9`}>
+      <div className={`text-left ${CARD_NIGHT} md:p-9`}>
         <div className="text-center py-10" role="status" aria-live="polite">
           <h2 className={`font-display text-xl font-normal mb-2 ${theme.heading}`}>{copy.success}</h2>
           <p className={theme.body}>{copy.successNote}</p>
@@ -112,7 +112,7 @@ export default function B2bSchoolForm({ lang, onSubmittedChange }: B2bSchoolForm
   }
 
   return (
-    <div className={`text-left ${CARD_PLUM} md:p-9`}>
+    <div className={`text-left ${CARD_NIGHT} md:p-9`}>
       <form onSubmit={onSubmit} className="space-y-4 text-left">
         <Honeypot />
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">

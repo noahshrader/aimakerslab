@@ -37,7 +37,7 @@ export default function PlayPage() {
 
   if (!project) {
     return (
-      <main className="flex min-h-svh flex-col items-center justify-center bg-plum-deep px-6 text-center text-paper">
+      <main className="flex min-h-svh flex-col items-center justify-center bg-night-deep px-6 text-center text-paper">
         <h1 className="font-display text-3xl font-normal">{NOT_FOUND[lang].title}</h1>
         <Link to={PAGE_PATHS.projects[lang]} className="mt-6 text-lg font-bold text-paper/80 hover:text-paper">
           {NOT_FOUND[lang].back}

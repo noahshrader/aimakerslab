@@ -3,6 +3,7 @@ import B2bForm from '@/components/sections/B2bForm'
 import DrawnUnderlines from '@/components/sections/DrawnUnderlines'
 import { useLang } from '@/lib/lang'
 import { usePageMeta } from '@/lib/meta'
+import Button from '@/components/Button'
 
 const META = {
   en: {
@@ -195,7 +196,7 @@ const META = {
                 name: 'How do we start?',
                 acceptedAnswer: {
                   '@type': 'Answer',
-                  text: 'Fill in the interest form below with your school and role, and we’ll get back to you to set up a short conversation and scope the right format. Prefer WhatsApp or email? Also fine: info@aikidsclub.org.',
+                  text: 'Fill in the interest form below with your school and role, and we’ll get back to you to set up a short conversation and scope the right format. Prefer email? Also fine: info@aikidsclub.org.',
                 },
               },
             ],
@@ -411,7 +412,7 @@ const META = {
                 name: '¿Cómo empezamos?',
                 acceptedAnswer: {
                   '@type': 'Answer',
-                  text: 'Rellena el formulario de interés de abajo con tu colegio y tu rol, y os responderemos para concretar una conversación corta y definir el formato adecuado. ¿Preferís WhatsApp o email? También vale: info@aikidsclub.org.',
+                  text: 'Rellena el formulario de interés de abajo con tu colegio y tu rol, y os responderemos para concretar una conversación corta y definir el formato adecuado. ¿Preferís email? También vale: info@aikidsclub.org.',
                 },
               },
             ],
@@ -429,7 +430,7 @@ function En() {
         <div className="mx-auto w-full max-w-6xl px-4 py-10 md:px-6 md:py-14">
           <div className="grid min-w-0 items-center gap-10 md:grid-cols-[1.15fr_0.85fr] md:gap-12 xl:grid-cols-[1fr_1fr]">
             <div className="min-w-0">
-              <p className="mb-3 font-mono text-xs font-bold uppercase tracking-widest text-ember-deep">
+              <p className="mb-3 font-mono text-xs font-bold uppercase tracking-widest text-cobalt-deep">
                 For schools and parent associations
               </p>
               <h1
@@ -449,12 +450,7 @@ function En() {
                 rest.
               </p>
               <div className="flex flex-col sm:flex-row sm:items-center gap-3 mb-4">
-                <a
-                  href="#school-contact"
-                  className="inline-flex items-center justify-center gap-2 font-sans font-extrabold transition-[background-color,transform,box-shadow] duration-150 text-center focus-visible:outline-none focus-visible:ring-[2.5px] focus-visible:ring-ember focus-visible:ring-offset-2 px-6 py-3.5 text-base rounded-cut bg-ember text-white shadow-[inset_0_0_0_2.5px_#16110E,0_5px_0_#8A2C07] hover:bg-ember-hover hover:translate-y-[3px] hover:shadow-[inset_0_0_0_2.5px_#16110E,0_2px_0_#8A2C07] active:translate-y-[3px] active:shadow-[inset_0_0_0_2.5px_#16110E,0_2px_0_#8A2C07] "
-                >
-                  Get started
-                </a>
+                <Button href="#school-contact">Get started</Button>
                 <a
                   href="#proof"
                   className="inline-flex min-h-[48px] items-center justify-center px-5 py-3 text-sm font-semibold text-ink-2 hover:text-ink transition-colors"
@@ -465,54 +461,12 @@ function En() {
                   </span>
                 </a>
               </div>
-              <div className="@container mt-2">
-                <div className="border-t border-ink/15 pt-4">
-                  <div className="flex w-fit items-center gap-2 @[380px]:gap-3">
-                    <span className="shrink-0 whitespace-nowrap pb-[0.72px] font-mono text-[9px] uppercase leading-none tracking-[0.16em] text-ink-3">
-                      Featured in
-                    </span>
-                    <a
-                      href="https://www.elespanol.com/alicante/economia/innovacion/20260315/neoyorquino-brian-greene-lanza-alicante-pionero-curso-ia-ninos-basado-pensamiento-critico/1003744167940_0.html"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="group flex min-h-11 items-center"
-                    >
-                      <img
-                        src="/logos/el-espanol-centered.svg"
-                        alt="El Español"
-                        width="140"
-                        height="31"
-                        loading="lazy"
-                        decoding="async"
-                        className="h-auto w-[76px] transition-opacity @[290px]:w-[96px] @[380px]:w-[140px] opacity-70 group-hover:opacity-100"
-                      />
-                    </a>
-                    <span className="h-[3px] w-[3px] shrink-0 rounded-full bg-ink-4" aria-hidden="true" />
-                    <a
-                      href="https://www.lanuevacronica.com/actualidad/inteligencia-artificial-aprende-ser-pueblo-en-santibanez-isla_201665_102.html"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="group flex min-h-11 items-center"
-                    >
-                      <img
-                        src="/logos/la-nueva-cronica.svg"
-                        alt="La Nueva Crónica"
-                        width="147"
-                        height="17"
-                        loading="lazy"
-                        decoding="async"
-                        className="h-auto w-[80px] transition-opacity @[290px]:w-[101px] @[380px]:w-[147px] opacity-70 group-hover:opacity-100"
-                      />
-                    </a>
-                  </div>
-                </div>
-              </div>
             </div>
             <div className="relative min-w-0 rotate-tilt-a">
               <img
                 src="/ai-kids-club/IMG_7290-spark-screen.webp"
                 alt="A student building her app in Spark, projected on the wall of an AI Makers Lab session at Torre Juana"
-                className="aspect-landscape w-full rounded-organic-lg object-cover shadow-[0_0_0_3px_#16110E,12px_12px_0_rgba(22,17,14,0.13)]"
+                className="aspect-landscape w-full rounded-organic-lg object-cover shadow-[0_0_0_3px_#12171d,12px_12px_0_rgba(18,23,29,0.13)]"
                 loading="eager"
                 decoding="async"
                 fetchPriority="high"
@@ -525,7 +479,7 @@ function En() {
         </div>
       </section>
       <section className="relative  py-14 md:py-20 px-5 md:px-6 bg-paper text-ink  ">
-        <div className="relative z-10 max-w-5xl mx-auto">
+        <div className="relative z-10 max-w-6xl mx-auto">
           <header className="text-center">
             <h2 className="font-display font-normal text-2xl md:text-3xl ">What Parents Say</h2>
             <div className="mb-8 mt-4 flex justify-center">
@@ -540,8 +494,8 @@ function En() {
                     className="h-[22px] w-[22px]"
                     style={{ transform: 'rotate(-2deg)' }}
                     viewBox="0 0 24 24"
-                    fill="#FFC93D"
-                    stroke="#16110E"
+                    fill="#ffd23f"
+                    stroke="#12171d"
                     strokeWidth="1.7"
                     strokeLinejoin="round"
                     strokeLinecap="round"
@@ -553,8 +507,8 @@ function En() {
                     className="h-[22px] w-[22px]"
                     style={{ transform: 'rotate(1.5deg)' }}
                     viewBox="0 0 24 24"
-                    fill="#FFC93D"
-                    stroke="#16110E"
+                    fill="#ffd23f"
+                    stroke="#12171d"
                     strokeWidth="1.7"
                     strokeLinejoin="round"
                     strokeLinecap="round"
@@ -566,8 +520,8 @@ function En() {
                     className="h-[22px] w-[22px]"
                     style={{ transform: 'rotate(-0.5deg)' }}
                     viewBox="0 0 24 24"
-                    fill="#FFC93D"
-                    stroke="#16110E"
+                    fill="#ffd23f"
+                    stroke="#12171d"
                     strokeWidth="1.7"
                     strokeLinejoin="round"
                     strokeLinecap="round"
@@ -579,8 +533,8 @@ function En() {
                     className="h-[22px] w-[22px]"
                     style={{ transform: 'rotate(2deg)' }}
                     viewBox="0 0 24 24"
-                    fill="#FFC93D"
-                    stroke="#16110E"
+                    fill="#ffd23f"
+                    stroke="#12171d"
                     strokeWidth="1.7"
                     strokeLinejoin="round"
                     strokeLinecap="round"
@@ -592,8 +546,8 @@ function En() {
                     className="h-[22px] w-[22px]"
                     style={{ transform: 'rotate(-1.5deg)' }}
                     viewBox="0 0 24 24"
-                    fill="#FFC93D"
-                    stroke="#16110E"
+                    fill="#ffd23f"
+                    stroke="#12171d"
                     strokeWidth="1.7"
                     strokeLinejoin="round"
                     strokeLinecap="round"
@@ -717,7 +671,7 @@ function En() {
           </div>
         </div>
       </section>
-      <section id="why" className="relative  py-14 md:py-20 px-5 md:px-6 bg-plum text-paper  scroll-mt-28">
+      <section id="why" className="relative  py-14 md:py-20 px-5 md:px-6 bg-night text-paper  scroll-mt-28">
         <div className="relative z-10 max-w-3xl mx-auto">
           <div className="text-center">
             <p className="mb-3 font-mono text-xs font-bold uppercase tracking-widest text-flame">Why now</p>
@@ -735,8 +689,8 @@ function En() {
           </div>
         </div>
       </section>
-      <section id="proof" className="relative  py-14 md:py-20 px-5 md:px-6 bg-linen text-ink  scroll-mt-28">
-        <div className="relative z-10 max-w-5xl mx-auto">
+      <section id="proof" className="relative  py-14 md:py-20 px-5 md:px-6 bg-mist text-ink  scroll-mt-28">
+        <div className="relative z-10 max-w-6xl mx-auto">
           <h2 className="font-display font-normal text-2xl md:text-3xl mb-2 text-center">What students build</h2>
           <p className="text-ink-3 mb-8 text-center">
             Real student projects, most built with no prior experience. Open one and try it.
@@ -744,7 +698,7 @@ function En() {
           <div className="grid md:grid-cols-3 gap-6">
             <Link
               to="/projects/pixel-palace"
-              className="group relative aspect-[3/4] md:aspect-[4/5] rounded-organic-lg overflow-hidden shadow-[inset_0_0_0_2px_rgba(22,17,14,0.42)] transition-transform duration-150 hover:-translate-y-1"
+              className="group relative aspect-[3/4] md:aspect-[4/5] rounded-organic-lg overflow-hidden shadow-[inset_0_0_0_2px_rgba(18,23,29,0.42)] transition-transform duration-150 hover:-translate-y-1"
             >
               <img
                 src="/mini-camp/optimized/palace-background-card.webp"
@@ -755,7 +709,7 @@ function En() {
                 decoding="async"
                 sizes="(min-width: 768px) 33vw, 100vw"
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-plum/85 via-plum/40 to-transparent" />
+              <div className="absolute inset-0 bg-gradient-to-t from-night/85 via-night/40 to-transparent" />
               <div className="absolute bottom-0 left-0 right-0 p-5 text-paper">
                 <h3 className="font-display text-xl font-normal mb-1">Pixel Palace</h3>
                 <p className="text-paper/90 text-sm mb-1">A retro arcade with 6 playable games</p>
@@ -764,7 +718,7 @@ function En() {
             </Link>
             <Link
               to="/projects/shadowlight"
-              className="group relative aspect-[3/4] md:aspect-[4/5] rounded-organic-lg overflow-hidden shadow-[inset_0_0_0_2px_rgba(22,17,14,0.42)] transition-transform duration-150 hover:-translate-y-1"
+              className="group relative aspect-[3/4] md:aspect-[4/5] rounded-organic-lg overflow-hidden shadow-[inset_0_0_0_2px_rgba(18,23,29,0.42)] transition-transform duration-150 hover:-translate-y-1"
             >
               <img
                 src="/mini-camp/optimized/shadowlight-cover-card.webp"
@@ -775,7 +729,7 @@ function En() {
                 decoding="async"
                 sizes="(min-width: 768px) 33vw, 100vw"
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-plum/85 via-plum/40 to-transparent" />
+              <div className="absolute inset-0 bg-gradient-to-t from-night/85 via-night/40 to-transparent" />
               <div className="absolute bottom-0 left-0 right-0 p-5 text-paper">
                 <h3 className="font-display text-xl font-normal mb-1">ShadowLight</h3>
                 <p className="text-paper/90 text-sm mb-1">A complete superhero comic book</p>
@@ -784,7 +738,7 @@ function En() {
             </Link>
             <Link
               to="/projects/halloween"
-              className="group relative aspect-[3/4] md:aspect-[4/5] rounded-organic-lg overflow-hidden shadow-[inset_0_0_0_2px_rgba(22,17,14,0.42)] transition-transform duration-150 hover:-translate-y-1"
+              className="group relative aspect-[3/4] md:aspect-[4/5] rounded-organic-lg overflow-hidden shadow-[inset_0_0_0_2px_rgba(18,23,29,0.42)] transition-transform duration-150 hover:-translate-y-1"
             >
               <img
                 src="/mini-camp/optimized/halloween-cover-card.webp"
@@ -795,7 +749,7 @@ function En() {
                 decoding="async"
                 sizes="(min-width: 768px) 33vw, 100vw"
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-plum/85 via-plum/40 to-transparent" />
+              <div className="absolute inset-0 bg-gradient-to-t from-night/85 via-night/40 to-transparent" />
               <div className="absolute bottom-0 left-0 right-0 p-5 text-paper">
                 <h3 className="font-display text-xl font-normal mb-1">Halloween House</h3>
                 <p className="text-paper/90 text-sm mb-1">A 7-chapter mystery novel</p>
@@ -804,19 +758,16 @@ function En() {
             </Link>
           </div>
           <div className="mt-10 text-center">
-            <Link
-              to="/projects"
-              className="inline-flex items-center justify-center gap-2 font-sans font-extrabold transition-[background-color,transform,box-shadow] duration-150 text-center focus-visible:outline-none focus-visible:ring-[2.5px] focus-visible:ring-ember focus-visible:ring-offset-2 px-4 py-2.5 text-sm rounded-cut bg-white text-ink shadow-[inset_0_0_0_2.5px_#16110E,0_5px_0_rgba(22,17,14,0.22)] hover:bg-butter hover:translate-y-[3px] hover:shadow-[inset_0_0_0_2.5px_#16110E,0_2px_0_rgba(22,17,14,0.22)] active:translate-y-[3px] active:shadow-[inset_0_0_0_2.5px_#16110E,0_2px_0_rgba(22,17,14,0.22)] "
-            >
+            <Button href="/projects" tone="white" size="sm">
               See all projects
-            </Link>
+            </Button>
           </div>
         </div>
       </section>
       <section id="thinking" className="relative  py-14 md:py-20 px-5 md:px-6 bg-paper text-ink  scroll-mt-28">
-        <div className="relative z-10 max-w-5xl mx-auto">
+        <div className="relative z-10 max-w-6xl mx-auto">
           <div className="max-w-3xl mx-auto text-center mb-10">
-            <p className="mb-3 font-mono text-xs font-bold uppercase tracking-widest text-ember-deep">The method</p>
+            <p className="mb-3 font-mono text-xs font-bold uppercase tracking-widest text-cobalt-deep">The method</p>
             <h2
               data-underline-host="colegios-thinking"
               className="relative font-display font-normal text-2xl md:text-3xl mb-4"
@@ -878,7 +829,7 @@ function En() {
           </div>
           <div className="mt-8 grid gap-4 sm:grid-cols-2">
             <figure>
-              <div className="relative aspect-[4/3] overflow-hidden rounded-organic-md shadow-[inset_0_0_0_2px_rgba(22,17,14,0.42)]">
+              <div className="relative aspect-[4/3] overflow-hidden rounded-organic-md shadow-[inset_0_0_0_2px_rgba(18,23,29,0.42)]">
                 <img
                   src="/blog/creator-kid-drawing.jpg"
                   alt="A young student drawing a project plan by hand in an AI Makers Lab session"
@@ -892,7 +843,7 @@ function En() {
               <figcaption className="mt-2 text-sm text-ink-3">The plan starts on paper.</figcaption>
             </figure>
             <figure>
-              <div className="relative aspect-[4/3] overflow-hidden rounded-organic-md shadow-[inset_0_0_0_2px_rgba(22,17,14,0.42)]">
+              <div className="relative aspect-[4/3] overflow-hidden rounded-organic-md shadow-[inset_0_0_0_2px_rgba(18,23,29,0.42)]">
                 <img
                   src="/blog/creator-drawing-to-ai.jpg"
                   alt="A child’s hand-drawn house next to a tablet showing the same idea built with AI"
@@ -912,9 +863,9 @@ function En() {
         id="spark"
         className="relative  py-14 md:py-20 px-5 md:px-6 bg-paper text-ink border-y border-ink/15 scroll-mt-28"
       >
-        <div className="relative z-10 max-w-5xl mx-auto">
+        <div className="relative z-10 max-w-6xl mx-auto">
           <div className="max-w-3xl mx-auto text-center mb-10">
-            <p className="mb-3 font-mono text-xs font-bold uppercase tracking-widest text-ember-deep">The platform</p>
+            <p className="mb-3 font-mono text-xs font-bold uppercase tracking-widest text-cobalt-deep">The platform</p>
             <h2 className="font-display font-normal text-2xl md:text-3xl mb-4">
               Students create in Spark, our own AI platform for kids
             </h2>
@@ -950,7 +901,7 @@ function En() {
         </div>
       </section>
       <section id="safety" className="relative  py-14 md:py-20 px-5 md:px-6 bg-sky-tint text-ink  scroll-mt-28">
-        <div className="relative z-10 max-w-5xl mx-auto">
+        <div className="relative z-10 max-w-6xl mx-auto">
           <h2 className="font-display font-normal text-2xl md:text-3xl mb-4">Safety and responsible AI use</h2>
           <p className="text-ink-2 leading-relaxed text-lg mb-6">
             The instructor leads every session and controls every AI tool students touch. What we add on top of Spark’s
@@ -988,8 +939,8 @@ function En() {
           </div>
         </div>
       </section>
-      <section id="formats" className="relative  py-14 md:py-20 px-5 md:px-6 bg-linen text-ink  scroll-mt-28">
-        <div className="relative z-10 max-w-5xl mx-auto">
+      <section id="formats" className="relative  py-14 md:py-20 px-5 md:px-6 bg-mist text-ink  scroll-mt-28">
+        <div className="relative z-10 max-w-6xl mx-auto">
           <h2 className="font-display font-normal text-2xl md:text-3xl mb-2 text-center">How it runs at your school</h2>
           <p className="text-ink-3 mb-8 text-center">
             The weekly program is the heart of it. A full school-year curriculum built to teach six critical AI skills:
@@ -1019,7 +970,7 @@ function En() {
           </div>
           <div className="mt-8 grid gap-4 sm:grid-cols-2">
             <figure>
-              <div className="relative aspect-[4/3] overflow-hidden rounded-organic-md shadow-[inset_0_0_0_2px_rgba(22,17,14,0.42)]">
+              <div className="relative aspect-[4/3] overflow-hidden rounded-organic-md shadow-[inset_0_0_0_2px_rgba(18,23,29,0.42)]">
                 <img
                   src="/ai-kids-club/IMG_7294-hero.webp"
                   alt="Students building projects on laptops in a small-group AI Makers Lab session"
@@ -1035,7 +986,7 @@ function En() {
               </figcaption>
             </figure>
             <figure>
-              <div className="relative aspect-[4/3] overflow-hidden rounded-organic-md shadow-[inset_0_0_0_2px_rgba(22,17,14,0.42)]">
+              <div className="relative aspect-[4/3] overflow-hidden rounded-organic-md shadow-[inset_0_0_0_2px_rgba(18,23,29,0.42)]">
                 <img
                   src="/blog/demo-day-venue-above.jpg"
                   alt="A student presenting at Demo Day under the stone arches of Torre Juana, Alicante"
@@ -1053,9 +1004,9 @@ function En() {
       </section>
       <section
         id="logistics"
-        className="relative  py-14 md:py-20 px-5 md:px-6 bg-linen text-ink border-y border-ink/15 scroll-mt-28"
+        className="relative  py-14 md:py-20 px-5 md:px-6 bg-mist text-ink border-y border-ink/15 scroll-mt-28"
       >
-        <div className="relative z-10 max-w-5xl mx-auto">
+        <div className="relative z-10 max-w-6xl mx-auto">
           <h2 className="font-display font-normal text-2xl md:text-3xl mb-8 text-center">
             What we bring, what you need
           </h2>
@@ -1064,19 +1015,19 @@ function En() {
               <h3 className="font-display font-normal text-xl mb-4">AI Makers Lab provides</h3>
               <ul className="space-y-3">
                 <li className="flex gap-3 text-ink-2 leading-relaxed">
-                  <span className="mt-2 h-1.5 w-1.5 flex-shrink-0 rounded-full bg-ember" aria-hidden="true" />
+                  <span className="mt-2 h-1.5 w-1.5 flex-shrink-0 rounded-full bg-cobalt" aria-hidden="true" />
                   Curriculum and session plans
                 </li>
                 <li className="flex gap-3 text-ink-2 leading-relaxed">
-                  <span className="mt-2 h-1.5 w-1.5 flex-shrink-0 rounded-full bg-ember" aria-hidden="true" />A trained,
+                  <span className="mt-2 h-1.5 w-1.5 flex-shrink-0 rounded-full bg-cobalt" aria-hidden="true" />A trained,
                   bilingual AI Makers Lab instructor for every session
                 </li>
                 <li className="flex gap-3 text-ink-2 leading-relaxed">
-                  <span className="mt-2 h-1.5 w-1.5 flex-shrink-0 rounded-full bg-ember" aria-hidden="true" />
+                  <span className="mt-2 h-1.5 w-1.5 flex-shrink-0 rounded-full bg-cobalt" aria-hidden="true" />
                   Spark, our own kids-first AI platform, plus guided access to professional tools
                 </li>
                 <li className="flex gap-3 text-ink-2 leading-relaxed">
-                  <span className="mt-2 h-1.5 w-1.5 flex-shrink-0 rounded-full bg-ember" aria-hidden="true" />
+                  <span className="mt-2 h-1.5 w-1.5 flex-shrink-0 rounded-full bg-cobalt" aria-hidden="true" />
                   Demo Days, where students present their projects to families
                 </li>
               </ul>
@@ -1085,15 +1036,15 @@ function En() {
               <h3 className="font-display font-normal text-xl mb-4">The school provides</h3>
               <ul className="space-y-3">
                 <li className="flex gap-3 text-ink-2 leading-relaxed">
-                  <span className="mt-2 h-1.5 w-1.5 flex-shrink-0 rounded-full bg-ember" aria-hidden="true" />A
+                  <span className="mt-2 h-1.5 w-1.5 flex-shrink-0 rounded-full bg-cobalt" aria-hidden="true" />A
                   classroom with wifi
                 </li>
                 <li className="flex gap-3 text-ink-2 leading-relaxed">
-                  <span className="mt-2 h-1.5 w-1.5 flex-shrink-0 rounded-full bg-ember" aria-hidden="true" />
+                  <span className="mt-2 h-1.5 w-1.5 flex-shrink-0 rounded-full bg-cobalt" aria-hidden="true" />
                   Communication to families about the program
                 </li>
                 <li className="flex gap-3 text-ink-2 leading-relaxed">
-                  <span className="mt-2 h-1.5 w-1.5 flex-shrink-0 rounded-full bg-ember" aria-hidden="true" />A point of
+                  <span className="mt-2 h-1.5 w-1.5 flex-shrink-0 rounded-full bg-cobalt" aria-hidden="true" />A point of
                   contact for scheduling and sign-ups
                 </li>
               </ul>
@@ -1105,14 +1056,14 @@ function En() {
         id="faq"
         className="relative  py-14 md:py-20 px-5 md:px-6 bg-paper text-ink border-y border-ink/15 scroll-mt-28"
       >
-        <div className="relative z-10 max-w-3xl mx-auto">
+        <div className="relative z-10 max-w-6xl mx-auto page-column">
           <h2 className="font-display font-normal text-2xl md:text-3xl mb-6">Questions from schools</h2>
           <div className="rounded-organic-lg bg-white px-5 text-ink shadow-stroke md:px-6">
             <details className="group border-t border-ink/15 first:border-t-0">
-              <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between rounded-organic-sm py-5 text-left font-display text-xl font-normal text-ink transition-colors hover:text-ember-deep focus-visible:outline-none focus-visible:ring-[2.5px] focus-visible:ring-ember focus-visible:ring-offset-2 [&::-webkit-details-marker]:hidden">
+              <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between rounded-organic-sm py-5 text-left font-display text-xl font-normal text-ink transition-colors hover:text-cobalt-deep focus-visible:outline-none focus-visible:ring-[2.5px] focus-visible:ring-cobalt focus-visible:ring-offset-2 [&::-webkit-details-marker]:hidden">
                 <span className="min-w-0">What formats can this run in?</span>
                 <svg
-                  className="ml-4 h-5 w-5 flex-shrink-0 text-ember transition-transform group-open:rotate-180"
+                  className="ml-4 h-5 w-5 flex-shrink-0 text-cobalt transition-transform group-open:rotate-180"
                   fill="none"
                   viewBox="0 0 24 24"
                   stroke="currentColor"
@@ -1129,10 +1080,10 @@ function En() {
               </div>
             </details>
             <details className="group border-t border-ink/15 first:border-t-0">
-              <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between rounded-organic-sm py-5 text-left font-display text-xl font-normal text-ink transition-colors hover:text-ember-deep focus-visible:outline-none focus-visible:ring-[2.5px] focus-visible:ring-ember focus-visible:ring-offset-2 [&::-webkit-details-marker]:hidden">
+              <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between rounded-organic-sm py-5 text-left font-display text-xl font-normal text-ink transition-colors hover:text-cobalt-deep focus-visible:outline-none focus-visible:ring-[2.5px] focus-visible:ring-cobalt focus-visible:ring-offset-2 [&::-webkit-details-marker]:hidden">
                 <span className="min-w-0">What does it cost the school?</span>
                 <svg
-                  className="ml-4 h-5 w-5 flex-shrink-0 text-ember transition-transform group-open:rotate-180"
+                  className="ml-4 h-5 w-5 flex-shrink-0 text-cobalt transition-transform group-open:rotate-180"
                   fill="none"
                   viewBox="0 0 24 24"
                   stroke="currentColor"
@@ -1150,10 +1101,10 @@ function En() {
               </div>
             </details>
             <details className="group border-t border-ink/15 first:border-t-0">
-              <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between rounded-organic-sm py-5 text-left font-display text-xl font-normal text-ink transition-colors hover:text-ember-deep focus-visible:outline-none focus-visible:ring-[2.5px] focus-visible:ring-ember focus-visible:ring-offset-2 [&::-webkit-details-marker]:hidden">
+              <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between rounded-organic-sm py-5 text-left font-display text-xl font-normal text-ink transition-colors hover:text-cobalt-deep focus-visible:outline-none focus-visible:ring-[2.5px] focus-visible:ring-cobalt focus-visible:ring-offset-2 [&::-webkit-details-marker]:hidden">
                 <span className="min-w-0">Why now, and not in a year or two?</span>
                 <svg
-                  className="ml-4 h-5 w-5 flex-shrink-0 text-ember transition-transform group-open:rotate-180"
+                  className="ml-4 h-5 w-5 flex-shrink-0 text-cobalt transition-transform group-open:rotate-180"
                   fill="none"
                   viewBox="0 0 24 24"
                   stroke="currentColor"
@@ -1170,10 +1121,10 @@ function En() {
               </div>
             </details>
             <details className="group border-t border-ink/15 first:border-t-0">
-              <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between rounded-organic-sm py-5 text-left font-display text-xl font-normal text-ink transition-colors hover:text-ember-deep focus-visible:outline-none focus-visible:ring-[2.5px] focus-visible:ring-ember focus-visible:ring-offset-2 [&::-webkit-details-marker]:hidden">
+              <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between rounded-organic-sm py-5 text-left font-display text-xl font-normal text-ink transition-colors hover:text-cobalt-deep focus-visible:outline-none focus-visible:ring-[2.5px] focus-visible:ring-cobalt focus-visible:ring-offset-2 [&::-webkit-details-marker]:hidden">
                 <span className="min-w-0">What ages and grades is it for?</span>
                 <svg
-                  className="ml-4 h-5 w-5 flex-shrink-0 text-ember transition-transform group-open:rotate-180"
+                  className="ml-4 h-5 w-5 flex-shrink-0 text-cobalt transition-transform group-open:rotate-180"
                   fill="none"
                   viewBox="0 0 24 24"
                   stroke="currentColor"
@@ -1190,10 +1141,10 @@ function En() {
               </div>
             </details>
             <details className="group border-t border-ink/15 first:border-t-0">
-              <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between rounded-organic-sm py-5 text-left font-display text-xl font-normal text-ink transition-colors hover:text-ember-deep focus-visible:outline-none focus-visible:ring-[2.5px] focus-visible:ring-ember focus-visible:ring-offset-2 [&::-webkit-details-marker]:hidden">
+              <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between rounded-organic-sm py-5 text-left font-display text-xl font-normal text-ink transition-colors hover:text-cobalt-deep focus-visible:outline-none focus-visible:ring-[2.5px] focus-visible:ring-cobalt focus-visible:ring-offset-2 [&::-webkit-details-marker]:hidden">
                 <span className="min-w-0">What language is it delivered in?</span>
                 <svg
-                  className="ml-4 h-5 w-5 flex-shrink-0 text-ember transition-transform group-open:rotate-180"
+                  className="ml-4 h-5 w-5 flex-shrink-0 text-cobalt transition-transform group-open:rotate-180"
                   fill="none"
                   viewBox="0 0 24 24"
                   stroke="currentColor"
@@ -1210,10 +1161,10 @@ function En() {
               </div>
             </details>
             <details className="group border-t border-ink/15 first:border-t-0">
-              <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between rounded-organic-sm py-5 text-left font-display text-xl font-normal text-ink transition-colors hover:text-ember-deep focus-visible:outline-none focus-visible:ring-[2.5px] focus-visible:ring-ember focus-visible:ring-offset-2 [&::-webkit-details-marker]:hidden">
+              <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between rounded-organic-sm py-5 text-left font-display text-xl font-normal text-ink transition-colors hover:text-cobalt-deep focus-visible:outline-none focus-visible:ring-[2.5px] focus-visible:ring-cobalt focus-visible:ring-offset-2 [&::-webkit-details-marker]:hidden">
                 <span className="min-w-0">How is AI use supervised?</span>
                 <svg
-                  className="ml-4 h-5 w-5 flex-shrink-0 text-ember transition-transform group-open:rotate-180"
+                  className="ml-4 h-5 w-5 flex-shrink-0 text-cobalt transition-transform group-open:rotate-180"
                   fill="none"
                   viewBox="0 0 24 24"
                   stroke="currentColor"
@@ -1232,10 +1183,10 @@ function En() {
               </div>
             </details>
             <details className="group border-t border-ink/15 first:border-t-0">
-              <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between rounded-organic-sm py-5 text-left font-display text-xl font-normal text-ink transition-colors hover:text-ember-deep focus-visible:outline-none focus-visible:ring-[2.5px] focus-visible:ring-ember focus-visible:ring-offset-2 [&::-webkit-details-marker]:hidden">
+              <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between rounded-organic-sm py-5 text-left font-display text-xl font-normal text-ink transition-colors hover:text-cobalt-deep focus-visible:outline-none focus-visible:ring-[2.5px] focus-visible:ring-cobalt focus-visible:ring-offset-2 [&::-webkit-details-marker]:hidden">
                 <span className="min-w-0">What does the school need to provide?</span>
                 <svg
-                  className="ml-4 h-5 w-5 flex-shrink-0 text-ember transition-transform group-open:rotate-180"
+                  className="ml-4 h-5 w-5 flex-shrink-0 text-cobalt transition-transform group-open:rotate-180"
                   fill="none"
                   viewBox="0 0 24 24"
                   stroke="currentColor"
@@ -1253,10 +1204,10 @@ function En() {
               </div>
             </details>
             <details className="group border-t border-ink/15 first:border-t-0">
-              <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between rounded-organic-sm py-5 text-left font-display text-xl font-normal text-ink transition-colors hover:text-ember-deep focus-visible:outline-none focus-visible:ring-[2.5px] focus-visible:ring-ember focus-visible:ring-offset-2 [&::-webkit-details-marker]:hidden">
+              <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between rounded-organic-sm py-5 text-left font-display text-xl font-normal text-ink transition-colors hover:text-cobalt-deep focus-visible:outline-none focus-visible:ring-[2.5px] focus-visible:ring-cobalt focus-visible:ring-offset-2 [&::-webkit-details-marker]:hidden">
                 <span className="min-w-0">What do students actually produce?</span>
                 <svg
-                  className="ml-4 h-5 w-5 flex-shrink-0 text-ember transition-transform group-open:rotate-180"
+                  className="ml-4 h-5 w-5 flex-shrink-0 text-cobalt transition-transform group-open:rotate-180"
                   fill="none"
                   viewBox="0 0 24 24"
                   stroke="currentColor"
@@ -1271,7 +1222,7 @@ function En() {
                   in front of families. See real examples on our{' '}
                   <Link
                     to="/projects"
-                    className="font-bold text-ember-deep underline underline-offset-2 transition-colors hover:text-ember-hover"
+                    className="font-bold text-cobalt-deep underline underline-offset-2 transition-colors hover:text-cobalt-hover"
                   >
                     projects page
                   </Link>
@@ -1280,10 +1231,10 @@ function En() {
               </div>
             </details>
             <details className="group border-t border-ink/15 first:border-t-0">
-              <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between rounded-organic-sm py-5 text-left font-display text-xl font-normal text-ink transition-colors hover:text-ember-deep focus-visible:outline-none focus-visible:ring-[2.5px] focus-visible:ring-ember focus-visible:ring-offset-2 [&::-webkit-details-marker]:hidden">
+              <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between rounded-organic-sm py-5 text-left font-display text-xl font-normal text-ink transition-colors hover:text-cobalt-deep focus-visible:outline-none focus-visible:ring-[2.5px] focus-visible:ring-cobalt focus-visible:ring-offset-2 [&::-webkit-details-marker]:hidden">
                 <span className="min-w-0">Is this coding or robotics?</span>
                 <svg
-                  className="ml-4 h-5 w-5 flex-shrink-0 text-ember transition-transform group-open:rotate-180"
+                  className="ml-4 h-5 w-5 flex-shrink-0 text-cobalt transition-transform group-open:rotate-180"
                   fill="none"
                   viewBox="0 0 24 24"
                   stroke="currentColor"
@@ -1297,7 +1248,7 @@ function En() {
                   Neither.{' '}
                   <Link
                     to="/robotics-vs-ai-for-kids"
-                    className="font-bold text-ember-deep underline underline-offset-2 transition-colors hover:text-ember-hover"
+                    className="font-bold text-cobalt-deep underline underline-offset-2 transition-colors hover:text-cobalt-hover"
                   >
                     Robotics
                   </Link>{' '}
@@ -1307,10 +1258,10 @@ function En() {
               </div>
             </details>
             <details className="group border-t border-ink/15 first:border-t-0">
-              <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between rounded-organic-sm py-5 text-left font-display text-xl font-normal text-ink transition-colors hover:text-ember-deep focus-visible:outline-none focus-visible:ring-[2.5px] focus-visible:ring-ember focus-visible:ring-offset-2 [&::-webkit-details-marker]:hidden">
+              <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between rounded-organic-sm py-5 text-left font-display text-xl font-normal text-ink transition-colors hover:text-cobalt-deep focus-visible:outline-none focus-visible:ring-[2.5px] focus-visible:ring-cobalt focus-visible:ring-offset-2 [&::-webkit-details-marker]:hidden">
                 <span className="min-w-0">How do we start?</span>
                 <svg
-                  className="ml-4 h-5 w-5 flex-shrink-0 text-ember transition-transform group-open:rotate-180"
+                  className="ml-4 h-5 w-5 flex-shrink-0 text-cobalt transition-transform group-open:rotate-180"
                   fill="none"
                   viewBox="0 0 24 24"
                   stroke="currentColor"
@@ -1324,20 +1275,20 @@ function En() {
                   Fill in the{' '}
                   <a
                     href="#school-contact"
-                    className="font-bold text-ember-deep underline underline-offset-2 transition-colors hover:text-ember-hover"
+                    className="font-bold text-cobalt-deep underline underline-offset-2 transition-colors hover:text-cobalt-hover"
                   >
                     interest form below
                   </a>{' '}
                   with your school and role, and we’ll get back to you to set up a short conversation and scope the
-                  right format. Prefer WhatsApp or email? Also fine: info@aikidsclub.org.
+                  right format. Prefer email? Also fine: info@aikidsclub.org.
                 </p>
               </div>
             </details>
           </div>
         </div>
       </section>
-      <section id="instructor" className="relative  py-14 md:py-20 px-5 md:px-6 bg-linen text-ink  scroll-mt-28">
-        <div className="relative z-10 max-w-5xl mx-auto">
+      <section id="instructor" className="relative  py-14 md:py-20 px-5 md:px-6 bg-mist text-ink  scroll-mt-28">
+        <div className="relative z-10 max-w-6xl mx-auto">
           <div className="max-w-4xl mx-auto">
             <h2 className="font-display font-normal text-2xl md:text-3xl mb-8 text-center">Who’s behind it</h2>
             <div className="rounded-organic-lg p-8 bg-white text-ink shadow-stroke">
@@ -1491,7 +1442,7 @@ function En() {
       </section>
       <section
         id="school-contact"
-        className="relative overflow-hidden py-14 md:py-20 px-5 md:px-6 bg-plum text-paper  scroll-mt-28"
+        className="relative overflow-hidden py-14 md:py-20 px-5 md:px-6 bg-night text-paper  scroll-mt-28"
       >
         <div className="starfield" aria-hidden="true">
           <div className="starfield-region starfield-band starfield-wide" aria-hidden="true">
@@ -1504,25 +1455,25 @@ function En() {
               focusable="false"
             >
               <defs>
-                <pattern id="starfield-plum-1440-20260731-35" patternUnits="userSpaceOnUse" width="1440" height="420">
+                <pattern id="starfield-night-1440-20260731-35" patternUnits="userSpaceOnUse" width="1440" height="420">
                   <path
-                    fill="#8B6A82"
+                    fill="#8394a8"
                     opacity="0.5"
                     d="M16 168h4v4h-4ZM464 72h2v2h-2ZM462 74h2v2h-2ZM464 74h2v2h-2ZM466 74h2v2h-2ZM464 76h2v2h-2ZM342 218h2v2h-2ZM146 182h2v2h-2ZM1354 256h2v2h-2ZM894 28h4v4h-4ZM1382 12h4v4h-4ZM452 100h2v2h-2ZM634 312h2v2h-2ZM630 316h2v2h-2ZM634 316h2v2h-2ZM638 316h2v2h-2ZM634 320h2v2h-2ZM12 380h4v4h-4ZM210 30h2v2h-2ZM208 32h2v2h-2ZM210 32h2v2h-2ZM212 32h2v2h-2ZM210 34h2v2h-2ZM512 172h2v2h-2ZM510 174h2v2h-2ZM512 174h2v2h-2ZM514 174h2v2h-2ZM512 176h2v2h-2ZM690 374h4v4h-4ZM72 142h4v4h-4ZM1432 390h2v2h-2ZM820 394h4v4h-4ZM330 242h4v4h-4ZM1044 64h2v2h-2ZM276 140h2v2h-2ZM312 278h4v4h-4ZM608 228h2v2h-2ZM98 106h4v4h-4ZM18 322h2v2h-2ZM16 324h2v2h-2ZM18 324h2v2h-2ZM20 324h2v2h-2ZM18 326h2v2h-2ZM1226 160h2v2h-2ZM898 374h2v2h-2ZM230 214h2v2h-2ZM228 216h2v2h-2ZM230 216h2v2h-2ZM232 216h2v2h-2ZM230 218h2v2h-2ZM10 222h2v2h-2ZM418 50h2v2h-2ZM768 128h2v2h-2ZM766 130h2v2h-2ZM768 130h2v2h-2ZM770 130h2v2h-2ZM768 132h2v2h-2ZM1066 198h2v2h-2ZM28 402h2v2h-2ZM914 264h4v4h-4ZM336 340h4v4h-4ZM510 390h4v4h-4ZM20 230h2v2h-2ZM18 232h2v2h-2ZM20 232h2v2h-2ZM22 232h2v2h-2ZM20 234h2v2h-2Z"
                   />
                   <path
-                    fill="#7A5A72"
+                    fill="#6f8197"
                     opacity="0.38"
                     d="M1246 68h4v4h-4ZM398 4h2v2h-2ZM398 424h2v2h-2ZM1344 328h2v2h-2ZM708 208h2v2h-2ZM352 110h2v2h-2ZM222 350h4v4h-4ZM196 136h2v2h-2ZM716 396h2v2h-2ZM1264 12h2v2h-2ZM1262 14h2v2h-2ZM1264 14h2v2h-2ZM1266 14h2v2h-2ZM1264 16h2v2h-2ZM266 316h4v4h-4ZM350 398h2v2h-2ZM1338 84h4v4h-4ZM1334 88h4v4h-4ZM1338 88h4v4h-4ZM1342 88h4v4h-4ZM1338 92h4v4h-4ZM152 338h2v2h-2ZM150 340h2v2h-2ZM152 340h2v2h-2ZM154 340h2v2h-2ZM152 342h2v2h-2ZM1248 188h4v4h-4ZM236 306h2v2h-2ZM232 310h2v2h-2ZM236 310h2v2h-2ZM240 310h2v2h-2ZM236 314h2v2h-2ZM1002 276h2v2h-2ZM324 246h4v4h-4ZM450 86h2v2h-2ZM448 88h2v2h-2ZM450 88h2v2h-2ZM452 88h2v2h-2ZM450 90h2v2h-2ZM726 360h2v2h-2ZM598 32h2v2h-2ZM1320 256h2v2h-2ZM1318 258h2v2h-2ZM1320 258h2v2h-2ZM1322 258h2v2h-2ZM1320 260h2v2h-2ZM1192 4h2v2h-2ZM1192 424h2v2h-2ZM1374 256h2v2h-2ZM1248 250h4v4h-4ZM82 98h4v4h-4ZM592 348h2v2h-2ZM284 332h2v2h-2ZM282 334h2v2h-2ZM284 334h2v2h-2ZM286 334h2v2h-2ZM284 336h2v2h-2ZM282 94h4v4h-4ZM1114 286h2v2h-2ZM1112 288h2v2h-2ZM1114 288h2v2h-2ZM1116 288h2v2h-2ZM1114 290h2v2h-2ZM854 304h2v2h-2ZM852 306h2v2h-2ZM854 306h2v2h-2ZM856 306h2v2h-2ZM854 308h2v2h-2ZM478 164h2v2h-2ZM324 266h2v2h-2ZM1252 24h4v4h-4ZM166 64h4v4h-4ZM50 402h2v2h-2Z"
                   />
                   <path
-                    fill="#FFC93D"
+                    fill="#ffd23f"
                     opacity="0.34"
                     d="M262 394h2v2h-2ZM260 396h2v2h-2ZM262 396h2v2h-2ZM264 396h2v2h-2ZM262 398h2v2h-2ZM1218 264h2v2h-2ZM922 346h2v2h-2ZM24 356h2v2h-2ZM708 354h2v2h-2ZM968 358h4v4h-4ZM1288 66h4v4h-4ZM728 242h2v2h-2ZM994 196h2v2h-2ZM992 198h2v2h-2ZM994 198h2v2h-2ZM996 198h2v2h-2ZM994 200h2v2h-2ZM720 96h2v2h-2ZM1012 312h2v2h-2ZM1008 316h2v2h-2ZM1012 316h2v2h-2ZM1016 316h2v2h-2ZM1012 320h2v2h-2ZM1344 44h2v2h-2ZM1342 46h2v2h-2ZM1344 46h2v2h-2ZM1346 46h2v2h-2ZM1344 48h2v2h-2ZM454 218h4v4h-4ZM546 38h4v4h-4ZM782 152h2v2h-2ZM900 234h2v2h-2ZM898 236h2v2h-2ZM900 236h2v2h-2ZM902 236h2v2h-2ZM900 238h2v2h-2Z"
                   />
                 </pattern>
               </defs>
-              <rect width="1440" height="100%" fill="url(#starfield-plum-1440-20260731-35)" />
+              <rect width="1440" height="100%" fill="url(#starfield-night-1440-20260731-35)" />
             </svg>
           </div>
           <div className="starfield-region starfield-band starfield-narrow" aria-hidden="true">
@@ -1535,25 +1486,25 @@ function En() {
               focusable="false"
             >
               <defs>
-                <pattern id="starfield-plum-380-20260731-9" patternUnits="userSpaceOnUse" width="380" height="420">
+                <pattern id="starfield-night-380-20260731-9" patternUnits="userSpaceOnUse" width="380" height="420">
                   <path
-                    fill="#8B6A82"
+                    fill="#8394a8"
                     opacity="0.5"
                     d="M4 168h4v4h-4ZM122 72h2v2h-2ZM120 74h2v2h-2ZM122 74h2v2h-2ZM124 74h2v2h-2ZM122 76h2v2h-2ZM90 218h2v2h-2ZM38 182h2v2h-2ZM358 256h2v2h-2ZM236 28h4v4h-4ZM364 12h4v4h-4ZM120 100h2v2h-2ZM168 312h2v2h-2ZM164 316h2v2h-2ZM168 316h2v2h-2ZM172 316h2v2h-2ZM168 320h2v2h-2Z"
                   />
                   <path
-                    fill="#7A5A72"
+                    fill="#6f8197"
                     opacity="0.38"
                     d="M330 68h4v4h-4ZM106 4h2v2h-2ZM106 424h2v2h-2ZM354 328h2v2h-2ZM186 208h2v2h-2ZM92 110h2v2h-2ZM58 350h4v4h-4ZM52 136h2v2h-2ZM190 396h2v2h-2ZM334 12h2v2h-2ZM332 14h2v2h-2ZM334 14h2v2h-2ZM336 14h2v2h-2ZM334 16h2v2h-2Z"
                   />
                   <path
-                    fill="#FFC93D"
+                    fill="#ffd23f"
                     opacity="0.34"
                     d="M70 394h2v2h-2ZM68 396h2v2h-2ZM70 396h2v2h-2ZM72 396h2v2h-2ZM70 398h2v2h-2ZM322 264h2v2h-2ZM244 346h2v2h-2ZM6 356h2v2h-2Z"
                   />
                 </pattern>
               </defs>
-              <rect width="380" height="100%" fill="url(#starfield-plum-380-20260731-9)" />
+              <rect width="380" height="100%" fill="url(#starfield-night-380-20260731-9)" />
             </svg>
           </div>
         </div>
@@ -1573,15 +1524,6 @@ function En() {
             </div>
             <p className="mt-8 text-sm text-paper/70">
               Prefer to write directly?{' '}
-              <a
-                href="https://wa.me/34691855591"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-paper/80 underline underline-offset-2 transition-colors hover:text-paper"
-              >
-                WhatsApp
-              </a>{' '}
-              ·{' '}
               <a
                 href="mailto:info@aikidsclub.org?subject=AI%20Kids%20Club%20at%20our%20school"
                 className="text-paper/80 underline underline-offset-2 transition-colors hover:text-paper"
@@ -1620,7 +1562,7 @@ function Es() {
         <div className="mx-auto w-full max-w-6xl px-4 py-10 md:px-6 md:py-14">
           <div className="grid min-w-0 items-center gap-10 md:grid-cols-[1.15fr_0.85fr] md:gap-12 xl:grid-cols-[1fr_1fr]">
             <div className="min-w-0">
-              <p className="mb-3 font-mono text-xs font-bold uppercase tracking-widest text-ember-deep">
+              <p className="mb-3 font-mono text-xs font-bold uppercase tracking-widest text-cobalt-deep">
                 Para colegios y AMPAs
               </p>
               <h1
@@ -1640,12 +1582,7 @@ function Es() {
                 nosotros nos encargamos del resto.
               </p>
               <div className="flex flex-col sm:flex-row sm:items-center gap-3 mb-4">
-                <a
-                  href="#school-contact"
-                  className="inline-flex items-center justify-center gap-2 font-sans font-extrabold transition-[background-color,transform,box-shadow] duration-150 text-center focus-visible:outline-none focus-visible:ring-[2.5px] focus-visible:ring-ember focus-visible:ring-offset-2 px-6 py-3.5 text-base rounded-cut bg-ember text-white shadow-[inset_0_0_0_2.5px_#16110E,0_5px_0_#8A2C07] hover:bg-ember-hover hover:translate-y-[3px] hover:shadow-[inset_0_0_0_2.5px_#16110E,0_2px_0_#8A2C07] active:translate-y-[3px] active:shadow-[inset_0_0_0_2.5px_#16110E,0_2px_0_#8A2C07] "
-                >
-                  Empezar
-                </a>
+                <Button href="#school-contact">Empezar</Button>
                 <a
                   href="#proof"
                   className="inline-flex min-h-[48px] items-center justify-center px-5 py-3 text-sm font-semibold text-ink-2 hover:text-ink transition-colors"
@@ -1656,54 +1593,12 @@ function Es() {
                   </span>
                 </a>
               </div>
-              <div className="@container mt-2">
-                <div className="border-t border-ink/15 pt-4">
-                  <div className="flex w-fit items-center gap-2 @[380px]:gap-3">
-                    <span className="shrink-0 whitespace-nowrap pb-[0.72px] font-mono text-[9px] uppercase leading-none tracking-[0.16em] text-ink-3">
-                      Aparecemos en
-                    </span>
-                    <a
-                      href="https://www.elespanol.com/alicante/economia/innovacion/20260315/neoyorquino-brian-greene-lanza-alicante-pionero-curso-ia-ninos-basado-pensamiento-critico/1003744167940_0.html"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="group flex min-h-11 items-center"
-                    >
-                      <img
-                        src="/logos/el-espanol-centered.svg"
-                        alt="El Español"
-                        width="140"
-                        height="31"
-                        loading="lazy"
-                        decoding="async"
-                        className="h-auto w-[76px] transition-opacity @[290px]:w-[96px] @[380px]:w-[140px] opacity-70 group-hover:opacity-100"
-                      />
-                    </a>
-                    <span className="h-[3px] w-[3px] shrink-0 rounded-full bg-ink-4" aria-hidden="true" />
-                    <a
-                      href="https://www.lanuevacronica.com/actualidad/inteligencia-artificial-aprende-ser-pueblo-en-santibanez-isla_201665_102.html"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="group flex min-h-11 items-center"
-                    >
-                      <img
-                        src="/logos/la-nueva-cronica.svg"
-                        alt="La Nueva Crónica"
-                        width="147"
-                        height="17"
-                        loading="lazy"
-                        decoding="async"
-                        className="h-auto w-[80px] transition-opacity @[290px]:w-[101px] @[380px]:w-[147px] opacity-70 group-hover:opacity-100"
-                      />
-                    </a>
-                  </div>
-                </div>
-              </div>
             </div>
             <div className="relative min-w-0 rotate-tilt-a">
               <img
                 src="/ai-kids-club/IMG_7290-spark-screen.webp"
                 alt="Una alumna construyendo su app en Spark, proyectada en la pared durante una sesión de AI Makers Lab en Torre Juana"
-                className="aspect-landscape w-full rounded-organic-lg object-cover shadow-[0_0_0_3px_#16110E,12px_12px_0_rgba(22,17,14,0.13)]"
+                className="aspect-landscape w-full rounded-organic-lg object-cover shadow-[0_0_0_3px_#12171d,12px_12px_0_rgba(18,23,29,0.13)]"
                 loading="eager"
                 decoding="async"
                 fetchPriority="high"
@@ -1716,7 +1611,7 @@ function Es() {
         </div>
       </section>
       <section className="relative  py-14 md:py-20 px-5 md:px-6 bg-paper text-ink  ">
-        <div className="relative z-10 max-w-5xl mx-auto">
+        <div className="relative z-10 max-w-6xl mx-auto">
           <header className="text-center">
             <h2 className="font-display font-normal text-2xl md:text-3xl ">Lo que dicen las familias</h2>
             <div className="mb-8 mt-4 flex justify-center">
@@ -1731,8 +1626,8 @@ function Es() {
                     className="h-[22px] w-[22px]"
                     style={{ transform: 'rotate(-2deg)' }}
                     viewBox="0 0 24 24"
-                    fill="#FFC93D"
-                    stroke="#16110E"
+                    fill="#ffd23f"
+                    stroke="#12171d"
                     strokeWidth="1.7"
                     strokeLinejoin="round"
                     strokeLinecap="round"
@@ -1744,8 +1639,8 @@ function Es() {
                     className="h-[22px] w-[22px]"
                     style={{ transform: 'rotate(1.5deg)' }}
                     viewBox="0 0 24 24"
-                    fill="#FFC93D"
-                    stroke="#16110E"
+                    fill="#ffd23f"
+                    stroke="#12171d"
                     strokeWidth="1.7"
                     strokeLinejoin="round"
                     strokeLinecap="round"
@@ -1757,8 +1652,8 @@ function Es() {
                     className="h-[22px] w-[22px]"
                     style={{ transform: 'rotate(-0.5deg)' }}
                     viewBox="0 0 24 24"
-                    fill="#FFC93D"
-                    stroke="#16110E"
+                    fill="#ffd23f"
+                    stroke="#12171d"
                     strokeWidth="1.7"
                     strokeLinejoin="round"
                     strokeLinecap="round"
@@ -1770,8 +1665,8 @@ function Es() {
                     className="h-[22px] w-[22px]"
                     style={{ transform: 'rotate(2deg)' }}
                     viewBox="0 0 24 24"
-                    fill="#FFC93D"
-                    stroke="#16110E"
+                    fill="#ffd23f"
+                    stroke="#12171d"
                     strokeWidth="1.7"
                     strokeLinejoin="round"
                     strokeLinecap="round"
@@ -1783,8 +1678,8 @@ function Es() {
                     className="h-[22px] w-[22px]"
                     style={{ transform: 'rotate(-1.5deg)' }}
                     viewBox="0 0 24 24"
-                    fill="#FFC93D"
-                    stroke="#16110E"
+                    fill="#ffd23f"
+                    stroke="#12171d"
                     strokeWidth="1.7"
                     strokeLinejoin="round"
                     strokeLinecap="round"
@@ -1911,7 +1806,7 @@ function Es() {
           </div>
         </div>
       </section>
-      <section id="why" className="relative  py-14 md:py-20 px-5 md:px-6 bg-plum text-paper  scroll-mt-28">
+      <section id="why" className="relative  py-14 md:py-20 px-5 md:px-6 bg-night text-paper  scroll-mt-28">
         <div className="relative z-10 max-w-3xl mx-auto">
           <div className="text-center">
             <p className="mb-3 font-mono text-xs font-bold uppercase tracking-widest text-flame">Por qué ahora</p>
@@ -1929,8 +1824,8 @@ function Es() {
           </div>
         </div>
       </section>
-      <section id="proof" className="relative  py-14 md:py-20 px-5 md:px-6 bg-linen text-ink  scroll-mt-28">
-        <div className="relative z-10 max-w-5xl mx-auto">
+      <section id="proof" className="relative  py-14 md:py-20 px-5 md:px-6 bg-mist text-ink  scroll-mt-28">
+        <div className="relative z-10 max-w-6xl mx-auto">
           <h2 className="font-display font-normal text-2xl md:text-3xl mb-2 text-center">
             Lo que construyen los alumnos
           </h2>
@@ -1940,7 +1835,7 @@ function Es() {
           <div className="grid md:grid-cols-3 gap-6">
             <Link
               to="/es/proyectos/pixel-palace"
-              className="group relative aspect-[3/4] md:aspect-[4/5] rounded-organic-lg overflow-hidden shadow-[inset_0_0_0_2px_rgba(22,17,14,0.42)] transition-transform duration-150 hover:-translate-y-1"
+              className="group relative aspect-[3/4] md:aspect-[4/5] rounded-organic-lg overflow-hidden shadow-[inset_0_0_0_2px_rgba(18,23,29,0.42)] transition-transform duration-150 hover:-translate-y-1"
             >
               <img
                 src="/mini-camp/optimized/palace-background-card.webp"
@@ -1951,7 +1846,7 @@ function Es() {
                 decoding="async"
                 sizes="(min-width: 768px) 33vw, 100vw"
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-plum/85 via-plum/40 to-transparent" />
+              <div className="absolute inset-0 bg-gradient-to-t from-night/85 via-night/40 to-transparent" />
               <div className="absolute bottom-0 left-0 right-0 p-5 text-paper">
                 <h3 className="font-display text-xl font-normal mb-1">Pixel Palace</h3>
                 <p className="text-paper/90 text-sm mb-1">Una sala de juegos retro con 6 juegos</p>
@@ -1960,7 +1855,7 @@ function Es() {
             </Link>
             <Link
               to="/es/proyectos/shadowlight"
-              className="group relative aspect-[3/4] md:aspect-[4/5] rounded-organic-lg overflow-hidden shadow-[inset_0_0_0_2px_rgba(22,17,14,0.42)] transition-transform duration-150 hover:-translate-y-1"
+              className="group relative aspect-[3/4] md:aspect-[4/5] rounded-organic-lg overflow-hidden shadow-[inset_0_0_0_2px_rgba(18,23,29,0.42)] transition-transform duration-150 hover:-translate-y-1"
             >
               <img
                 src="/mini-camp/optimized/shadowlight-cover-card.webp"
@@ -1971,7 +1866,7 @@ function Es() {
                 decoding="async"
                 sizes="(min-width: 768px) 33vw, 100vw"
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-plum/85 via-plum/40 to-transparent" />
+              <div className="absolute inset-0 bg-gradient-to-t from-night/85 via-night/40 to-transparent" />
               <div className="absolute bottom-0 left-0 right-0 p-5 text-paper">
                 <h3 className="font-display text-xl font-normal mb-1">ShadowLight</h3>
                 <p className="text-paper/90 text-sm mb-1">Un cómic de superhéroes completo</p>
@@ -1980,7 +1875,7 @@ function Es() {
             </Link>
             <Link
               to="/es/proyectos/halloween"
-              className="group relative aspect-[3/4] md:aspect-[4/5] rounded-organic-lg overflow-hidden shadow-[inset_0_0_0_2px_rgba(22,17,14,0.42)] transition-transform duration-150 hover:-translate-y-1"
+              className="group relative aspect-[3/4] md:aspect-[4/5] rounded-organic-lg overflow-hidden shadow-[inset_0_0_0_2px_rgba(18,23,29,0.42)] transition-transform duration-150 hover:-translate-y-1"
             >
               <img
                 src="/mini-camp/optimized/halloween-cover-card.webp"
@@ -1991,7 +1886,7 @@ function Es() {
                 decoding="async"
                 sizes="(min-width: 768px) 33vw, 100vw"
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-plum/85 via-plum/40 to-transparent" />
+              <div className="absolute inset-0 bg-gradient-to-t from-night/85 via-night/40 to-transparent" />
               <div className="absolute bottom-0 left-0 right-0 p-5 text-paper">
                 <h3 className="font-display text-xl font-normal mb-1">Halloween House</h3>
                 <p className="text-paper/90 text-sm mb-1">Una novela de misterio de 7 capítulos</p>
@@ -2000,19 +1895,16 @@ function Es() {
             </Link>
           </div>
           <div className="mt-10 text-center">
-            <Link
-              to="/es/proyectos"
-              className="inline-flex items-center justify-center gap-2 font-sans font-extrabold transition-[background-color,transform,box-shadow] duration-150 text-center focus-visible:outline-none focus-visible:ring-[2.5px] focus-visible:ring-ember focus-visible:ring-offset-2 px-4 py-2.5 text-sm rounded-cut bg-white text-ink shadow-[inset_0_0_0_2.5px_#16110E,0_5px_0_rgba(22,17,14,0.22)] hover:bg-butter hover:translate-y-[3px] hover:shadow-[inset_0_0_0_2.5px_#16110E,0_2px_0_rgba(22,17,14,0.22)] active:translate-y-[3px] active:shadow-[inset_0_0_0_2.5px_#16110E,0_2px_0_rgba(22,17,14,0.22)] "
-            >
+            <Button href="/es/proyectos" tone="white" size="sm">
               Ver todos los proyectos
-            </Link>
+            </Button>
           </div>
         </div>
       </section>
       <section id="thinking" className="relative  py-14 md:py-20 px-5 md:px-6 bg-paper text-ink  scroll-mt-28">
-        <div className="relative z-10 max-w-5xl mx-auto">
+        <div className="relative z-10 max-w-6xl mx-auto">
           <div className="max-w-3xl mx-auto text-center mb-10">
-            <p className="mb-3 font-mono text-xs font-bold uppercase tracking-widest text-ember-deep">El método</p>
+            <p className="mb-3 font-mono text-xs font-bold uppercase tracking-widest text-cobalt-deep">El método</p>
             <h2
               data-underline-host="colegios-thinking"
               className="relative font-display font-normal text-2xl md:text-3xl mb-4"
@@ -2076,7 +1968,7 @@ function Es() {
           </div>
           <div className="mt-8 grid gap-4 sm:grid-cols-2">
             <figure>
-              <div className="relative aspect-[4/3] overflow-hidden rounded-organic-md shadow-[inset_0_0_0_2px_rgba(22,17,14,0.42)]">
+              <div className="relative aspect-[4/3] overflow-hidden rounded-organic-md shadow-[inset_0_0_0_2px_rgba(18,23,29,0.42)]">
                 <img
                   src="/blog/creator-kid-drawing.jpg"
                   alt="Una alumna dibujando a mano el plan de su proyecto en una sesión de AI Makers Lab"
@@ -2090,7 +1982,7 @@ function Es() {
               <figcaption className="mt-2 text-sm text-ink-3">El plan empieza en papel.</figcaption>
             </figure>
             <figure>
-              <div className="relative aspect-[4/3] overflow-hidden rounded-organic-md shadow-[inset_0_0_0_2px_rgba(22,17,14,0.42)]">
+              <div className="relative aspect-[4/3] overflow-hidden rounded-organic-md shadow-[inset_0_0_0_2px_rgba(18,23,29,0.42)]">
                 <img
                   src="/blog/creator-drawing-to-ai.jpg"
                   alt="Una casa dibujada a mano por un niño junto a una tablet con la misma idea construida con IA"
@@ -2110,9 +2002,9 @@ function Es() {
         id="spark"
         className="relative  py-14 md:py-20 px-5 md:px-6 bg-paper text-ink border-y border-ink/15 scroll-mt-28"
       >
-        <div className="relative z-10 max-w-5xl mx-auto">
+        <div className="relative z-10 max-w-6xl mx-auto">
           <div className="max-w-3xl mx-auto text-center mb-10">
-            <p className="mb-3 font-mono text-xs font-bold uppercase tracking-widest text-ember-deep">La plataforma</p>
+            <p className="mb-3 font-mono text-xs font-bold uppercase tracking-widest text-cobalt-deep">La plataforma</p>
             <h2 className="font-display font-normal text-2xl md:text-3xl mb-4">
               Los alumnos crean en Spark, nuestra propia plataforma de IA para niños
             </h2>
@@ -2148,7 +2040,7 @@ function Es() {
         </div>
       </section>
       <section id="safety" className="relative  py-14 md:py-20 px-5 md:px-6 bg-sky-tint text-ink  scroll-mt-28">
-        <div className="relative z-10 max-w-5xl mx-auto">
+        <div className="relative z-10 max-w-6xl mx-auto">
           <h2 className="font-display font-normal text-2xl md:text-3xl mb-4">Seguridad y uso responsable de la IA</h2>
           <p className="text-ink-2 leading-relaxed text-lg mb-6">
             El instructor dirige cada sesión y controla cada herramienta de IA que tocan los alumnos. Lo que añadimos
@@ -2184,8 +2076,8 @@ function Es() {
           </div>
         </div>
       </section>
-      <section id="formats" className="relative  py-14 md:py-20 px-5 md:px-6 bg-linen text-ink  scroll-mt-28">
-        <div className="relative z-10 max-w-5xl mx-auto">
+      <section id="formats" className="relative  py-14 md:py-20 px-5 md:px-6 bg-mist text-ink  scroll-mt-28">
+        <div className="relative z-10 max-w-6xl mx-auto">
           <h2 className="font-display font-normal text-2xl md:text-3xl mb-2 text-center">
             Cómo funciona en tu colegio
           </h2>
@@ -2218,7 +2110,7 @@ function Es() {
           </div>
           <div className="mt-8 grid gap-4 sm:grid-cols-2">
             <figure>
-              <div className="relative aspect-[4/3] overflow-hidden rounded-organic-md shadow-[inset_0_0_0_2px_rgba(22,17,14,0.42)]">
+              <div className="relative aspect-[4/3] overflow-hidden rounded-organic-md shadow-[inset_0_0_0_2px_rgba(18,23,29,0.42)]">
                 <img
                   src="/ai-kids-club/IMG_7294-hero.webp"
                   alt="Alumnos construyendo proyectos con portátiles en una sesión de AI Makers Lab en grupo pequeño"
@@ -2234,7 +2126,7 @@ function Es() {
               </figcaption>
             </figure>
             <figure>
-              <div className="relative aspect-[4/3] overflow-hidden rounded-organic-md shadow-[inset_0_0_0_2px_rgba(22,17,14,0.42)]">
+              <div className="relative aspect-[4/3] overflow-hidden rounded-organic-md shadow-[inset_0_0_0_2px_rgba(18,23,29,0.42)]">
                 <img
                   src="/blog/demo-day-venue-above.jpg"
                   alt="Un alumno presentando en el Demo Day bajo los arcos de piedra de Torre Juana, Alicante"
@@ -2254,9 +2146,9 @@ function Es() {
       </section>
       <section
         id="logistics"
-        className="relative  py-14 md:py-20 px-5 md:px-6 bg-linen text-ink border-y border-ink/15 scroll-mt-28"
+        className="relative  py-14 md:py-20 px-5 md:px-6 bg-mist text-ink border-y border-ink/15 scroll-mt-28"
       >
-        <div className="relative z-10 max-w-5xl mx-auto">
+        <div className="relative z-10 max-w-6xl mx-auto">
           <h2 className="font-display font-normal text-2xl md:text-3xl mb-8 text-center">
             Qué ponemos nosotros, qué pones tú
           </h2>
@@ -2265,20 +2157,20 @@ function Es() {
               <h3 className="font-display font-normal text-xl mb-4">AI Makers Lab aporta</h3>
               <ul className="space-y-3">
                 <li className="flex gap-3 text-ink-2 leading-relaxed">
-                  <span className="mt-2 h-1.5 w-1.5 flex-shrink-0 rounded-full bg-ember" aria-hidden="true" />
+                  <span className="mt-2 h-1.5 w-1.5 flex-shrink-0 rounded-full bg-cobalt" aria-hidden="true" />
                   Currículo y planes de sesión
                 </li>
                 <li className="flex gap-3 text-ink-2 leading-relaxed">
-                  <span className="mt-2 h-1.5 w-1.5 flex-shrink-0 rounded-full bg-ember" aria-hidden="true" />
+                  <span className="mt-2 h-1.5 w-1.5 flex-shrink-0 rounded-full bg-cobalt" aria-hidden="true" />
                   Un instructor bilingüe de AI Makers Lab, formado en nuestro método, en cada sesión
                 </li>
                 <li className="flex gap-3 text-ink-2 leading-relaxed">
-                  <span className="mt-2 h-1.5 w-1.5 flex-shrink-0 rounded-full bg-ember" aria-hidden="true" />
+                  <span className="mt-2 h-1.5 w-1.5 flex-shrink-0 rounded-full bg-cobalt" aria-hidden="true" />
                   Spark, nuestra propia plataforma de IA para niños, además de acceso guiado a herramientas
                   profesionales
                 </li>
                 <li className="flex gap-3 text-ink-2 leading-relaxed">
-                  <span className="mt-2 h-1.5 w-1.5 flex-shrink-0 rounded-full bg-ember" aria-hidden="true" />
+                  <span className="mt-2 h-1.5 w-1.5 flex-shrink-0 rounded-full bg-cobalt" aria-hidden="true" />
                   Demo Days, donde los alumnos presentan sus proyectos a las familias
                 </li>
               </ul>
@@ -2287,15 +2179,15 @@ function Es() {
               <h3 className="font-display font-normal text-xl mb-4">El colegio aporta</h3>
               <ul className="space-y-3">
                 <li className="flex gap-3 text-ink-2 leading-relaxed">
-                  <span className="mt-2 h-1.5 w-1.5 flex-shrink-0 rounded-full bg-ember" aria-hidden="true" />
+                  <span className="mt-2 h-1.5 w-1.5 flex-shrink-0 rounded-full bg-cobalt" aria-hidden="true" />
                   Un aula con wifi
                 </li>
                 <li className="flex gap-3 text-ink-2 leading-relaxed">
-                  <span className="mt-2 h-1.5 w-1.5 flex-shrink-0 rounded-full bg-ember" aria-hidden="true" />
+                  <span className="mt-2 h-1.5 w-1.5 flex-shrink-0 rounded-full bg-cobalt" aria-hidden="true" />
                   Comunicación a las familias sobre el programa
                 </li>
                 <li className="flex gap-3 text-ink-2 leading-relaxed">
-                  <span className="mt-2 h-1.5 w-1.5 flex-shrink-0 rounded-full bg-ember" aria-hidden="true" />
+                  <span className="mt-2 h-1.5 w-1.5 flex-shrink-0 rounded-full bg-cobalt" aria-hidden="true" />
                   Una persona de contacto para horarios e inscripciones
                 </li>
               </ul>
@@ -2307,14 +2199,14 @@ function Es() {
         id="faq"
         className="relative  py-14 md:py-20 px-5 md:px-6 bg-paper text-ink border-y border-ink/15 scroll-mt-28"
       >
-        <div className="relative z-10 max-w-3xl mx-auto">
+        <div className="relative z-10 max-w-6xl mx-auto page-column">
           <h2 className="font-display font-normal text-2xl md:text-3xl mb-6">Preguntas de los colegios</h2>
           <div className="rounded-organic-lg bg-white px-5 text-ink shadow-stroke md:px-6">
             <details className="group border-t border-ink/15 first:border-t-0">
-              <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between rounded-organic-sm py-5 text-left font-display text-xl font-normal text-ink transition-colors hover:text-ember-deep focus-visible:outline-none focus-visible:ring-[2.5px] focus-visible:ring-ember focus-visible:ring-offset-2 [&::-webkit-details-marker]:hidden">
+              <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between rounded-organic-sm py-5 text-left font-display text-xl font-normal text-ink transition-colors hover:text-cobalt-deep focus-visible:outline-none focus-visible:ring-[2.5px] focus-visible:ring-cobalt focus-visible:ring-offset-2 [&::-webkit-details-marker]:hidden">
                 <span className="min-w-0">¿En qué formatos puede funcionar?</span>
                 <svg
-                  className="ml-4 h-5 w-5 flex-shrink-0 text-ember transition-transform group-open:rotate-180"
+                  className="ml-4 h-5 w-5 flex-shrink-0 text-cobalt transition-transform group-open:rotate-180"
                   fill="none"
                   viewBox="0 0 24 24"
                   stroke="currentColor"
@@ -2332,10 +2224,10 @@ function Es() {
               </div>
             </details>
             <details className="group border-t border-ink/15 first:border-t-0">
-              <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between rounded-organic-sm py-5 text-left font-display text-xl font-normal text-ink transition-colors hover:text-ember-deep focus-visible:outline-none focus-visible:ring-[2.5px] focus-visible:ring-ember focus-visible:ring-offset-2 [&::-webkit-details-marker]:hidden">
+              <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between rounded-organic-sm py-5 text-left font-display text-xl font-normal text-ink transition-colors hover:text-cobalt-deep focus-visible:outline-none focus-visible:ring-[2.5px] focus-visible:ring-cobalt focus-visible:ring-offset-2 [&::-webkit-details-marker]:hidden">
                 <span className="min-w-0">¿Cuánto le cuesta al colegio?</span>
                 <svg
-                  className="ml-4 h-5 w-5 flex-shrink-0 text-ember transition-transform group-open:rotate-180"
+                  className="ml-4 h-5 w-5 flex-shrink-0 text-cobalt transition-transform group-open:rotate-180"
                   fill="none"
                   viewBox="0 0 24 24"
                   stroke="currentColor"
@@ -2353,10 +2245,10 @@ function Es() {
               </div>
             </details>
             <details className="group border-t border-ink/15 first:border-t-0">
-              <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between rounded-organic-sm py-5 text-left font-display text-xl font-normal text-ink transition-colors hover:text-ember-deep focus-visible:outline-none focus-visible:ring-[2.5px] focus-visible:ring-ember focus-visible:ring-offset-2 [&::-webkit-details-marker]:hidden">
+              <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between rounded-organic-sm py-5 text-left font-display text-xl font-normal text-ink transition-colors hover:text-cobalt-deep focus-visible:outline-none focus-visible:ring-[2.5px] focus-visible:ring-cobalt focus-visible:ring-offset-2 [&::-webkit-details-marker]:hidden">
                 <span className="min-w-0">¿Por qué ahora y no dentro de un año o dos?</span>
                 <svg
-                  className="ml-4 h-5 w-5 flex-shrink-0 text-ember transition-transform group-open:rotate-180"
+                  className="ml-4 h-5 w-5 flex-shrink-0 text-cobalt transition-transform group-open:rotate-180"
                   fill="none"
                   viewBox="0 0 24 24"
                   stroke="currentColor"
@@ -2373,10 +2265,10 @@ function Es() {
               </div>
             </details>
             <details className="group border-t border-ink/15 first:border-t-0">
-              <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between rounded-organic-sm py-5 text-left font-display text-xl font-normal text-ink transition-colors hover:text-ember-deep focus-visible:outline-none focus-visible:ring-[2.5px] focus-visible:ring-ember focus-visible:ring-offset-2 [&::-webkit-details-marker]:hidden">
+              <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between rounded-organic-sm py-5 text-left font-display text-xl font-normal text-ink transition-colors hover:text-cobalt-deep focus-visible:outline-none focus-visible:ring-[2.5px] focus-visible:ring-cobalt focus-visible:ring-offset-2 [&::-webkit-details-marker]:hidden">
                 <span className="min-w-0">¿Para qué edades y cursos es?</span>
                 <svg
-                  className="ml-4 h-5 w-5 flex-shrink-0 text-ember transition-transform group-open:rotate-180"
+                  className="ml-4 h-5 w-5 flex-shrink-0 text-cobalt transition-transform group-open:rotate-180"
                   fill="none"
                   viewBox="0 0 24 24"
                   stroke="currentColor"
@@ -2393,10 +2285,10 @@ function Es() {
               </div>
             </details>
             <details className="group border-t border-ink/15 first:border-t-0">
-              <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between rounded-organic-sm py-5 text-left font-display text-xl font-normal text-ink transition-colors hover:text-ember-deep focus-visible:outline-none focus-visible:ring-[2.5px] focus-visible:ring-ember focus-visible:ring-offset-2 [&::-webkit-details-marker]:hidden">
+              <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between rounded-organic-sm py-5 text-left font-display text-xl font-normal text-ink transition-colors hover:text-cobalt-deep focus-visible:outline-none focus-visible:ring-[2.5px] focus-visible:ring-cobalt focus-visible:ring-offset-2 [&::-webkit-details-marker]:hidden">
                 <span className="min-w-0">¿En qué idioma se imparte?</span>
                 <svg
-                  className="ml-4 h-5 w-5 flex-shrink-0 text-ember transition-transform group-open:rotate-180"
+                  className="ml-4 h-5 w-5 flex-shrink-0 text-cobalt transition-transform group-open:rotate-180"
                   fill="none"
                   viewBox="0 0 24 24"
                   stroke="currentColor"
@@ -2413,10 +2305,10 @@ function Es() {
               </div>
             </details>
             <details className="group border-t border-ink/15 first:border-t-0">
-              <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between rounded-organic-sm py-5 text-left font-display text-xl font-normal text-ink transition-colors hover:text-ember-deep focus-visible:outline-none focus-visible:ring-[2.5px] focus-visible:ring-ember focus-visible:ring-offset-2 [&::-webkit-details-marker]:hidden">
+              <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between rounded-organic-sm py-5 text-left font-display text-xl font-normal text-ink transition-colors hover:text-cobalt-deep focus-visible:outline-none focus-visible:ring-[2.5px] focus-visible:ring-cobalt focus-visible:ring-offset-2 [&::-webkit-details-marker]:hidden">
                 <span className="min-w-0">¿Cómo se supervisa el uso de la IA?</span>
                 <svg
-                  className="ml-4 h-5 w-5 flex-shrink-0 text-ember transition-transform group-open:rotate-180"
+                  className="ml-4 h-5 w-5 flex-shrink-0 text-cobalt transition-transform group-open:rotate-180"
                   fill="none"
                   viewBox="0 0 24 24"
                   stroke="currentColor"
@@ -2435,10 +2327,10 @@ function Es() {
               </div>
             </details>
             <details className="group border-t border-ink/15 first:border-t-0">
-              <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between rounded-organic-sm py-5 text-left font-display text-xl font-normal text-ink transition-colors hover:text-ember-deep focus-visible:outline-none focus-visible:ring-[2.5px] focus-visible:ring-ember focus-visible:ring-offset-2 [&::-webkit-details-marker]:hidden">
+              <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between rounded-organic-sm py-5 text-left font-display text-xl font-normal text-ink transition-colors hover:text-cobalt-deep focus-visible:outline-none focus-visible:ring-[2.5px] focus-visible:ring-cobalt focus-visible:ring-offset-2 [&::-webkit-details-marker]:hidden">
                 <span className="min-w-0">¿Qué necesita aportar el colegio?</span>
                 <svg
-                  className="ml-4 h-5 w-5 flex-shrink-0 text-ember transition-transform group-open:rotate-180"
+                  className="ml-4 h-5 w-5 flex-shrink-0 text-cobalt transition-transform group-open:rotate-180"
                   fill="none"
                   viewBox="0 0 24 24"
                   stroke="currentColor"
@@ -2457,10 +2349,10 @@ function Es() {
               </div>
             </details>
             <details className="group border-t border-ink/15 first:border-t-0">
-              <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between rounded-organic-sm py-5 text-left font-display text-xl font-normal text-ink transition-colors hover:text-ember-deep focus-visible:outline-none focus-visible:ring-[2.5px] focus-visible:ring-ember focus-visible:ring-offset-2 [&::-webkit-details-marker]:hidden">
+              <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between rounded-organic-sm py-5 text-left font-display text-xl font-normal text-ink transition-colors hover:text-cobalt-deep focus-visible:outline-none focus-visible:ring-[2.5px] focus-visible:ring-cobalt focus-visible:ring-offset-2 [&::-webkit-details-marker]:hidden">
                 <span className="min-w-0">¿Qué producen realmente los alumnos?</span>
                 <svg
-                  className="ml-4 h-5 w-5 flex-shrink-0 text-ember transition-transform group-open:rotate-180"
+                  className="ml-4 h-5 w-5 flex-shrink-0 text-cobalt transition-transform group-open:rotate-180"
                   fill="none"
                   viewBox="0 0 24 24"
                   stroke="currentColor"
@@ -2475,7 +2367,7 @@ function Es() {
                   estilo startup delante de las familias. Mira ejemplos reales en nuestra{' '}
                   <Link
                     to="/es/proyectos"
-                    className="font-bold text-ember-deep underline underline-offset-2 transition-colors hover:text-ember-hover"
+                    className="font-bold text-cobalt-deep underline underline-offset-2 transition-colors hover:text-cobalt-hover"
                   >
                     página de proyectos
                   </Link>
@@ -2484,10 +2376,10 @@ function Es() {
               </div>
             </details>
             <details className="group border-t border-ink/15 first:border-t-0">
-              <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between rounded-organic-sm py-5 text-left font-display text-xl font-normal text-ink transition-colors hover:text-ember-deep focus-visible:outline-none focus-visible:ring-[2.5px] focus-visible:ring-ember focus-visible:ring-offset-2 [&::-webkit-details-marker]:hidden">
+              <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between rounded-organic-sm py-5 text-left font-display text-xl font-normal text-ink transition-colors hover:text-cobalt-deep focus-visible:outline-none focus-visible:ring-[2.5px] focus-visible:ring-cobalt focus-visible:ring-offset-2 [&::-webkit-details-marker]:hidden">
                 <span className="min-w-0">¿Esto es programación o robótica?</span>
                 <svg
-                  className="ml-4 h-5 w-5 flex-shrink-0 text-ember transition-transform group-open:rotate-180"
+                  className="ml-4 h-5 w-5 flex-shrink-0 text-cobalt transition-transform group-open:rotate-180"
                   fill="none"
                   viewBox="0 0 24 24"
                   stroke="currentColor"
@@ -2501,7 +2393,7 @@ function Es() {
                   Ninguna de las dos. La{' '}
                   <Link
                     to="/es/robotica-vs-ia-para-ninos"
-                    className="font-bold text-ember-deep underline underline-offset-2 transition-colors hover:text-ember-hover"
+                    className="font-bold text-cobalt-deep underline underline-offset-2 transition-colors hover:text-cobalt-hover"
                   >
                     robótica
                   </Link>{' '}
@@ -2511,10 +2403,10 @@ function Es() {
               </div>
             </details>
             <details className="group border-t border-ink/15 first:border-t-0">
-              <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between rounded-organic-sm py-5 text-left font-display text-xl font-normal text-ink transition-colors hover:text-ember-deep focus-visible:outline-none focus-visible:ring-[2.5px] focus-visible:ring-ember focus-visible:ring-offset-2 [&::-webkit-details-marker]:hidden">
+              <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between rounded-organic-sm py-5 text-left font-display text-xl font-normal text-ink transition-colors hover:text-cobalt-deep focus-visible:outline-none focus-visible:ring-[2.5px] focus-visible:ring-cobalt focus-visible:ring-offset-2 [&::-webkit-details-marker]:hidden">
                 <span className="min-w-0">¿Cómo empezamos?</span>
                 <svg
-                  className="ml-4 h-5 w-5 flex-shrink-0 text-ember transition-transform group-open:rotate-180"
+                  className="ml-4 h-5 w-5 flex-shrink-0 text-cobalt transition-transform group-open:rotate-180"
                   fill="none"
                   viewBox="0 0 24 24"
                   stroke="currentColor"
@@ -2528,20 +2420,20 @@ function Es() {
                   Rellena el{' '}
                   <a
                     href="#school-contact"
-                    className="font-bold text-ember-deep underline underline-offset-2 transition-colors hover:text-ember-hover"
+                    className="font-bold text-cobalt-deep underline underline-offset-2 transition-colors hover:text-cobalt-hover"
                   >
                     formulario de interés de abajo
                   </a>{' '}
                   con tu colegio y tu rol, y os responderemos para concretar una conversación corta y definir el formato
-                  adecuado. ¿Preferís WhatsApp o email? También vale: info@aikidsclub.org.
+                  adecuado. ¿Preferís email? También vale: info@aikidsclub.org.
                 </p>
               </div>
             </details>
           </div>
         </div>
       </section>
-      <section id="instructor" className="relative  py-14 md:py-20 px-5 md:px-6 bg-linen text-ink  scroll-mt-28">
-        <div className="relative z-10 max-w-5xl mx-auto">
+      <section id="instructor" className="relative  py-14 md:py-20 px-5 md:px-6 bg-mist text-ink  scroll-mt-28">
+        <div className="relative z-10 max-w-6xl mx-auto">
           <div className="max-w-4xl mx-auto">
             <h2 className="font-display font-normal text-2xl md:text-3xl mb-8 text-center">Quién está detrás</h2>
             <div className="rounded-organic-lg p-8 bg-white text-ink shadow-stroke">
@@ -2697,7 +2589,7 @@ function Es() {
       </section>
       <section
         id="school-contact"
-        className="relative overflow-hidden py-14 md:py-20 px-5 md:px-6 bg-plum text-paper  scroll-mt-28"
+        className="relative overflow-hidden py-14 md:py-20 px-5 md:px-6 bg-night text-paper  scroll-mt-28"
       >
         <div className="starfield" aria-hidden="true">
           <div className="starfield-region starfield-band starfield-wide" aria-hidden="true">
@@ -2710,25 +2602,25 @@ function Es() {
               focusable="false"
             >
               <defs>
-                <pattern id="starfield-plum-1440-20260731-35" patternUnits="userSpaceOnUse" width="1440" height="420">
+                <pattern id="starfield-night-1440-20260731-35" patternUnits="userSpaceOnUse" width="1440" height="420">
                   <path
-                    fill="#8B6A82"
+                    fill="#8394a8"
                     opacity="0.5"
                     d="M16 168h4v4h-4ZM464 72h2v2h-2ZM462 74h2v2h-2ZM464 74h2v2h-2ZM466 74h2v2h-2ZM464 76h2v2h-2ZM342 218h2v2h-2ZM146 182h2v2h-2ZM1354 256h2v2h-2ZM894 28h4v4h-4ZM1382 12h4v4h-4ZM452 100h2v2h-2ZM634 312h2v2h-2ZM630 316h2v2h-2ZM634 316h2v2h-2ZM638 316h2v2h-2ZM634 320h2v2h-2ZM12 380h4v4h-4ZM210 30h2v2h-2ZM208 32h2v2h-2ZM210 32h2v2h-2ZM212 32h2v2h-2ZM210 34h2v2h-2ZM512 172h2v2h-2ZM510 174h2v2h-2ZM512 174h2v2h-2ZM514 174h2v2h-2ZM512 176h2v2h-2ZM690 374h4v4h-4ZM72 142h4v4h-4ZM1432 390h2v2h-2ZM820 394h4v4h-4ZM330 242h4v4h-4ZM1044 64h2v2h-2ZM276 140h2v2h-2ZM312 278h4v4h-4ZM608 228h2v2h-2ZM98 106h4v4h-4ZM18 322h2v2h-2ZM16 324h2v2h-2ZM18 324h2v2h-2ZM20 324h2v2h-2ZM18 326h2v2h-2ZM1226 160h2v2h-2ZM898 374h2v2h-2ZM230 214h2v2h-2ZM228 216h2v2h-2ZM230 216h2v2h-2ZM232 216h2v2h-2ZM230 218h2v2h-2ZM10 222h2v2h-2ZM418 50h2v2h-2ZM768 128h2v2h-2ZM766 130h2v2h-2ZM768 130h2v2h-2ZM770 130h2v2h-2ZM768 132h2v2h-2ZM1066 198h2v2h-2ZM28 402h2v2h-2ZM914 264h4v4h-4ZM336 340h4v4h-4ZM510 390h4v4h-4ZM20 230h2v2h-2ZM18 232h2v2h-2ZM20 232h2v2h-2ZM22 232h2v2h-2ZM20 234h2v2h-2Z"
                   />
                   <path
-                    fill="#7A5A72"
+                    fill="#6f8197"
                     opacity="0.38"
                     d="M1246 68h4v4h-4ZM398 4h2v2h-2ZM398 424h2v2h-2ZM1344 328h2v2h-2ZM708 208h2v2h-2ZM352 110h2v2h-2ZM222 350h4v4h-4ZM196 136h2v2h-2ZM716 396h2v2h-2ZM1264 12h2v2h-2ZM1262 14h2v2h-2ZM1264 14h2v2h-2ZM1266 14h2v2h-2ZM1264 16h2v2h-2ZM266 316h4v4h-4ZM350 398h2v2h-2ZM1338 84h4v4h-4ZM1334 88h4v4h-4ZM1338 88h4v4h-4ZM1342 88h4v4h-4ZM1338 92h4v4h-4ZM152 338h2v2h-2ZM150 340h2v2h-2ZM152 340h2v2h-2ZM154 340h2v2h-2ZM152 342h2v2h-2ZM1248 188h4v4h-4ZM236 306h2v2h-2ZM232 310h2v2h-2ZM236 310h2v2h-2ZM240 310h2v2h-2ZM236 314h2v2h-2ZM1002 276h2v2h-2ZM324 246h4v4h-4ZM450 86h2v2h-2ZM448 88h2v2h-2ZM450 88h2v2h-2ZM452 88h2v2h-2ZM450 90h2v2h-2ZM726 360h2v2h-2ZM598 32h2v2h-2ZM1320 256h2v2h-2ZM1318 258h2v2h-2ZM1320 258h2v2h-2ZM1322 258h2v2h-2ZM1320 260h2v2h-2ZM1192 4h2v2h-2ZM1192 424h2v2h-2ZM1374 256h2v2h-2ZM1248 250h4v4h-4ZM82 98h4v4h-4ZM592 348h2v2h-2ZM284 332h2v2h-2ZM282 334h2v2h-2ZM284 334h2v2h-2ZM286 334h2v2h-2ZM284 336h2v2h-2ZM282 94h4v4h-4ZM1114 286h2v2h-2ZM1112 288h2v2h-2ZM1114 288h2v2h-2ZM1116 288h2v2h-2ZM1114 290h2v2h-2ZM854 304h2v2h-2ZM852 306h2v2h-2ZM854 306h2v2h-2ZM856 306h2v2h-2ZM854 308h2v2h-2ZM478 164h2v2h-2ZM324 266h2v2h-2ZM1252 24h4v4h-4ZM166 64h4v4h-4ZM50 402h2v2h-2Z"
                   />
                   <path
-                    fill="#FFC93D"
+                    fill="#ffd23f"
                     opacity="0.34"
                     d="M262 394h2v2h-2ZM260 396h2v2h-2ZM262 396h2v2h-2ZM264 396h2v2h-2ZM262 398h2v2h-2ZM1218 264h2v2h-2ZM922 346h2v2h-2ZM24 356h2v2h-2ZM708 354h2v2h-2ZM968 358h4v4h-4ZM1288 66h4v4h-4ZM728 242h2v2h-2ZM994 196h2v2h-2ZM992 198h2v2h-2ZM994 198h2v2h-2ZM996 198h2v2h-2ZM994 200h2v2h-2ZM720 96h2v2h-2ZM1012 312h2v2h-2ZM1008 316h2v2h-2ZM1012 316h2v2h-2ZM1016 316h2v2h-2ZM1012 320h2v2h-2ZM1344 44h2v2h-2ZM1342 46h2v2h-2ZM1344 46h2v2h-2ZM1346 46h2v2h-2ZM1344 48h2v2h-2ZM454 218h4v4h-4ZM546 38h4v4h-4ZM782 152h2v2h-2ZM900 234h2v2h-2ZM898 236h2v2h-2ZM900 236h2v2h-2ZM902 236h2v2h-2ZM900 238h2v2h-2Z"
                   />
                 </pattern>
               </defs>
-              <rect width="1440" height="100%" fill="url(#starfield-plum-1440-20260731-35)" />
+              <rect width="1440" height="100%" fill="url(#starfield-night-1440-20260731-35)" />
             </svg>
           </div>
           <div className="starfield-region starfield-band starfield-narrow" aria-hidden="true">
@@ -2741,25 +2633,25 @@ function Es() {
               focusable="false"
             >
               <defs>
-                <pattern id="starfield-plum-380-20260731-9" patternUnits="userSpaceOnUse" width="380" height="420">
+                <pattern id="starfield-night-380-20260731-9" patternUnits="userSpaceOnUse" width="380" height="420">
                   <path
-                    fill="#8B6A82"
+                    fill="#8394a8"
                     opacity="0.5"
                     d="M4 168h4v4h-4ZM122 72h2v2h-2ZM120 74h2v2h-2ZM122 74h2v2h-2ZM124 74h2v2h-2ZM122 76h2v2h-2ZM90 218h2v2h-2ZM38 182h2v2h-2ZM358 256h2v2h-2ZM236 28h4v4h-4ZM364 12h4v4h-4ZM120 100h2v2h-2ZM168 312h2v2h-2ZM164 316h2v2h-2ZM168 316h2v2h-2ZM172 316h2v2h-2ZM168 320h2v2h-2Z"
                   />
                   <path
-                    fill="#7A5A72"
+                    fill="#6f8197"
                     opacity="0.38"
                     d="M330 68h4v4h-4ZM106 4h2v2h-2ZM106 424h2v2h-2ZM354 328h2v2h-2ZM186 208h2v2h-2ZM92 110h2v2h-2ZM58 350h4v4h-4ZM52 136h2v2h-2ZM190 396h2v2h-2ZM334 12h2v2h-2ZM332 14h2v2h-2ZM334 14h2v2h-2ZM336 14h2v2h-2ZM334 16h2v2h-2Z"
                   />
                   <path
-                    fill="#FFC93D"
+                    fill="#ffd23f"
                     opacity="0.34"
                     d="M70 394h2v2h-2ZM68 396h2v2h-2ZM70 396h2v2h-2ZM72 396h2v2h-2ZM70 398h2v2h-2ZM322 264h2v2h-2ZM244 346h2v2h-2ZM6 356h2v2h-2Z"
                   />
                 </pattern>
               </defs>
-              <rect width="380" height="100%" fill="url(#starfield-plum-380-20260731-9)" />
+              <rect width="380" height="100%" fill="url(#starfield-night-380-20260731-9)" />
             </svg>
           </div>
         </div>
@@ -2778,15 +2670,6 @@ function Es() {
             </div>
             <p className="mt-8 text-sm text-paper/70">
               ¿Preferís escribirnos directamente?{' '}
-              <a
-                href="https://wa.me/34691855591"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-paper/80 underline underline-offset-2 transition-colors hover:text-paper"
-              >
-                WhatsApp
-              </a>{' '}
-              ·{' '}
               <a
                 href="mailto:info@aikidsclub.org?subject=AI%20Kids%20Club%20en%20nuestro%20colegio"
                 className="text-paper/80 underline underline-offset-2 transition-colors hover:text-paper"

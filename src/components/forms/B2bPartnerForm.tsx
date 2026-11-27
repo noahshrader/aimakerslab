@@ -42,7 +42,7 @@ const COPY = {
   },
 } as const
 
-const theme = formTheme('plum')
+const theme = formTheme('night')
 
 export default function B2bPartnerForm({ lang, onSubmittedChange }: B2bPartnerFormProps) {
   const copy = COPY[lang]

@@ -33,5 +33,5 @@ Goudy Bookletter 1911, Karla, IBM Plex Mono and Caveat load from Google Fonts (s
 
 - **Sign-up forms**: set `VITE_LEAD_ENDPOINT` (see `.env.example`) to a URL that accepts the form POST. Without it, forms work in dev (logged to the console) and show their error state in production.
 - **Hosting**: `vercel.json` sends every URL that is not a file to `index.html`, since this is a single-page app.
-- **Contact details** (email, phone, WhatsApp, social handles) are in `src/lib/site.ts` and still hold the old site's values.
+- **Contact details** (email, phone, social handles) are in `src/lib/site.ts` and still hold the old site's values.
 - **Login**: none for now.

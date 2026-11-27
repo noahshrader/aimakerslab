@@ -1,7 +1,7 @@
 const TILE_HEIGHT = 420
 const WIDE_WIDTH = 1440
 const NARROW_WIDTH = 380
-const PLUM_DENSITY = 35
+const NIGHT_DENSITY = 35
 const SEED = 20260731
 const STAR_UNIT = 2
 
@@ -16,10 +16,10 @@ interface Layer {
   opacity: number
 }
 
-const PLUM_LAYERS: readonly Layer[] = [
-  { fill: '#8B6A82', opacity: 0.5 },
-  { fill: '#7A5A72', opacity: 0.38 },
-  { fill: '#FFC93D', opacity: 0.34 },
+const NIGHT_LAYERS: readonly Layer[] = [
+  { fill: '#8394a8', opacity: 0.5 },
+  { fill: '#6f8197', opacity: 0.38 },
+  { fill: '#ffd23f', opacity: 0.34 },
 ]
 const THIN_LAYER = 2
 const THIN_FACTOR = 0.45
@@ -93,7 +93,7 @@ function toPath(squares: Square[]): string {
 }
 
 function scaledDensity(width: number): number {
-  return Math.max(3, Math.round((PLUM_DENSITY * width) / WIDE_WIDTH))
+  return Math.max(3, Math.round((NIGHT_DENSITY * width) / WIDE_WIDTH))
 }
 
 interface RegionProps {
@@ -103,7 +103,7 @@ interface RegionProps {
 }
 
 function Region({ className, width, density }: RegionProps) {
-  const patternId = `starfield-plum-${width}-${SEED}-${density}`
+  const patternId = `starfield-night-${width}-${SEED}-${density}`
   return (
     <div className={className} aria-hidden="true">
       <svg
@@ -116,7 +116,7 @@ function Region({ className, width, density }: RegionProps) {
       >
         <defs>
           <pattern id={patternId} patternUnits="userSpaceOnUse" width={width} height={TILE_HEIGHT}>
-            {PLUM_LAYERS.map((layer, index) => (
+            {NIGHT_LAYERS.map((layer, index) => (
               <path
                 key={layer.fill}
                 fill={layer.fill}
@@ -139,11 +139,11 @@ function Region({ className, width, density }: RegionProps) {
   )
 }
 
-/** Decorative pixel starfield for plum sections, generated from a fixed seed. */
+/** Decorative pixel starfield for night sections, generated from a fixed seed. */
 export default function Starfield() {
   return (
     <div className="starfield" aria-hidden="true">
-      <Region className="starfield-region starfield-band starfield-wide" width={WIDE_WIDTH} density={PLUM_DENSITY} />
+      <Region className="starfield-region starfield-band starfield-wide" width={WIDE_WIDTH} density={NIGHT_DENSITY} />
       <Region
         className="starfield-region starfield-band starfield-narrow"
         width={NARROW_WIDTH}

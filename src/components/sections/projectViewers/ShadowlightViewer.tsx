@@ -23,8 +23,8 @@ export default function ShadowlightViewer({ onClose }: ViewerProps) {
   }, [spread, onClose])
 
   return (
-    <div className="fixed inset-0 z-50 flex flex-col bg-plum">
-      <div className="flex items-center justify-between bg-plum-raised px-4 py-3">
+    <div className="fixed inset-0 z-50 flex flex-col bg-night">
+      <div className="flex items-center justify-between bg-night-raised px-4 py-3">
         <div className="text-paper">
           <span className="font-medium">ShadowLight: The Lost Elemental Warriors</span>
           <span className="ml-3 text-sm text-paper/70">

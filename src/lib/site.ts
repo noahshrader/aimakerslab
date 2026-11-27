@@ -5,11 +5,10 @@ export const SITE = {
   // Contact details are carried over unchanged from the old site. Update when the new ones exist.
   email: 'info@aikidsclub.org',
   phone: '+34691855591',
-  whatsapp: 'https://wa.me/34691855591',
   social: {
     youtube: 'https://www.youtube.com/@aikidsclubhq',
     instagram: 'https://www.instagram.com/aikidsclubhq',
     tiktok: 'https://www.tiktok.com/@aikidsclubhq',
   },
-  themeColor: '#3D2438',
+  themeColor: '#1c2530',
 } as const

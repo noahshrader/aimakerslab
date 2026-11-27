@@ -83,7 +83,7 @@ export default function TestimonialsSection({ lang }: TestimonialsSectionProps) 
 
   return (
     <section className="relative  py-14 md:py-20 px-5 md:px-6 bg-paper text-ink  ">
-      <div className="relative z-10 max-w-5xl mx-auto">
+      <div className="relative z-10 max-w-6xl mx-auto">
         <header className="text-center">
           <h2 className="font-display font-normal text-2xl md:text-3xl ">{copy.title}</h2>
           <div className="mb-8 mt-4 flex justify-center">
@@ -100,8 +100,8 @@ export default function TestimonialsSection({ lang }: TestimonialsSectionProps) 
                     className="h-[22px] w-[22px]"
                     style={{ transform: `rotate(${star.tilt})` }}
                     viewBox="0 0 24 24"
-                    fill="#FFC93D"
-                    stroke="#16110E"
+                    fill="#ffd23f"
+                    stroke="#12171d"
                     strokeWidth={1.7}
                     strokeLinejoin="round"
                     strokeLinecap="round"

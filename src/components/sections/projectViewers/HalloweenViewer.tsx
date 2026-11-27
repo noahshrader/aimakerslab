@@ -36,8 +36,8 @@ export default function HalloweenViewer({ onClose }: ViewerProps) {
   }, [index, onClose])
 
   return (
-    <div className="fixed inset-0 z-50 flex flex-col bg-plum">
-      <div className="flex flex-shrink-0 items-center justify-between bg-plum-raised px-4 py-3">
+    <div className="fixed inset-0 z-50 flex flex-col bg-night">
+      <div className="flex flex-shrink-0 items-center justify-between bg-night-raised px-4 py-3">
         <div className="truncate pr-2 text-paper">
           <span className="font-medium">The Halloween House on Raven Hill</span>
           <span className="ml-2 hidden text-sm text-paper/70 sm:inline">Chapter {index + 1}</span>
@@ -92,7 +92,7 @@ export default function HalloweenViewer({ onClose }: ViewerProps) {
         >
           <PixelChevronLeft className="h-12 w-12" />
         </button>
-        <div className="flex h-full max-h-[85vh] w-full max-w-5xl overflow-hidden rounded-lg bg-amber-50 shadow-2xl">
+        <div className="flex h-full max-h-[85vh] w-full max-w-6xl overflow-hidden rounded-lg bg-amber-50 shadow-2xl">
           {image && (
             <div className="w-2/5 relative bg-stone-900 flex-shrink-0">
               <img src={image} alt={`Chapter ${index + 1}`} className="absolute inset-0 h-full w-full object-cover" />

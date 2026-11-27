@@ -6,6 +6,7 @@ import type { Lang } from '@/lib/lang'
 
 const page = {
   home: lazy(() => import('@/pages/HomePage')),
+  about: lazy(() => import('@/pages/AboutPage')),
   schools: lazy(() => import('@/pages/SchoolsPage')),
   camp: lazy(() => import('@/pages/CampPage')),
   afterSchool: lazy(() => import('@/pages/AfterSchoolPage')),

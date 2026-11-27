@@ -66,7 +66,7 @@ export default function BlogPostPage() {
           <h1 className="mb-6 font-display text-4xl font-normal text-ink md:text-5xl">{copy.notFound}</h1>
           <Link
             to={blogBase(lang)}
-            className="font-bold text-ember-deep transition-colors duration-150 hover:text-ember-hover"
+            className="font-bold text-cobalt-deep transition-colors duration-150 hover:text-cobalt-hover"
           >
             {copy.back}
           </Link>
@@ -84,7 +84,7 @@ export default function BlogPostPage() {
       <section className="bg-paper px-5 pb-12 pt-28 md:px-6">
         <div className="mx-auto max-w-[720px]">
           <nav aria-label="Breadcrumb" className="mb-8 font-mono text-xs uppercase tracking-[0.18em] text-ink-3">
-            <Link to={blogBase(lang)} className="text-ember-deep transition-colors duration-150 hover:text-ember-hover">
+            <Link to={blogBase(lang)} className="text-cobalt-deep transition-colors duration-150 hover:text-cobalt-hover">
               {copy.blog}
             </Link>
             <span className="mx-2" aria-hidden="true">
@@ -92,7 +92,7 @@ export default function BlogPostPage() {
             </span>
             <span>{post.category}</span>
           </nav>
-          <div className="mb-4 flex flex-wrap items-center gap-x-2 font-mono text-xs uppercase tracking-[0.18em] text-ember-deep">
+          <div className="mb-4 flex flex-wrap items-center gap-x-2 font-mono text-xs uppercase tracking-[0.18em] text-cobalt-deep">
             <time dateTime={post.date}>{post.dateLabel}</time>
             <span aria-hidden="true">·</span>
             <span>{post.category}</span>

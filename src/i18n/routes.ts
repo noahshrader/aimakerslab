@@ -3,6 +3,7 @@ import type { Lang } from '@/lib/lang'
 /** Static pages and their English/Spanish paths. Project and blog detail pages are data-driven. */
 export const PAGE_PATHS = {
   home: { en: '/', es: '/es' },
+  about: { en: '/about', es: '/es/acerca' },
   schools: { en: '/schools', es: '/es/colegios' },
   camp: { en: '/ai-summer-camp-alicante', es: '/es/campamento-ia-alicante' },
   afterSchool: { en: '/after-school-activities-alicante', es: '/es/extraescolares-alicante' },

@@ -1,0 +1,171 @@
+/* The shared button. Colours, size and outline shape are picked by modifier classes from Button.tsx. */
+.btn {
+  --btn-fill: #ffd23f;
+  --btn-fill-hover: #f5c52a;
+  --btn-stroke: #12171d;
+  --btn-shadow: #a98300;
+  --btn-text: #12171d;
+  --btn-px: 1.5rem;
+  --btn-py: 0.875rem;
+  --btn-extra-x: 0rem;
+  --btn-extra-y: 0rem;
+
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: calc(var(--btn-py) + var(--btn-extra-y)) calc(var(--btn-px) + var(--btn-extra-x));
+  border: 0;
+  background: none;
+  color: var(--btn-text);
+  text-align: center;
+  text-decoration: none;
+  line-height: 1.25;
+  cursor: pointer;
+  filter: drop-shadow(0 5px 0 var(--btn-shadow));
+  transition:
+    transform 150ms,
+    filter 150ms;
+}
+
+.btn__shape {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.btn__shape path {
+  fill: var(--btn-fill);
+  stroke: var(--btn-stroke);
+  stroke-width: 2.5px;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+  vector-effect: non-scaling-stroke;
+  transition: fill 150ms;
+}
+
+.btn__shape .btn__sketch {
+  fill: none;
+  stroke-width: 1.6px;
+  opacity: 0.85;
+}
+
+.btn__label {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.btn:hover,
+.btn:active {
+  transform: translateY(3px);
+  filter: drop-shadow(0 2px 0 var(--btn-shadow));
+}
+
+.btn:hover .btn__shape path:not(.btn__sketch),
+.btn:active .btn__shape path:not(.btn__sketch) {
+  fill: var(--btn-fill-hover);
+}
+
+.btn:focus-visible {
+  outline: 2.5px solid #4561e6;
+  outline-offset: 3px;
+}
+
+.btn:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+  transform: none;
+  filter: none;
+}
+
+/* Colours */
+/* primary is the default (yellow). accent is the cobalt one. */
+.btn--accent {
+  --btn-fill: #4561e6;
+  --btn-fill-hover: #2f45b8;
+  --btn-shadow: #26359a;
+  --btn-text: #fff;
+}
+
+.btn--white {
+  --btn-fill: #fff;
+  --btn-fill-hover: #ffe9a8;
+  --btn-shadow: rgba(18, 23, 29, 0.22);
+  --btn-text: #12171d;
+}
+
+.btn--outline {
+  --btn-fill: transparent;
+  --btn-fill-hover: rgba(255, 253, 247, 0.1);
+  --btn-stroke: rgba(255, 253, 247, 0.55);
+  --btn-shadow: transparent;
+  --btn-text: #fffdf7;
+}
+
+/* Sizes */
+.btn--xs {
+  --btn-px: 0.75rem;
+  --btn-py: 0.5rem;
+  min-height: 2.75rem;
+  font-size: 0.75rem;
+}
+
+.btn--sm {
+  --btn-px: 1rem;
+  --btn-py: 0.625rem;
+  min-height: 2.75rem;
+  font-size: 0.875rem;
+}
+
+.btn--md {
+  --btn-px: 1.5rem;
+  --btn-py: 0.875rem;
+  font-size: 1rem;
+}
+
+.btn--lg {
+  --btn-px: 2rem;
+  --btn-py: 1rem;
+  font-size: 1.125rem;
+}
+
+/* Shapes need a little more room where the outline curves in. */
+.btn--egg {
+  --btn-extra-x: 0.5rem;
+}
+
+.btn--torn {
+  --btn-extra-y: 0.125rem;
+}
+
+.btn--crayon {
+  --btn-extra-x: 0.125rem;
+  --btn-extra-y: 0.125rem;
+}
+
+/* Width */
+.btn--block {
+  display: flex;
+  width: 100%;
+}
+
+@media (max-width: 767px) {
+  .btn--block-mobile {
+    display: flex;
+    width: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .btn,
+  .btn__shape path {
+    transition: none;
+  }
+}

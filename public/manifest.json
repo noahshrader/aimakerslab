@@ -4,8 +4,8 @@
   "description": "AI education for kids ages 7 to 14: they learn to think critically and direct AI to build apps, games, comics, and stories. In partner schools, online, and at camps.",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#FDF6E3",
-  "theme_color": "#3D2438",
+  "background_color": "#fffdf7",
+  "theme_color": "#1c2530",
   "icons": [
     {
       "src": "/favicon-16x16.png",

@@ -1,6 +1,7 @@
 import type { InputHTMLAttributes, ReactNode, TextareaHTMLAttributes } from 'react'
 import { Link } from 'react-router-dom'
-import { LABEL_CLASS, OPTION_GEOMETRY, SUBMIT_CLASS, type FormTheme } from './theme'
+import Button from '@/components/Button'
+import { LABEL_CLASS, OPTION_GEOMETRY, type FormTheme } from './theme'
 
 interface FieldProps {
   id: string
@@ -85,9 +86,9 @@ interface SubmitButtonProps {
 
 export function SubmitButton({ submitting, children }: SubmitButtonProps) {
   return (
-    <button type="submit" disabled={submitting} aria-busy={submitting} className={SUBMIT_CLASS}>
+    <Button type="submit" block disabled={submitting} aria-busy={submitting}>
       {children}
-    </button>
+    </Button>
   )
 }
 

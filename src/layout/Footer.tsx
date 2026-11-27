@@ -2,7 +2,6 @@ import { Link } from 'react-router-dom'
 import { PAGE_PATHS } from '@/i18n/routes'
 import type { Lang } from '@/lib/lang'
 import { SITE } from '@/lib/site'
-import { WhatsAppIcon } from '@/components/icons'
 
 const COPY = {
   en: {
@@ -37,8 +36,8 @@ export default function Footer({ lang }: { lang: Lang }) {
     [PAGE_PATHS.privacy[lang], t.privacy],
   ] as const
   return (
-    <footer className="border-t border-paper/15 bg-plum px-6 py-8">
-      <div className="mx-auto max-w-[1100px] text-center">
+    <footer className="border-t border-paper/15 bg-night px-6 py-8">
+      <div className="mx-auto max-w-6xl text-center">
         <p className="mb-4 flex flex-wrap items-center justify-center gap-x-2 gap-y-2 font-mono text-xs text-paper/70">
           <Link
             to={PAGE_PATHS.home[lang]}
@@ -69,17 +68,6 @@ export default function Footer({ lang }: { lang: Lang }) {
             ))}
             <li aria-hidden="true" className="text-paper/70">
               ·
-            </li>
-            <li>
-              <a
-                href={SITE.whatsapp}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex min-h-11 items-center gap-1.5 px-1 text-paper/70 transition-colors duration-150 hover:text-paper"
-              >
-                <WhatsAppIcon className="h-3.5 w-3.5 text-paper" />
-                WhatsApp
-              </a>
             </li>
             <li>
               <a href={`mailto:${SITE.email}`} className={LINK}>

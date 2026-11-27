@@ -32,7 +32,7 @@ export default function ProjectThumb({
 
   if (failed) {
     return (
-      <div className="absolute inset-0 flex items-center justify-center overflow-hidden bg-plum-deep">
+      <div className="absolute inset-0 flex items-center justify-center overflow-hidden bg-night-deep">
         <span className="font-display text-3xl font-normal text-paper/70">{initials(project.name)}</span>
       </div>
     )

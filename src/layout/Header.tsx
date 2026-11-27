@@ -4,35 +4,24 @@ import { alternatePath } from '@/i18n/alternate'
 import { PAGE_PATHS } from '@/i18n/routes'
 import type { Lang } from '@/lib/lang'
 import { SITE } from '@/lib/site'
-import { CloseIcon, MenuIcon, WhatsAppIcon } from '@/components/icons'
+import { CloseIcon, MenuIcon } from '@/components/icons'
 import type { Cta, HeaderConfig } from './chrome'
-import {
-  CTA_DESKTOP,
-  CTA_MOBILE,
-  HEADER_CONTROLS,
-  LANG_TOGGLE,
-  MOBILE_PANEL_WRAP,
-  SEG_ACTIVE,
-  SEG_IDLE,
-} from './classes'
+import Button from '@/components/Button'
+import { HEADER_CONTROLS, LANG_TOGGLE, MOBILE_PANEL_WRAP, SEG_ACTIVE, SEG_IDLE } from './classes'
 
 const NAV = {
   en: [
     ['projects', 'Projects'],
     ['blog', 'Blog'],
     ['program', 'Programs'],
-    ['who-its-for', "Who it's for"],
-    ['story', 'Our story'],
-    ['faq', 'FAQ'],
+    ['about', 'About'],
     ['schools', 'For Schools'],
   ],
   es: [
     ['projects', 'Proyectos'],
     ['blog', 'Blog'],
     ['program', 'Programas'],
-    ['who-its-for', 'Para quién'],
-    ['story', 'Nuestra historia'],
-    ['faq', 'FAQ'],
+    ['about', 'Acerca de'],
     ['schools', 'Para colegios'],
   ],
 } as const
@@ -44,6 +33,8 @@ const COPY = {
 
 function navTarget(id: string, lang: Lang, variant: HeaderConfig['variant']) {
   if (id === 'blog') return { href: PAGE_PATHS.blog[lang], external: false }
+  if (id === 'projects') return { href: PAGE_PATHS.projects[lang], external: false }
+  if (id === 'about') return { href: PAGE_PATHS.about[lang], external: false }
   if (id === 'schools') return { href: PAGE_PATHS.schools[lang], external: false }
   const home = PAGE_PATHS.home[lang]
   return variant === 'home'
@@ -80,11 +71,11 @@ function Anchor({
   )
 }
 
-function CtaButton({ cta, className }: { cta: Cta; className: string }) {
+function CtaButton({ cta, size }: { cta: Cta; size: 'xs' | 'sm' }) {
   return (
-    <Anchor href={cta.href} className={className} data-header-cta="">
+    <Button href={cta.href} tone="accent" size={size} className="whitespace-nowrap" data-header-cta="">
       {cta.label}
-    </Anchor>
+    </Button>
   )
 }
 
@@ -100,7 +91,7 @@ function LangToggle({ lang }: { lang: Lang }) {
 
 export default function Header({ lang, config }: { lang: Lang; config: HeaderConfig }) {
   const [open, setOpen] = useState(false)
-  const { variant, whatsapp, cta } = config
+  const { variant, cta } = config
   const t = COPY[lang]
   const hasNav = variant !== 'minimal'
   const { pathname } = useLocation()
@@ -124,7 +115,7 @@ export default function Header({ lang, config }: { lang: Lang; config: HeaderCon
     })
 
   return (
-    <header className="fixed top-0 left-0 right-0 z-50 bg-plum shadow-[inset_0_-1px_0_rgba(253,246,227,0.15)]">
+    <header className="fixed top-0 left-0 right-0 z-50 bg-night">
       <div
         className="max-w-[1200px] mx-auto flex items-center justify-between gap-2 px-3 md:px-6"
         style={{ paddingTop: 'max(0.625rem, env(safe-area-inset-top))', paddingBottom: '0.625rem' }}
@@ -133,7 +124,7 @@ export default function Header({ lang, config }: { lang: Lang; config: HeaderCon
           <img
             src="/design/logo-bulb-yellow.png"
             alt=""
-            className="h-10 w-auto shrink-0 [filter:drop-shadow(0_0_1px_#2C1929)_drop-shadow(0_0_2px_rgba(44,25,41,0.55))]"
+            className="h-10 w-auto shrink-0 [filter:drop-shadow(0_0_1px_#121921)_drop-shadow(0_0_2px_rgba(18,25,33,0.55))]"
             loading="lazy"
             decoding="async"
             width="170"
@@ -150,12 +141,11 @@ export default function Header({ lang, config }: { lang: Lang; config: HeaderCon
               <nav className="hidden lg:flex items-center gap-4 text-sm">
                 {navLinks('text-paper/70 transition-colors')}
                 <LangToggle lang={lang} />
-                {whatsapp && <WhatsAppLink />}
-                {cta && <CtaButton cta={cta} className={CTA_DESKTOP} />}
+                {cta && <CtaButton cta={cta} size="sm" />}
               </nav>
               <div className="flex lg:hidden items-center gap-1">
                 <LangToggle lang={lang} />
-                {cta && <CtaButton cta={cta} className={CTA_MOBILE} />}
+                {cta && <CtaButton cta={cta} size="xs" />}
                 <button
                   className="p-2 text-paper/70 hover:text-paper hover:bg-paper/10 rounded-organic-sm transition-colors"
                   aria-label={t.menu}
@@ -169,8 +159,7 @@ export default function Header({ lang, config }: { lang: Lang; config: HeaderCon
           ) : (
             <>
               <LangToggle lang={lang} />
-              {whatsapp && <WhatsAppLink />}
-              {cta && <CtaButton cta={cta} className={CTA_DESKTOP} />}
+              {cta && <CtaButton cta={cta} size="sm" />}
             </>
           )}
         </div>
@@ -179,38 +168,13 @@ export default function Header({ lang, config }: { lang: Lang; config: HeaderCon
         <div className={MOBILE_PANEL_WRAP}>
           <nav
             hidden={!open}
-            className="lg:hidden border-t border-paper/15 bg-plum px-4 py-3 flex flex-col gap-2"
+            className="lg:hidden border-t border-paper/15 bg-night px-4 py-3 flex flex-col gap-2"
             onClick={(e) => e.target instanceof Element && e.target.closest('a') && setOpen(false)}
           >
             {navLinks('py-2 text-paper/70 hover:text-paper transition-colors')}
-            {whatsapp && (
-              <a
-                href={SITE.whatsapp}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="py-2 text-paper/70 hover:text-paper transition-colors"
-              >
-                <WhatsAppIcon className="mr-2 h-[18px] w-[18px] shrink-0" />
-                WhatsApp
-              </a>
-            )}
           </nav>
         </div>
       )}
     </header>
-  )
-}
-
-function WhatsAppLink() {
-  return (
-    <a
-      href={SITE.whatsapp}
-      target="_blank"
-      rel="noopener noreferrer"
-      className="inline-flex min-h-11 min-w-11 items-center justify-center text-paper/70 transition-colors duration-150 hover:text-paper"
-      aria-label="WhatsApp"
-    >
-      <WhatsAppIcon className="h-[18px] w-[18px]" />
-    </a>
   )
 }

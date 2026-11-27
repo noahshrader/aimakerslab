@@ -6,8 +6,8 @@ interface ViewerProps {
 
 export default function PixelPalaceViewer({ onClose }: ViewerProps) {
   return (
-    <div className="fixed inset-0 z-50 flex flex-col bg-plum">
-      <div className="flex items-center justify-between bg-plum-raised px-4 py-3">
+    <div className="fixed inset-0 z-50 flex flex-col bg-night">
+      <div className="flex items-center justify-between bg-night-raised px-4 py-3">
         <div className="font-medium text-paper">Pixel Palace</div>
         <button onClick={onClose} aria-label="Close" className="p-2 text-paper/70 hover:text-paper">
           <PixelClose className="h-6 w-6" />

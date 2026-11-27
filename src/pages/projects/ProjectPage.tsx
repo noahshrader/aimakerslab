@@ -55,13 +55,13 @@ const COPY = {
 } as const satisfies Record<Lang, unknown>
 
 const PLAY_BUTTON_CLASS =
-  'inline-flex items-center justify-center gap-2 font-sans font-extrabold transition-[background-color,transform,box-shadow] duration-150 text-center focus-visible:outline-none focus-visible:ring-[2.5px] focus-visible:ring-ember focus-visible:ring-offset-2 px-8 py-4 text-lg rounded-cut bg-highlighter text-ink shadow-[inset_0_0_0_2.5px_#16110E,0_5px_0_#A87F10] hover:bg-highlighter-hover hover:translate-y-[3px] hover:shadow-[inset_0_0_0_2.5px_#16110E,0_2px_0_#A87F10] active:translate-y-[3px] active:shadow-[inset_0_0_0_2.5px_#16110E,0_2px_0_#A87F10]'
+  'inline-flex items-center justify-center gap-2 font-sans font-extrabold transition-[background-color,transform,box-shadow] duration-150 text-center focus-visible:outline-none focus-visible:ring-[2.5px] focus-visible:ring-cobalt focus-visible:ring-offset-2 px-8 py-4 text-lg rounded-cut bg-sun text-ink shadow-[inset_0_0_0_2.5px_#12171d,0_5px_0_#a98300] hover:bg-sun-hover hover:translate-y-[3px] hover:shadow-[inset_0_0_0_2.5px_#12171d,0_2px_0_#a98300] active:translate-y-[3px] active:shadow-[inset_0_0_0_2.5px_#12171d,0_2px_0_#a98300]'
 
 const CREDIT_LINK_CLASS =
   'rounded-organic-sm px-1 font-display text-base font-bold text-paper transition-colors duration-150 focus-visible:outline-none focus-visible:shadow-[inset_0_0_0_2.5px_#FF6B5B]'
 
 const SCHOOLS_LINK_CLASS =
-  'mt-7 inline-flex min-h-11 items-center gap-2 rounded-organic-sm px-1 text-lg font-bold text-ember-deep transition-colors hover:text-ember focus-visible:outline-none focus-visible:shadow-[inset_0_0_0_2.5px_#FF6B5B]'
+  'mt-7 inline-flex min-h-11 items-center gap-2 rounded-organic-sm px-1 text-lg font-bold text-cobalt-deep transition-colors hover:text-cobalt focus-visible:outline-none focus-visible:shadow-[inset_0_0_0_2.5px_#FF6B5B]'
 
 const SIGNUP_HASH = '#signup'
 
@@ -140,7 +140,7 @@ function NotFound({ lang }: { lang: Lang }) {
       <h1 className="font-display font-normal text-4xl text-ink">{copy.notFound}</h1>
       <Link
         to={PAGE_PATHS.projects[lang]}
-        className="mt-6 inline-block text-lg font-bold text-ember-deep hover:text-ember"
+        className="mt-6 inline-block text-lg font-bold text-cobalt-deep hover:text-cobalt"
       >
         {copy.backToProjects}
       </Link>
@@ -171,14 +171,14 @@ export default function ProjectPage() {
   return (
     <div lang={lang}>
       <main>
-        <div className="overview-hero ground-run-plum relative flex min-h-svh flex-col overflow-hidden bg-plum pt-[var(--header-h)]">
+        <div className="overview-hero ground-run-night relative flex min-h-svh flex-col overflow-hidden bg-night pt-[var(--header-h)]">
           <Starfield />
           <div className="overview-body relative z-10 mx-auto flex w-full max-w-[1200px] flex-1 flex-col px-5 py-8 md:px-8 lg:py-10">
             <div className="overview-grid grid flex-1 items-center gap-8 lg:grid-cols-[minmax(0,1fr)_360px] lg:gap-12">
               <div className="displaces-field relative min-w-0 rotate-tilt-a">
                 {creator && <span className="tape tape-a">{copy.tape(creator)}</span>}
-                <div className="overflow-hidden rounded-organic-lg bg-plum-raised shadow-[inset_0_0_0_2.5px_rgba(253,246,227,0.7)]">
-                  <span className="relative block aspect-game w-full overflow-hidden bg-plum-deep">
+                <div className="overflow-hidden rounded-organic-lg bg-night-raised shadow-[inset_0_0_0_2.5px_rgba(255,253,247,0.7)]">
+                  <span className="relative block aspect-game w-full overflow-hidden bg-night-deep">
                     <img
                       src={project.image}
                       alt={`${name} — ${description}`}
@@ -190,7 +190,7 @@ export default function ProjectPage() {
                     />
                     <span
                       aria-hidden="true"
-                      className="pointer-events-none absolute inset-0 rounded-organic-lg shadow-[inset_0_0_0_2.5px_rgba(253,246,227,0.7)]"
+                      className="pointer-events-none absolute inset-0 rounded-organic-lg shadow-[inset_0_0_0_2.5px_rgba(255,253,247,0.7)]"
                     />
                     <span className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2">
                       <Link
@@ -256,10 +256,10 @@ export default function ProjectPage() {
             </p>
           </div>
         </div>
-        <div id="signup" className={`reveal-panel ground-run-plum bg-plum${signupOpen ? ' is-open' : ''}`}>
+        <div id="signup" className={`reveal-panel ground-run-night bg-night${signupOpen ? ' is-open' : ''}`}>
           <div className="bg-paper">
             <div className="mx-auto max-w-[760px] px-5 py-14 text-center md:px-8">
-              <p className="font-mono text-xs uppercase tracking-[0.18em] text-ember-deep">{copy.eyebrow}</p>
+              <p className="font-mono text-xs uppercase tracking-[0.18em] text-cobalt-deep">{copy.eyebrow}</p>
               <h2 className="mt-3 font-display text-3xl font-normal leading-tight text-ink">{copy.heading}</h2>
               <p className="mx-auto mt-4 max-w-[620px] text-lg leading-relaxed text-ink-2">{copy.body}</p>
               <Link to={PAGE_PATHS.schools[lang]} data-doodle-link className={SCHOOLS_LINK_CLASS}>
@@ -268,7 +268,7 @@ export default function ProjectPage() {
               </Link>
             </div>
           </div>
-          <ContactForm lang={lang} surface="plum" source="project-overview" padding="sm" />
+          <ContactForm lang={lang} surface="night" source="project-overview" padding="sm" />
           <Footer lang={lang} />
         </div>
       </main>

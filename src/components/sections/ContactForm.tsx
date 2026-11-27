@@ -4,12 +4,12 @@ import { allCountries, TOP_COUNTRIES, type Country } from '@/components/forms/co
 import { Field, Honeypot, PrivacyNote, RadioOption, SubmitButton, TextField } from '@/components/forms/FormFields'
 import FormError from '@/components/forms/FormError'
 import Starfield from '@/components/forms/Starfield'
-import { CARD_BUTTER, CARD_PLUM, CTA_CLASS, LEGEND_CLASS, formTheme, type FormSurface } from '@/components/forms/theme'
+import { CARD_BUTTER, CARD_NIGHT, LEGEND_CLASS, formTheme, type FormSurface } from '@/components/forms/theme'
 import { formText, useLeadForm } from '@/components/forms/useLeadForm'
-import { WhatsAppIcon } from '@/components/icons'
 import type { Lang } from '@/lib/lang'
 import { PAGE_PATHS } from '@/i18n/routes'
 import { SITE } from '@/lib/site'
+import Button from '@/components/Button'
 
 export interface ContactFormProps {
   lang: Lang
@@ -46,7 +46,7 @@ const COPY = {
     submit: 'Apúntate',
     success: '¡Gracias! Nos pondremos en contacto contigo.',
     addAnotherChild: 'Añadir otro niño/a',
-    successWhatsapp: '¿Tienes preguntas? Escríbenos.',
+    successQuestions: '¿Tienes preguntas? Escríbenos.',
     privacyInfo: 'Usamos tus datos solo para responderte sobre el programa. Más información en la ',
     privacyLinkText: 'política de privacidad',
     countryCode: 'Código de país',
@@ -71,7 +71,7 @@ const COPY = {
     submit: 'Sign up',
     success: "Thanks! We'll be in touch soon.",
     addAnotherChild: 'Add another child',
-    successWhatsapp: 'Have questions? Chat with us.',
+    successQuestions: 'Have questions? Email us.',
     privacyInfo: 'We only use your details to get back to you about the program. Full details in the ',
     privacyLinkText: 'privacy policy',
     countryCode: 'Country code',
@@ -105,7 +105,7 @@ function chevron(color: string): CSSProperties {
   }
 }
 
-export default function ContactForm({ lang, source, surface = 'plum', padding = 'lg' }: ContactFormProps) {
+export default function ContactForm({ lang, source, surface = 'night', padding = 'lg' }: ContactFormProps) {
   const butter = surface === 'butter'
   const theme = formTheme(surface)
   const copy = COPY[lang]
@@ -159,11 +159,11 @@ export default function ContactForm({ lang, source, surface = 'plum', padding = 
   return (
     <section
       id="contact"
-      className={`relative ${butter ? '' : 'overflow-hidden'} ${PADDING[padding]} px-5 md:px-6 ${butter ? 'bg-butter text-ink' : 'bg-plum text-paper'}`}
+      className={`relative ${butter ? '' : 'overflow-hidden'} ${PADDING[padding]} px-5 md:px-6 ${butter ? 'bg-butter text-ink' : 'bg-night text-paper'}`}
     >
       {!butter && <Starfield />}
       <div className="relative z-10 max-w-3xl mx-auto">
-        <div className={`mx-auto max-w-3xl ${butter ? CARD_BUTTER : CARD_PLUM} md:p-9`}>
+        <div className={`mx-auto max-w-3xl ${butter ? CARD_BUTTER : CARD_NIGHT} md:p-9`}>
           {status !== 'success' && (
             <div className="mb-6 text-center">
               <h2 className={`font-display font-normal text-2xl md:text-3xl ${theme.heading}`}>{copy.title}</h2>
@@ -177,21 +177,12 @@ export default function ContactForm({ lang, source, surface = 'plum', padding = 
                 <h2 className={`mb-2 font-display font-normal text-2xl md:text-3xl ${theme.heading}`}>
                   {copy.success}
                 </h2>
-                <p className={`mb-8 ${theme.body}`}>{copy.successWhatsapp}</p>
+                <p className={`mb-8 ${theme.body}`}>{copy.successQuestions}</p>
               </div>
               <div className="flex flex-col items-center justify-center gap-3 md:flex-row">
-                <button type="button" onClick={reset} className={CTA_CLASS}>
+                <Button block="mobile" onClick={reset}>
                   {copy.addAnotherChild}
-                </button>
-                <a
-                  href={SITE.whatsapp}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className={`${OUTLINE_LINK} gap-2 ${theme.outlineBtn}`}
-                >
-                  <WhatsAppIcon className="h-5 w-5" />
-                  WhatsApp
-                </a>
+                </Button>
                 <a href={`mailto:${SITE.email}`} className={`${OUTLINE_LINK} ${theme.outlineBtn}`}>
                   Email
                 </a>

@@ -215,7 +215,7 @@ function En() {
   return (
     <main>
       <section className="py-20 px-6 bg-paper">
-        <div className="max-w-2xl mx-auto">
+        <div className="max-w-6xl mx-auto page-column page-column--narrow">
           <h1 className="mb-2 font-display text-3xl md:text-4xl font-normal text-ink">Privacy & Legal Notice</h1>
           <p className="mb-10 text-sm text-ink-3">Last updated: November 4, 2026</p>
           <div className="space-y-8">
@@ -244,8 +244,7 @@ function En() {
                   provided by their parent or guardian, including allergies or intolerances.
                 </p>
                 <p className="text-ink-2 leading-relaxed">
-                  Communications: if you write to us by email or WhatsApp, we process the contact details you share so
-                  we can reply.
+                  Communications: if you write to us by email, we process the contact details you share so we can reply.
                 </p>
                 <p className="text-ink-2 leading-relaxed">
                   Web analytics: we use Vercel Web Analytics, which is cookieless and collects only aggregate visit
@@ -349,7 +348,7 @@ function Es() {
   return (
     <main>
       <section className="py-20 px-6 bg-paper">
-        <div className="max-w-2xl mx-auto">
+        <div className="max-w-6xl mx-auto page-column page-column--narrow">
           <h1 className="mb-2 font-display text-3xl md:text-4xl font-normal text-ink">Privacidad y aviso legal</h1>
           <p className="mb-10 text-sm text-ink-3">Última actualización: 4 de noviembre de 2026</p>
           <div className="space-y-8">
@@ -380,8 +379,8 @@ function Es() {
                   intolerancias.
                 </p>
                 <p className="text-ink-2 leading-relaxed">
-                  Comunicaciones: si nos escribes por email o WhatsApp, tratamos los datos de contacto que nos facilites
-                  para responderte.
+                  Comunicaciones: si nos escribes por email, tratamos los datos de contacto que nos facilites para
+                  responderte.
                 </p>
                 <p className="text-ink-2 leading-relaxed">
                   Analítica web: usamos Vercel Web Analytics, que no utiliza cookies y recoge únicamente datos agregados

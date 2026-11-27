@@ -79,7 +79,7 @@ export default function StoryPlayer() {
         >
           <PixelChevronLeft className="h-12 w-12" />
         </button>
-        <div className="flex h-full max-h-[85vh] w-full max-w-5xl overflow-hidden rounded-lg bg-amber-50 shadow-2xl">
+        <div className="flex h-full max-h-[85vh] w-full max-w-6xl overflow-hidden rounded-lg bg-amber-50 shadow-2xl">
           {image && (
             <div className="w-2/5 relative bg-stone-900 flex-shrink-0">
               <img src={image} alt={`Chapter ${index + 1}`} className="absolute inset-0 w-full h-full object-cover" />

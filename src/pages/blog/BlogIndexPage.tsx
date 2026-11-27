@@ -56,7 +56,7 @@ export default function BlogIndexPage() {
                 className="group flex flex-col items-start gap-5 border-b border-ink/15 py-8 text-ink md:flex-row md:gap-7 md:py-10"
               >
                 <div className="min-w-0 flex-1">
-                  <div className="mb-3 flex flex-wrap items-center gap-x-2 font-mono text-xs uppercase tracking-[0.18em] text-ember-deep">
+                  <div className="mb-3 flex flex-wrap items-center gap-x-2 font-mono text-xs uppercase tracking-[0.18em] text-cobalt-deep">
                     <time dateTime={post.date}>{post.dateLabel}</time>
                     <span aria-hidden="true">·</span>
                     <span>{post.category}</span>
@@ -78,7 +78,7 @@ export default function BlogIndexPage() {
           })}
         </div>
       </section>
-      <BlogCta lang={lang} background="bg-linen" />
+      <BlogCta lang={lang} background="bg-mist" />
       <ContactForm lang={lang} source={blogBase(lang)} />
     </>
   )

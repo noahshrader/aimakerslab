@@ -2,6 +2,7 @@ import { Link } from 'react-router-dom'
 
 import { useLang } from '@/lib/lang'
 import { usePageMeta } from '@/lib/meta'
+import Button from '@/components/Button'
 
 const META = {
   en: {
@@ -579,7 +580,7 @@ function En() {
   return (
     <main>
       <section className="mt-[var(--header-h)] px-6 pt-12 pb-12 bg-paper">
-        <div className="max-w-3xl mx-auto">
+        <div className="max-w-6xl mx-auto page-column">
           <h1 className="font-display font-normal text-4xl md:text-5xl lg:text-6xl mb-3">
             Robotics vs AI for Kids:
             <br className="hidden md:block" /> Which Should You Choose?
@@ -595,8 +596,8 @@ function En() {
           </div>
         </div>
       </section>
-      <section className="relative  py-14 md:py-20 px-5 md:px-6 bg-linen text-ink border-y border-ink/15 ">
-        <div className="relative z-10 max-w-3xl mx-auto">
+      <section className="relative  py-14 md:py-20 px-5 md:px-6 bg-mist text-ink border-y border-ink/15 ">
+        <div className="relative z-10 max-w-6xl mx-auto page-column">
           <h2 className="font-display font-normal text-2xl md:text-3xl mb-6">Quick comparison</h2>
           <div className="overflow-x-auto -mx-6 px-6">
             <table className="w-full border-collapse overflow-hidden text-sm md:text-base">
@@ -605,11 +606,11 @@ function En() {
                 <tr>
                   <th
                     scope="col"
-                    className="text-left p-4 font-semibold text-ink-3 bg-linen border-b border-ink/15 w-1/4"
+                    className="text-left p-4 font-semibold text-ink-3 bg-mist border-b border-ink/15 w-1/4"
                   />
                   <th
                     scope="col"
-                    className="text-left p-4 font-semibold text-ink-2 bg-linen border-b border-ink/15 w-[37.5%]"
+                    className="text-left p-4 font-semibold text-ink-2 bg-mist border-b border-ink/15 w-[37.5%]"
                   >
                     Robotics
                   </th>
@@ -623,28 +624,28 @@ function En() {
               </thead>
               <tbody>
                 <tr className="border-b border-ink/10">
-                  <th scope="row" className="p-4 font-medium text-ink-2 bg-linen text-left">
+                  <th scope="row" className="p-4 font-medium text-ink-2 bg-mist text-left">
                     What kids build
                   </th>
                   <td className="p-4 text-ink-3 bg-white">Robots from kits</td>
                   <td className="p-4 text-ink bg-butter/50 font-semibold">Real projects that work</td>
                 </tr>
                 <tr className="border-b border-ink/10">
-                  <th scope="row" className="p-4 font-medium text-ink-2 bg-linen text-left">
+                  <th scope="row" className="p-4 font-medium text-ink-2 bg-mist text-left">
                     What they learn
                   </th>
                   <td className="p-4 text-ink-3 bg-white">Assemble and program hardware</td>
                   <td className="p-4 text-ink bg-butter/50 font-semibold">Plan and direct machines</td>
                 </tr>
                 <tr className="border-b border-ink/10">
-                  <th scope="row" className="p-4 font-medium text-ink-2 bg-linen text-left">
+                  <th scope="row" className="p-4 font-medium text-ink-2 bg-mist text-left">
                     What they take home
                   </th>
                   <td className="p-4 text-ink-3 bg-white">The experience</td>
                   <td className="p-4 text-ink bg-butter/50 font-semibold">Their own products</td>
                 </tr>
                 <tr className="">
-                  <th scope="row" className="p-4 font-medium text-ink-2 bg-linen text-left">
+                  <th scope="row" className="p-4 font-medium text-ink-2 bg-mist text-left">
                     Applies to
                   </th>
                   <td className="p-4 text-ink-3 bg-white">Engineering</td>
@@ -656,13 +657,13 @@ function En() {
         </div>
       </section>
       <section className="relative  py-14 md:py-20 px-5 md:px-6 bg-paper text-ink  ">
-        <div className="relative z-10 max-w-3xl mx-auto">
+        <div className="relative z-10 max-w-6xl mx-auto page-column">
           <h2 className="font-display font-normal text-2xl md:text-3xl mb-2">What kids build at AI Makers Lab</h2>
           <p className="mb-8 text-ink-3">Pilot camp. Zero prior experience. 5 sessions.</p>
           <div className="grid md:grid-cols-3 gap-6">
             <Link
               to="/projects/pixel-palace"
-              className="group relative aspect-[3/4] md:aspect-[4/5] rounded-organic-lg overflow-hidden shadow-[inset_0_0_0_2px_rgba(22,17,14,0.42)] transition-transform duration-150 hover:-translate-y-1"
+              className="group relative aspect-[3/4] md:aspect-[4/5] rounded-organic-lg overflow-hidden shadow-[inset_0_0_0_2px_rgba(18,23,29,0.42)] transition-transform duration-150 hover:-translate-y-1"
             >
               <img
                 src="/mini-camp/optimized/palace-background-card.webp"
@@ -673,7 +674,7 @@ function En() {
                 decoding="async"
                 sizes="(min-width: 768px) 33vw, 100vw"
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-plum/85 via-plum/40 to-transparent" />
+              <div className="absolute inset-0 bg-gradient-to-t from-night/85 via-night/40 to-transparent" />
               <div className="absolute bottom-0 left-0 right-0 p-5 text-paper">
                 <h3 className="mb-1 font-display text-xl font-normal">Pixel Palace</h3>
                 <p className="text-paper/90 text-sm mb-1">A retro arcade with 6 games</p>
@@ -682,7 +683,7 @@ function En() {
             </Link>
             <Link
               to="/projects/shadowlight"
-              className="group relative aspect-[3/4] md:aspect-[4/5] rounded-organic-lg overflow-hidden shadow-[inset_0_0_0_2px_rgba(22,17,14,0.42)] transition-transform duration-150 hover:-translate-y-1"
+              className="group relative aspect-[3/4] md:aspect-[4/5] rounded-organic-lg overflow-hidden shadow-[inset_0_0_0_2px_rgba(18,23,29,0.42)] transition-transform duration-150 hover:-translate-y-1"
             >
               <img
                 src="/mini-camp/optimized/shadowlight-cover-card.webp"
@@ -693,7 +694,7 @@ function En() {
                 decoding="async"
                 sizes="(min-width: 768px) 33vw, 100vw"
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-plum/85 via-plum/40 to-transparent" />
+              <div className="absolute inset-0 bg-gradient-to-t from-night/85 via-night/40 to-transparent" />
               <div className="absolute bottom-0 left-0 right-0 p-5 text-paper">
                 <h3 className="mb-1 font-display text-xl font-normal">ShadowLight</h3>
                 <p className="text-paper/90 text-sm mb-1">A complete superhero comic book</p>
@@ -702,7 +703,7 @@ function En() {
             </Link>
             <Link
               to="/projects/halloween"
-              className="group relative aspect-[3/4] md:aspect-[4/5] rounded-organic-lg overflow-hidden shadow-[inset_0_0_0_2px_rgba(22,17,14,0.42)] transition-transform duration-150 hover:-translate-y-1"
+              className="group relative aspect-[3/4] md:aspect-[4/5] rounded-organic-lg overflow-hidden shadow-[inset_0_0_0_2px_rgba(18,23,29,0.42)] transition-transform duration-150 hover:-translate-y-1"
             >
               <img
                 src="/mini-camp/optimized/halloween-cover-card.webp"
@@ -713,7 +714,7 @@ function En() {
                 decoding="async"
                 sizes="(min-width: 768px) 33vw, 100vw"
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-plum/85 via-plum/40 to-transparent" />
+              <div className="absolute inset-0 bg-gradient-to-t from-night/85 via-night/40 to-transparent" />
               <div className="absolute bottom-0 left-0 right-0 p-5 text-paper">
                 <h3 className="mb-1 font-display text-xl font-normal">Halloween House</h3>
                 <p className="text-paper/90 text-sm mb-1">A 7-chapter mystery novel</p>
@@ -723,18 +724,13 @@ function En() {
           </div>
           <p className="mt-6 text-center text-sm text-ink-3">None of them knew how to code before they started.</p>
           <div className="mt-10 text-center">
-            <a
-              href="#contact"
-              className="inline-flex items-center justify-center gap-2 font-sans font-extrabold transition-[background-color,transform,box-shadow] duration-150 text-center focus-visible:outline-none focus-visible:ring-[2.5px] focus-visible:ring-ember focus-visible:ring-offset-2 px-6 py-3.5 text-base rounded-cut bg-ember text-white shadow-[inset_0_0_0_2.5px_#16110E,0_5px_0_#8A2C07] hover:bg-ember-hover hover:translate-y-[3px] hover:shadow-[inset_0_0_0_2.5px_#16110E,0_2px_0_#8A2C07] active:translate-y-[3px] active:shadow-[inset_0_0_0_2.5px_#16110E,0_2px_0_#8A2C07] "
-            >
-              Sign up
-            </a>
+            <Button href="#contact">Sign up</Button>
             <p className="mt-3 text-sm font-medium text-ink-3">Online Labs coming soon · Camps return in 2027</p>
           </div>
         </div>
       </section>
       <section className="relative  py-14 md:py-20 px-5 md:px-6 bg-paper text-ink  ">
-        <div className="relative z-10 max-w-5xl mx-auto">
+        <div className="relative z-10 max-w-6xl mx-auto">
           <header className="text-center">
             <h2 className="font-display font-normal text-2xl md:text-3xl ">What Parents Say</h2>
             <div className="mb-8 mt-4 flex justify-center">
@@ -749,8 +745,8 @@ function En() {
                     className="h-[22px] w-[22px]"
                     style={{ transform: 'rotate(-2deg)' }}
                     viewBox="0 0 24 24"
-                    fill="#FFC93D"
-                    stroke="#16110E"
+                    fill="#ffd23f"
+                    stroke="#12171d"
                     strokeWidth="1.7"
                     strokeLinejoin="round"
                     strokeLinecap="round"
@@ -762,8 +758,8 @@ function En() {
                     className="h-[22px] w-[22px]"
                     style={{ transform: 'rotate(1.5deg)' }}
                     viewBox="0 0 24 24"
-                    fill="#FFC93D"
-                    stroke="#16110E"
+                    fill="#ffd23f"
+                    stroke="#12171d"
                     strokeWidth="1.7"
                     strokeLinejoin="round"
                     strokeLinecap="round"
@@ -775,8 +771,8 @@ function En() {
                     className="h-[22px] w-[22px]"
                     style={{ transform: 'rotate(-0.5deg)' }}
                     viewBox="0 0 24 24"
-                    fill="#FFC93D"
-                    stroke="#16110E"
+                    fill="#ffd23f"
+                    stroke="#12171d"
                     strokeWidth="1.7"
                     strokeLinejoin="round"
                     strokeLinecap="round"
@@ -788,8 +784,8 @@ function En() {
                     className="h-[22px] w-[22px]"
                     style={{ transform: 'rotate(2deg)' }}
                     viewBox="0 0 24 24"
-                    fill="#FFC93D"
-                    stroke="#16110E"
+                    fill="#ffd23f"
+                    stroke="#12171d"
                     strokeWidth="1.7"
                     strokeLinejoin="round"
                     strokeLinecap="round"
@@ -801,8 +797,8 @@ function En() {
                     className="h-[22px] w-[22px]"
                     style={{ transform: 'rotate(-1.5deg)' }}
                     viewBox="0 0 24 24"
-                    fill="#FFC93D"
-                    stroke="#16110E"
+                    fill="#ffd23f"
+                    stroke="#12171d"
                     strokeWidth="1.7"
                     strokeLinejoin="round"
                     strokeLinecap="round"
@@ -926,8 +922,8 @@ function En() {
           </div>
         </div>
       </section>
-      <section className="relative  py-10 px-5 md:px-6 bg-plum-deep text-paper  text-center">
-        <div className="relative z-10 max-w-2xl mx-auto">
+      <section className="relative  py-10 px-5 md:px-6 bg-night-deep text-paper  text-center">
+        <div className="relative z-10 max-w-6xl mx-auto page-column page-column--narrow">
           <p className="text-xl md:text-2xl font-bold text-paper leading-snug">
             AI doesn’t replace robotics. It includes it.
           </p>
@@ -937,7 +933,7 @@ function En() {
         </div>
       </section>
       <section className="relative  py-14 md:py-20 px-5 md:px-6 bg-paper text-ink  border-b border-ink/15">
-        <div className="relative z-10 max-w-3xl mx-auto">
+        <div className="relative z-10 max-w-6xl mx-auto page-column">
           <h2 className="font-display font-normal text-2xl md:text-3xl mb-8">Why AI is the foundation</h2>
           <div>
             <h3 className="font-display font-normal text-xl mb-2">A head start that begins now</h3>
@@ -1106,14 +1102,14 @@ function En() {
         </div>
       </section>
       <section className="relative  py-14 md:py-20 px-5 md:px-6 bg-paper text-ink border-y border-ink/15 ">
-        <div className="relative z-10 max-w-3xl mx-auto">
+        <div className="relative z-10 max-w-6xl mx-auto page-column">
           <h2 className="font-display font-normal text-2xl md:text-3xl mb-6">Frequently asked questions</h2>
           <div className="rounded-organic-lg bg-white px-5 text-ink shadow-stroke md:px-6">
             <details className="group border-t border-ink/15 first:border-t-0">
-              <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between rounded-organic-sm py-5 text-left font-display text-xl font-normal text-ink transition-colors hover:text-ember-deep focus-visible:outline-none focus-visible:ring-[2.5px] focus-visible:ring-ember focus-visible:ring-offset-2 [&::-webkit-details-marker]:hidden">
+              <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between rounded-organic-sm py-5 text-left font-display text-xl font-normal text-ink transition-colors hover:text-cobalt-deep focus-visible:outline-none focus-visible:ring-[2.5px] focus-visible:ring-cobalt focus-visible:ring-offset-2 [&::-webkit-details-marker]:hidden">
                 <span className="min-w-0">What age can kids start learning AI?</span>
                 <svg
-                  className="ml-4 h-5 w-5 flex-shrink-0 text-ember transition-transform group-open:rotate-180"
+                  className="ml-4 h-5 w-5 flex-shrink-0 text-cobalt transition-transform group-open:rotate-180"
                   fill="none"
                   viewBox="0 0 24 24"
                   stroke="currentColor"
@@ -1130,10 +1126,10 @@ function En() {
               </div>
             </details>
             <details className="group border-t border-ink/15 first:border-t-0">
-              <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between rounded-organic-sm py-5 text-left font-display text-xl font-normal text-ink transition-colors hover:text-ember-deep focus-visible:outline-none focus-visible:ring-[2.5px] focus-visible:ring-ember focus-visible:ring-offset-2 [&::-webkit-details-marker]:hidden">
+              <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between rounded-organic-sm py-5 text-left font-display text-xl font-normal text-ink transition-colors hover:text-cobalt-deep focus-visible:outline-none focus-visible:ring-[2.5px] focus-visible:ring-cobalt focus-visible:ring-offset-2 [&::-webkit-details-marker]:hidden">
                 <span className="min-w-0">Do they need to know how to code?</span>
                 <svg
-                  className="ml-4 h-5 w-5 flex-shrink-0 text-ember transition-transform group-open:rotate-180"
+                  className="ml-4 h-5 w-5 flex-shrink-0 text-cobalt transition-transform group-open:rotate-180"
                   fill="none"
                   viewBox="0 0 24 24"
                   stroke="currentColor"
@@ -1150,10 +1146,10 @@ function En() {
               </div>
             </details>
             <details className="group border-t border-ink/15 first:border-t-0">
-              <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between rounded-organic-sm py-5 text-left font-display text-xl font-normal text-ink transition-colors hover:text-ember-deep focus-visible:outline-none focus-visible:ring-[2.5px] focus-visible:ring-ember focus-visible:ring-offset-2 [&::-webkit-details-marker]:hidden">
+              <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between rounded-organic-sm py-5 text-left font-display text-xl font-normal text-ink transition-colors hover:text-cobalt-deep focus-visible:outline-none focus-visible:ring-[2.5px] focus-visible:ring-cobalt focus-visible:ring-offset-2 [&::-webkit-details-marker]:hidden">
                 <span className="min-w-0">Is AI safe for kids?</span>
                 <svg
-                  className="ml-4 h-5 w-5 flex-shrink-0 text-ember transition-transform group-open:rotate-180"
+                  className="ml-4 h-5 w-5 flex-shrink-0 text-cobalt transition-transform group-open:rotate-180"
                   fill="none"
                   viewBox="0 0 24 24"
                   stroke="currentColor"
@@ -1170,10 +1166,10 @@ function En() {
               </div>
             </details>
             <details className="group border-t border-ink/15 first:border-t-0">
-              <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between rounded-organic-sm py-5 text-left font-display text-xl font-normal text-ink transition-colors hover:text-ember-deep focus-visible:outline-none focus-visible:ring-[2.5px] focus-visible:ring-ember focus-visible:ring-offset-2 [&::-webkit-details-marker]:hidden">
+              <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between rounded-organic-sm py-5 text-left font-display text-xl font-normal text-ink transition-colors hover:text-cobalt-deep focus-visible:outline-none focus-visible:ring-[2.5px] focus-visible:ring-cobalt focus-visible:ring-offset-2 [&::-webkit-details-marker]:hidden">
                 <span className="min-w-0">Can kids do both robotics and AI?</span>
                 <svg
-                  className="ml-4 h-5 w-5 flex-shrink-0 text-ember transition-transform group-open:rotate-180"
+                  className="ml-4 h-5 w-5 flex-shrink-0 text-cobalt transition-transform group-open:rotate-180"
                   fill="none"
                   viewBox="0 0 24 24"
                   stroke="currentColor"
@@ -1190,10 +1186,10 @@ function En() {
               </div>
             </details>
             <details className="group border-t border-ink/15 first:border-t-0">
-              <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between rounded-organic-sm py-5 text-left font-display text-xl font-normal text-ink transition-colors hover:text-ember-deep focus-visible:outline-none focus-visible:ring-[2.5px] focus-visible:ring-ember focus-visible:ring-offset-2 [&::-webkit-details-marker]:hidden">
+              <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between rounded-organic-sm py-5 text-left font-display text-xl font-normal text-ink transition-colors hover:text-cobalt-deep focus-visible:outline-none focus-visible:ring-[2.5px] focus-visible:ring-cobalt focus-visible:ring-offset-2 [&::-webkit-details-marker]:hidden">
                 <span className="min-w-0">What tools do they use?</span>
                 <svg
-                  className="ml-4 h-5 w-5 flex-shrink-0 text-ember transition-transform group-open:rotate-180"
+                  className="ml-4 h-5 w-5 flex-shrink-0 text-cobalt transition-transform group-open:rotate-180"
                   fill="none"
                   viewBox="0 0 24 24"
                   stroke="currentColor"
@@ -1210,10 +1206,10 @@ function En() {
               </div>
             </details>
             <details className="group border-t border-ink/15 first:border-t-0">
-              <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between rounded-organic-sm py-5 text-left font-display text-xl font-normal text-ink transition-colors hover:text-ember-deep focus-visible:outline-none focus-visible:ring-[2.5px] focus-visible:ring-ember focus-visible:ring-offset-2 [&::-webkit-details-marker]:hidden">
+              <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between rounded-organic-sm py-5 text-left font-display text-xl font-normal text-ink transition-colors hover:text-cobalt-deep focus-visible:outline-none focus-visible:ring-[2.5px] focus-visible:ring-cobalt focus-visible:ring-offset-2 [&::-webkit-details-marker]:hidden">
                 <span className="min-w-0">How much does it cost?</span>
                 <svg
-                  className="ml-4 h-5 w-5 flex-shrink-0 text-ember transition-transform group-open:rotate-180"
+                  className="ml-4 h-5 w-5 flex-shrink-0 text-cobalt transition-transform group-open:rotate-180"
                   fill="none"
                   viewBox="0 0 24 24"
                   stroke="currentColor"
@@ -1226,7 +1222,7 @@ function En() {
                 <p>
                   <Link
                     to="/schools"
-                    className="font-bold text-ember-deep underline underline-offset-2 transition-colors hover:text-ember-hover"
+                    className="font-bold text-cobalt-deep underline underline-offset-2 transition-colors hover:text-cobalt-hover"
                   >
                     Partner schools
                   </Link>{' '}
@@ -1235,10 +1231,10 @@ function En() {
               </div>
             </details>
             <details className="group border-t border-ink/15 first:border-t-0">
-              <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between rounded-organic-sm py-5 text-left font-display text-xl font-normal text-ink transition-colors hover:text-ember-deep focus-visible:outline-none focus-visible:ring-[2.5px] focus-visible:ring-ember focus-visible:ring-offset-2 [&::-webkit-details-marker]:hidden">
+              <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between rounded-organic-sm py-5 text-left font-display text-xl font-normal text-ink transition-colors hover:text-cobalt-deep focus-visible:outline-none focus-visible:ring-[2.5px] focus-visible:ring-cobalt focus-visible:ring-offset-2 [&::-webkit-details-marker]:hidden">
                 <span className="min-w-0">What happens when AI tools change?</span>
                 <svg
-                  className="ml-4 h-5 w-5 flex-shrink-0 text-ember transition-transform group-open:rotate-180"
+                  className="ml-4 h-5 w-5 flex-shrink-0 text-cobalt transition-transform group-open:rotate-180"
                   fill="none"
                   viewBox="0 0 24 24"
                   stroke="currentColor"
@@ -1255,10 +1251,10 @@ function En() {
               </div>
             </details>
             <details className="group border-t border-ink/15 first:border-t-0">
-              <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between rounded-organic-sm py-5 text-left font-display text-xl font-normal text-ink transition-colors hover:text-ember-deep focus-visible:outline-none focus-visible:ring-[2.5px] focus-visible:ring-ember focus-visible:ring-offset-2 [&::-webkit-details-marker]:hidden">
+              <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between rounded-organic-sm py-5 text-left font-display text-xl font-normal text-ink transition-colors hover:text-cobalt-deep focus-visible:outline-none focus-visible:ring-[2.5px] focus-visible:ring-cobalt focus-visible:ring-offset-2 [&::-webkit-details-marker]:hidden">
                 <span className="min-w-0">Isn’t this just more screen time?</span>
                 <svg
-                  className="ml-4 h-5 w-5 flex-shrink-0 text-ember transition-transform group-open:rotate-180"
+                  className="ml-4 h-5 w-5 flex-shrink-0 text-cobalt transition-transform group-open:rotate-180"
                   fill="none"
                   viewBox="0 0 24 24"
                   stroke="currentColor"
@@ -1272,7 +1268,7 @@ function En() {
                   It’s creating, not consuming. Kids build real projects that work and can be shared at{' '}
                   <Link
                     to="/blog/demo-day-builder-showcase"
-                    className="font-bold text-ember-deep underline underline-offset-2 transition-colors hover:text-ember-hover"
+                    className="font-bold text-cobalt-deep underline underline-offset-2 transition-colors hover:text-cobalt-hover"
                   >
                     Demo Day
                   </Link>
@@ -1281,10 +1277,10 @@ function En() {
               </div>
             </details>
             <details className="group border-t border-ink/15 first:border-t-0">
-              <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between rounded-organic-sm py-5 text-left font-display text-xl font-normal text-ink transition-colors hover:text-ember-deep focus-visible:outline-none focus-visible:ring-[2.5px] focus-visible:ring-ember focus-visible:ring-offset-2 [&::-webkit-details-marker]:hidden">
+              <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between rounded-organic-sm py-5 text-left font-display text-xl font-normal text-ink transition-colors hover:text-cobalt-deep focus-visible:outline-none focus-visible:ring-[2.5px] focus-visible:ring-cobalt focus-visible:ring-offset-2 [&::-webkit-details-marker]:hidden">
                 <span className="min-w-0">When’s the next cohort, and is there a summer option?</span>
                 <svg
-                  className="ml-4 h-5 w-5 flex-shrink-0 text-ember transition-transform group-open:rotate-180"
+                  className="ml-4 h-5 w-5 flex-shrink-0 text-cobalt transition-transform group-open:rotate-180"
                   fill="none"
                   viewBox="0 0 24 24"
                   stroke="currentColor"
@@ -1298,7 +1294,7 @@ function En() {
                   Online AI Labs are coming soon. For summer,{' '}
                   <Link
                     to="/ai-summer-camp-alicante"
-                    className="font-bold text-ember-deep underline underline-offset-2 transition-colors hover:text-ember-hover"
+                    className="font-bold text-cobalt-deep underline underline-offset-2 transition-colors hover:text-cobalt-hover"
                   >
                     camps
                   </Link>{' '}
@@ -1317,7 +1313,7 @@ function Es() {
   return (
     <main>
       <section className="mt-[var(--header-h)] px-6 pt-12 pb-12 bg-paper">
-        <div className="max-w-3xl mx-auto">
+        <div className="max-w-6xl mx-auto page-column">
           <h1 className="font-display font-normal text-4xl md:text-5xl lg:text-6xl mb-3">
             Robótica vs IA para Niños:
             <br className="hidden md:block" /> ¿Cuál Elegir?
@@ -1333,8 +1329,8 @@ function Es() {
           </div>
         </div>
       </section>
-      <section className="relative  py-14 md:py-20 px-5 md:px-6 bg-linen text-ink border-y border-ink/15 ">
-        <div className="relative z-10 max-w-3xl mx-auto">
+      <section className="relative  py-14 md:py-20 px-5 md:px-6 bg-mist text-ink border-y border-ink/15 ">
+        <div className="relative z-10 max-w-6xl mx-auto page-column">
           <h2 className="font-display font-normal text-2xl md:text-3xl mb-6">Comparativa rápida</h2>
           <div className="overflow-x-auto -mx-6 px-6">
             <table className="w-full border-collapse overflow-hidden text-sm md:text-base">
@@ -1343,11 +1339,11 @@ function Es() {
                 <tr>
                   <th
                     scope="col"
-                    className="text-left p-4 font-semibold text-ink-3 bg-linen border-b border-ink/15 w-1/4"
+                    className="text-left p-4 font-semibold text-ink-3 bg-mist border-b border-ink/15 w-1/4"
                   />
                   <th
                     scope="col"
-                    className="text-left p-4 font-semibold text-ink-2 bg-linen border-b border-ink/15 w-[37.5%]"
+                    className="text-left p-4 font-semibold text-ink-2 bg-mist border-b border-ink/15 w-[37.5%]"
                   >
                     Robótica
                   </th>
@@ -1361,28 +1357,28 @@ function Es() {
               </thead>
               <tbody>
                 <tr className="border-b border-ink/10">
-                  <th scope="row" className="p-4 font-medium text-ink-2 bg-linen text-left">
+                  <th scope="row" className="p-4 font-medium text-ink-2 bg-mist text-left">
                     Qué construyen
                   </th>
                   <td className="p-4 text-ink-3 bg-white">Robots con kits</td>
                   <td className="p-4 text-ink bg-butter/50 font-semibold">Proyectos reales que funcionan</td>
                 </tr>
                 <tr className="border-b border-ink/10">
-                  <th scope="row" className="p-4 font-medium text-ink-2 bg-linen text-left">
+                  <th scope="row" className="p-4 font-medium text-ink-2 bg-mist text-left">
                     Qué aprenden
                   </th>
                   <td className="p-4 text-ink-3 bg-white">Ensamblar y programar hardware</td>
                   <td className="p-4 text-ink bg-butter/50 font-semibold">Planificar y dirigir máquinas</td>
                 </tr>
                 <tr className="border-b border-ink/10">
-                  <th scope="row" className="p-4 font-medium text-ink-2 bg-linen text-left">
+                  <th scope="row" className="p-4 font-medium text-ink-2 bg-mist text-left">
                     Qué se llevan a casa
                   </th>
                   <td className="p-4 text-ink-3 bg-white">La experiencia</td>
                   <td className="p-4 text-ink bg-butter/50 font-semibold">Productos propios</td>
                 </tr>
                 <tr className="">
-                  <th scope="row" className="p-4 font-medium text-ink-2 bg-linen text-left">
+                  <th scope="row" className="p-4 font-medium text-ink-2 bg-mist text-left">
                     Se aplica a
                   </th>
                   <td className="p-4 text-ink-3 bg-white">Ingeniería</td>
@@ -1394,13 +1390,13 @@ function Es() {
         </div>
       </section>
       <section className="relative  py-14 md:py-20 px-5 md:px-6 bg-paper text-ink  ">
-        <div className="relative z-10 max-w-3xl mx-auto">
+        <div className="relative z-10 max-w-6xl mx-auto page-column">
           <h2 className="font-display font-normal text-2xl md:text-3xl mb-2">Qué construyen en AI Makers Lab</h2>
           <p className="mb-8 text-ink-3">Campamento piloto. Cero experiencia previa. 5 sesiones.</p>
           <div className="grid md:grid-cols-3 gap-6">
             <Link
               to="/es/proyectos/pixel-palace"
-              className="group relative aspect-[3/4] md:aspect-[4/5] rounded-organic-lg overflow-hidden shadow-[inset_0_0_0_2px_rgba(22,17,14,0.42)] transition-transform duration-150 hover:-translate-y-1"
+              className="group relative aspect-[3/4] md:aspect-[4/5] rounded-organic-lg overflow-hidden shadow-[inset_0_0_0_2px_rgba(18,23,29,0.42)] transition-transform duration-150 hover:-translate-y-1"
             >
               <img
                 src="/mini-camp/optimized/palace-background-card.webp"
@@ -1411,7 +1407,7 @@ function Es() {
                 decoding="async"
                 sizes="(min-width: 768px) 33vw, 100vw"
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-plum/85 via-plum/40 to-transparent" />
+              <div className="absolute inset-0 bg-gradient-to-t from-night/85 via-night/40 to-transparent" />
               <div className="absolute bottom-0 left-0 right-0 p-5 text-paper">
                 <h3 className="mb-1 font-display text-xl font-normal">Pixel Palace</h3>
                 <p className="text-paper/90 text-sm mb-1">Un arcade retro con 6 juegos</p>
@@ -1420,7 +1416,7 @@ function Es() {
             </Link>
             <Link
               to="/es/proyectos/shadowlight"
-              className="group relative aspect-[3/4] md:aspect-[4/5] rounded-organic-lg overflow-hidden shadow-[inset_0_0_0_2px_rgba(22,17,14,0.42)] transition-transform duration-150 hover:-translate-y-1"
+              className="group relative aspect-[3/4] md:aspect-[4/5] rounded-organic-lg overflow-hidden shadow-[inset_0_0_0_2px_rgba(18,23,29,0.42)] transition-transform duration-150 hover:-translate-y-1"
             >
               <img
                 src="/mini-camp/optimized/shadowlight-cover-card.webp"
@@ -1431,7 +1427,7 @@ function Es() {
                 decoding="async"
                 sizes="(min-width: 768px) 33vw, 100vw"
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-plum/85 via-plum/40 to-transparent" />
+              <div className="absolute inset-0 bg-gradient-to-t from-night/85 via-night/40 to-transparent" />
               <div className="absolute bottom-0 left-0 right-0 p-5 text-paper">
                 <h3 className="mb-1 font-display text-xl font-normal">ShadowLight</h3>
                 <p className="text-paper/90 text-sm mb-1">Un cómic de superhéroes completo</p>
@@ -1440,7 +1436,7 @@ function Es() {
             </Link>
             <Link
               to="/es/proyectos/halloween"
-              className="group relative aspect-[3/4] md:aspect-[4/5] rounded-organic-lg overflow-hidden shadow-[inset_0_0_0_2px_rgba(22,17,14,0.42)] transition-transform duration-150 hover:-translate-y-1"
+              className="group relative aspect-[3/4] md:aspect-[4/5] rounded-organic-lg overflow-hidden shadow-[inset_0_0_0_2px_rgba(18,23,29,0.42)] transition-transform duration-150 hover:-translate-y-1"
             >
               <img
                 src="/mini-camp/optimized/halloween-cover-card.webp"
@@ -1451,7 +1447,7 @@ function Es() {
                 decoding="async"
                 sizes="(min-width: 768px) 33vw, 100vw"
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-plum/85 via-plum/40 to-transparent" />
+              <div className="absolute inset-0 bg-gradient-to-t from-night/85 via-night/40 to-transparent" />
               <div className="absolute bottom-0 left-0 right-0 p-5 text-paper">
                 <h3 className="mb-1 font-display text-xl font-normal">Halloween House</h3>
                 <p className="text-paper/90 text-sm mb-1">Una novela de misterio de 7 capítulos</p>
@@ -1461,12 +1457,7 @@ function Es() {
           </div>
           <p className="mt-6 text-center text-sm text-ink-3">Ninguno sabía programar antes de empezar.</p>
           <div className="mt-10 text-center">
-            <a
-              href="#contact"
-              className="inline-flex items-center justify-center gap-2 font-sans font-extrabold transition-[background-color,transform,box-shadow] duration-150 text-center focus-visible:outline-none focus-visible:ring-[2.5px] focus-visible:ring-ember focus-visible:ring-offset-2 px-6 py-3.5 text-base rounded-cut bg-ember text-white shadow-[inset_0_0_0_2.5px_#16110E,0_5px_0_#8A2C07] hover:bg-ember-hover hover:translate-y-[3px] hover:shadow-[inset_0_0_0_2.5px_#16110E,0_2px_0_#8A2C07] active:translate-y-[3px] active:shadow-[inset_0_0_0_2.5px_#16110E,0_2px_0_#8A2C07] "
-            >
-              Apúntate
-            </a>
+            <Button href="#contact">Apúntate</Button>
             <p className="mt-3 text-sm font-medium text-ink-3">
               Labs online, próximamente · Los campamentos vuelven en 2027
             </p>
@@ -1474,7 +1465,7 @@ function Es() {
         </div>
       </section>
       <section className="relative  py-14 md:py-20 px-5 md:px-6 bg-paper text-ink  ">
-        <div className="relative z-10 max-w-5xl mx-auto">
+        <div className="relative z-10 max-w-6xl mx-auto">
           <header className="text-center">
             <h2 className="font-display font-normal text-2xl md:text-3xl ">Lo que dicen las familias</h2>
             <div className="mb-8 mt-4 flex justify-center">
@@ -1489,8 +1480,8 @@ function Es() {
                     className="h-[22px] w-[22px]"
                     style={{ transform: 'rotate(-2deg)' }}
                     viewBox="0 0 24 24"
-                    fill="#FFC93D"
-                    stroke="#16110E"
+                    fill="#ffd23f"
+                    stroke="#12171d"
                     strokeWidth="1.7"
                     strokeLinejoin="round"
                     strokeLinecap="round"
@@ -1502,8 +1493,8 @@ function Es() {
                     className="h-[22px] w-[22px]"
                     style={{ transform: 'rotate(1.5deg)' }}
                     viewBox="0 0 24 24"
-                    fill="#FFC93D"
-                    stroke="#16110E"
+                    fill="#ffd23f"
+                    stroke="#12171d"
                     strokeWidth="1.7"
                     strokeLinejoin="round"
                     strokeLinecap="round"
@@ -1515,8 +1506,8 @@ function Es() {
                     className="h-[22px] w-[22px]"
                     style={{ transform: 'rotate(-0.5deg)' }}
                     viewBox="0 0 24 24"
-                    fill="#FFC93D"
-                    stroke="#16110E"
+                    fill="#ffd23f"
+                    stroke="#12171d"
                     strokeWidth="1.7"
                     strokeLinejoin="round"
                     strokeLinecap="round"
@@ -1528,8 +1519,8 @@ function Es() {
                     className="h-[22px] w-[22px]"
                     style={{ transform: 'rotate(2deg)' }}
                     viewBox="0 0 24 24"
-                    fill="#FFC93D"
-                    stroke="#16110E"
+                    fill="#ffd23f"
+                    stroke="#12171d"
                     strokeWidth="1.7"
                     strokeLinejoin="round"
                     strokeLinecap="round"
@@ -1541,8 +1532,8 @@ function Es() {
                     className="h-[22px] w-[22px]"
                     style={{ transform: 'rotate(-1.5deg)' }}
                     viewBox="0 0 24 24"
-                    fill="#FFC93D"
-                    stroke="#16110E"
+                    fill="#ffd23f"
+                    stroke="#12171d"
                     strokeWidth="1.7"
                     strokeLinejoin="round"
                     strokeLinecap="round"
@@ -1669,8 +1660,8 @@ function Es() {
           </div>
         </div>
       </section>
-      <section className="relative  py-10 px-5 md:px-6 bg-plum-deep text-paper  text-center">
-        <div className="relative z-10 max-w-2xl mx-auto">
+      <section className="relative  py-10 px-5 md:px-6 bg-night-deep text-paper  text-center">
+        <div className="relative z-10 max-w-6xl mx-auto page-column page-column--narrow">
           <p className="text-xl md:text-2xl font-bold text-paper leading-snug">
             La IA no reemplaza a la robótica. La incluye.
           </p>
@@ -1680,7 +1671,7 @@ function Es() {
         </div>
       </section>
       <section className="relative  py-14 md:py-20 px-5 md:px-6 bg-paper text-ink  border-b border-ink/15">
-        <div className="relative z-10 max-w-3xl mx-auto">
+        <div className="relative z-10 max-w-6xl mx-auto page-column">
           <h2 className="font-display font-normal text-2xl md:text-3xl mb-8">Por qué la IA es la base</h2>
           <div>
             <h3 className="font-display font-normal text-xl mb-2">Una ventaja que empieza ahora</h3>
@@ -1849,14 +1840,14 @@ function Es() {
         </div>
       </section>
       <section className="relative  py-14 md:py-20 px-5 md:px-6 bg-paper text-ink border-y border-ink/15 ">
-        <div className="relative z-10 max-w-3xl mx-auto">
+        <div className="relative z-10 max-w-6xl mx-auto page-column">
           <h2 className="font-display font-normal text-2xl md:text-3xl mb-6">Preguntas frecuentes</h2>
           <div className="rounded-organic-lg bg-white px-5 text-ink shadow-stroke md:px-6">
             <details className="group border-t border-ink/15 first:border-t-0">
-              <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between rounded-organic-sm py-5 text-left font-display text-xl font-normal text-ink transition-colors hover:text-ember-deep focus-visible:outline-none focus-visible:ring-[2.5px] focus-visible:ring-ember focus-visible:ring-offset-2 [&::-webkit-details-marker]:hidden">
+              <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between rounded-organic-sm py-5 text-left font-display text-xl font-normal text-ink transition-colors hover:text-cobalt-deep focus-visible:outline-none focus-visible:ring-[2.5px] focus-visible:ring-cobalt focus-visible:ring-offset-2 [&::-webkit-details-marker]:hidden">
                 <span className="min-w-0">¿A qué edad pueden empezar con IA?</span>
                 <svg
-                  className="ml-4 h-5 w-5 flex-shrink-0 text-ember transition-transform group-open:rotate-180"
+                  className="ml-4 h-5 w-5 flex-shrink-0 text-cobalt transition-transform group-open:rotate-180"
                   fill="none"
                   viewBox="0 0 24 24"
                   stroke="currentColor"
@@ -1873,10 +1864,10 @@ function Es() {
               </div>
             </details>
             <details className="group border-t border-ink/15 first:border-t-0">
-              <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between rounded-organic-sm py-5 text-left font-display text-xl font-normal text-ink transition-colors hover:text-ember-deep focus-visible:outline-none focus-visible:ring-[2.5px] focus-visible:ring-ember focus-visible:ring-offset-2 [&::-webkit-details-marker]:hidden">
+              <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between rounded-organic-sm py-5 text-left font-display text-xl font-normal text-ink transition-colors hover:text-cobalt-deep focus-visible:outline-none focus-visible:ring-[2.5px] focus-visible:ring-cobalt focus-visible:ring-offset-2 [&::-webkit-details-marker]:hidden">
                 <span className="min-w-0">¿Necesitan saber programar?</span>
                 <svg
-                  className="ml-4 h-5 w-5 flex-shrink-0 text-ember transition-transform group-open:rotate-180"
+                  className="ml-4 h-5 w-5 flex-shrink-0 text-cobalt transition-transform group-open:rotate-180"
                   fill="none"
                   viewBox="0 0 24 24"
                   stroke="currentColor"
@@ -1893,10 +1884,10 @@ function Es() {
               </div>
             </details>
             <details className="group border-t border-ink/15 first:border-t-0">
-              <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between rounded-organic-sm py-5 text-left font-display text-xl font-normal text-ink transition-colors hover:text-ember-deep focus-visible:outline-none focus-visible:ring-[2.5px] focus-visible:ring-ember focus-visible:ring-offset-2 [&::-webkit-details-marker]:hidden">
+              <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between rounded-organic-sm py-5 text-left font-display text-xl font-normal text-ink transition-colors hover:text-cobalt-deep focus-visible:outline-none focus-visible:ring-[2.5px] focus-visible:ring-cobalt focus-visible:ring-offset-2 [&::-webkit-details-marker]:hidden">
                 <span className="min-w-0">¿Es la IA segura para niños?</span>
                 <svg
-                  className="ml-4 h-5 w-5 flex-shrink-0 text-ember transition-transform group-open:rotate-180"
+                  className="ml-4 h-5 w-5 flex-shrink-0 text-cobalt transition-transform group-open:rotate-180"
                   fill="none"
                   viewBox="0 0 24 24"
                   stroke="currentColor"
@@ -1913,10 +1904,10 @@ function Es() {
               </div>
             </details>
             <details className="group border-t border-ink/15 first:border-t-0">
-              <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between rounded-organic-sm py-5 text-left font-display text-xl font-normal text-ink transition-colors hover:text-ember-deep focus-visible:outline-none focus-visible:ring-[2.5px] focus-visible:ring-ember focus-visible:ring-offset-2 [&::-webkit-details-marker]:hidden">
+              <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between rounded-organic-sm py-5 text-left font-display text-xl font-normal text-ink transition-colors hover:text-cobalt-deep focus-visible:outline-none focus-visible:ring-[2.5px] focus-visible:ring-cobalt focus-visible:ring-offset-2 [&::-webkit-details-marker]:hidden">
                 <span className="min-w-0">¿Pueden hacer robótica e IA a la vez?</span>
                 <svg
-                  className="ml-4 h-5 w-5 flex-shrink-0 text-ember transition-transform group-open:rotate-180"
+                  className="ml-4 h-5 w-5 flex-shrink-0 text-cobalt transition-transform group-open:rotate-180"
                   fill="none"
                   viewBox="0 0 24 24"
                   stroke="currentColor"
@@ -1933,10 +1924,10 @@ function Es() {
               </div>
             </details>
             <details className="group border-t border-ink/15 first:border-t-0">
-              <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between rounded-organic-sm py-5 text-left font-display text-xl font-normal text-ink transition-colors hover:text-ember-deep focus-visible:outline-none focus-visible:ring-[2.5px] focus-visible:ring-ember focus-visible:ring-offset-2 [&::-webkit-details-marker]:hidden">
+              <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between rounded-organic-sm py-5 text-left font-display text-xl font-normal text-ink transition-colors hover:text-cobalt-deep focus-visible:outline-none focus-visible:ring-[2.5px] focus-visible:ring-cobalt focus-visible:ring-offset-2 [&::-webkit-details-marker]:hidden">
                 <span className="min-w-0">¿Qué herramientas usan?</span>
                 <svg
-                  className="ml-4 h-5 w-5 flex-shrink-0 text-ember transition-transform group-open:rotate-180"
+                  className="ml-4 h-5 w-5 flex-shrink-0 text-cobalt transition-transform group-open:rotate-180"
                   fill="none"
                   viewBox="0 0 24 24"
                   stroke="currentColor"
@@ -1954,10 +1945,10 @@ function Es() {
               </div>
             </details>
             <details className="group border-t border-ink/15 first:border-t-0">
-              <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between rounded-organic-sm py-5 text-left font-display text-xl font-normal text-ink transition-colors hover:text-ember-deep focus-visible:outline-none focus-visible:ring-[2.5px] focus-visible:ring-ember focus-visible:ring-offset-2 [&::-webkit-details-marker]:hidden">
+              <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between rounded-organic-sm py-5 text-left font-display text-xl font-normal text-ink transition-colors hover:text-cobalt-deep focus-visible:outline-none focus-visible:ring-[2.5px] focus-visible:ring-cobalt focus-visible:ring-offset-2 [&::-webkit-details-marker]:hidden">
                 <span className="min-w-0">¿Cuánto cuesta?</span>
                 <svg
-                  className="ml-4 h-5 w-5 flex-shrink-0 text-ember transition-transform group-open:rotate-180"
+                  className="ml-4 h-5 w-5 flex-shrink-0 text-cobalt transition-transform group-open:rotate-180"
                   fill="none"
                   viewBox="0 0 24 24"
                   stroke="currentColor"
@@ -1971,7 +1962,7 @@ function Es() {
                   Cada{' '}
                   <Link
                     to="/es/colegios"
-                    className="font-bold text-ember-deep underline underline-offset-2 transition-colors hover:text-ember-hover"
+                    className="font-bold text-cobalt-deep underline underline-offset-2 transition-colors hover:text-cobalt-hover"
                   >
                     colegio colaborador
                   </Link>{' '}
@@ -1980,10 +1971,10 @@ function Es() {
               </div>
             </details>
             <details className="group border-t border-ink/15 first:border-t-0">
-              <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between rounded-organic-sm py-5 text-left font-display text-xl font-normal text-ink transition-colors hover:text-ember-deep focus-visible:outline-none focus-visible:ring-[2.5px] focus-visible:ring-ember focus-visible:ring-offset-2 [&::-webkit-details-marker]:hidden">
+              <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between rounded-organic-sm py-5 text-left font-display text-xl font-normal text-ink transition-colors hover:text-cobalt-deep focus-visible:outline-none focus-visible:ring-[2.5px] focus-visible:ring-cobalt focus-visible:ring-offset-2 [&::-webkit-details-marker]:hidden">
                 <span className="min-w-0">¿Qué pasa cuando cambian las herramientas de IA?</span>
                 <svg
-                  className="ml-4 h-5 w-5 flex-shrink-0 text-ember transition-transform group-open:rotate-180"
+                  className="ml-4 h-5 w-5 flex-shrink-0 text-cobalt transition-transform group-open:rotate-180"
                   fill="none"
                   viewBox="0 0 24 24"
                   stroke="currentColor"
@@ -2000,10 +1991,10 @@ function Es() {
               </div>
             </details>
             <details className="group border-t border-ink/15 first:border-t-0">
-              <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between rounded-organic-sm py-5 text-left font-display text-xl font-normal text-ink transition-colors hover:text-ember-deep focus-visible:outline-none focus-visible:ring-[2.5px] focus-visible:ring-ember focus-visible:ring-offset-2 [&::-webkit-details-marker]:hidden">
+              <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between rounded-organic-sm py-5 text-left font-display text-xl font-normal text-ink transition-colors hover:text-cobalt-deep focus-visible:outline-none focus-visible:ring-[2.5px] focus-visible:ring-cobalt focus-visible:ring-offset-2 [&::-webkit-details-marker]:hidden">
                 <span className="min-w-0">¿No es solo más tiempo de pantalla?</span>
                 <svg
-                  className="ml-4 h-5 w-5 flex-shrink-0 text-ember transition-transform group-open:rotate-180"
+                  className="ml-4 h-5 w-5 flex-shrink-0 text-cobalt transition-transform group-open:rotate-180"
                   fill="none"
                   viewBox="0 0 24 24"
                   stroke="currentColor"
@@ -2017,7 +2008,7 @@ function Es() {
                   Es crear, no consumir. Los niños construyen proyectos reales que funcionan y se pueden compartir en{' '}
                   <Link
                     to="/es/blog/demo-day-constructores"
-                    className="font-bold text-ember-deep underline underline-offset-2 transition-colors hover:text-ember-hover"
+                    className="font-bold text-cobalt-deep underline underline-offset-2 transition-colors hover:text-cobalt-hover"
                   >
                     Demo Day
                   </Link>
@@ -2026,10 +2017,10 @@ function Es() {
               </div>
             </details>
             <details className="group border-t border-ink/15 first:border-t-0">
-              <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between rounded-organic-sm py-5 text-left font-display text-xl font-normal text-ink transition-colors hover:text-ember-deep focus-visible:outline-none focus-visible:ring-[2.5px] focus-visible:ring-ember focus-visible:ring-offset-2 [&::-webkit-details-marker]:hidden">
+              <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between rounded-organic-sm py-5 text-left font-display text-xl font-normal text-ink transition-colors hover:text-cobalt-deep focus-visible:outline-none focus-visible:ring-[2.5px] focus-visible:ring-cobalt focus-visible:ring-offset-2 [&::-webkit-details-marker]:hidden">
                 <span className="min-w-0">¿Cuándo empieza el próximo grupo, y hay opción de verano?</span>
                 <svg
-                  className="ml-4 h-5 w-5 flex-shrink-0 text-ember transition-transform group-open:rotate-180"
+                  className="ml-4 h-5 w-5 flex-shrink-0 text-cobalt transition-transform group-open:rotate-180"
                   fill="none"
                   viewBox="0 0 24 24"
                   stroke="currentColor"
@@ -2043,7 +2034,7 @@ function Es() {
                   Los Labs de IA online llegan pronto. En verano, los{' '}
                   <Link
                     to="/es/campamento-ia-alicante"
-                    className="font-bold text-ember-deep underline underline-offset-2 transition-colors hover:text-ember-hover"
+                    className="font-bold text-cobalt-deep underline underline-offset-2 transition-colors hover:text-cobalt-hover"
                   >
                     campamentos
                   </Link>{' '}

@@ -67,7 +67,7 @@ function strokePath(width: number, height: number, seed: number, thickness: numb
   return `M ${edge(-1, false)} L ${edge(1, true)} Z`
 }
 
-export default function DrawnUnderline({ hostSelector, signature, color = '#FFC93D' }: DrawnUnderlineProps) {
+export default function DrawnUnderline({ hostSelector, signature, color = '#ffd23f' }: DrawnUnderlineProps) {
   const [boxes, setBoxes] = useState<LineBox[]>([])
   const [thickness, setThickness] = useState(14)
   const [fontSize, setFontSize] = useState(58)

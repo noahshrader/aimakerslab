@@ -48,11 +48,11 @@ const TOAST_MS = 1500
 const IFRAME_ALLOW = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope'
 
 const FOCUS_RING = 'focus-visible:outline-none focus-visible:shadow-[inset_0_0_0_2.5px_#FF6B5B]'
-const CLOSE_CLASS = `inline-flex h-11 w-11 shrink-0 items-center justify-center justify-self-start rounded-organic-sm text-paper/80 shadow-[inset_0_0_0_2px_rgba(253,246,227,0.28)] transition-colors duration-150 hover:bg-paper/10 hover:text-paper focus-visible:text-paper ${FOCUS_RING}`
-const STEP_CLASS = `inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-organic-sm bg-plum-deep text-paper/80 shadow-[inset_0_0_0_2px_rgba(253,246,227,0.28)] transition-colors duration-150 hover:bg-plum-hi hover:text-paper focus-visible:text-paper ${FOCUS_RING}`
+const CLOSE_CLASS = `inline-flex h-11 w-11 shrink-0 items-center justify-center justify-self-start rounded-organic-sm text-paper/80 shadow-[inset_0_0_0_2px_rgba(255,253,247,0.28)] transition-colors duration-150 hover:bg-paper/10 hover:text-paper focus-visible:text-paper ${FOCUS_RING}`
+const STEP_CLASS = `inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-organic-sm bg-night-deep text-paper/80 shadow-[inset_0_0_0_2px_rgba(255,253,247,0.28)] transition-colors duration-150 hover:bg-night-hi hover:text-paper focus-visible:text-paper ${FOCUS_RING}`
 const CREDIT_CLASS = `rounded-organic-sm px-1 font-display text-base font-bold text-paper transition-colors duration-150 ${FOCUS_RING}`
 const SHARE_CLASS =
-  'inline-flex h-11 items-center gap-2 rounded-cut bg-highlighter px-3 font-sans font-extrabold text-ink shadow-[inset_0_0_0_2.5px_#16110E,0_5px_0_#A87F10] transition-[background-color,transform,box-shadow] duration-150 hover:bg-highlighter-hover hover:translate-y-[3px] hover:shadow-[inset_0_0_0_2.5px_#16110E,0_2px_0_#A87F10] active:translate-y-[3px] active:shadow-[inset_0_0_0_2.5px_#16110E,0_2px_0_#A87F10] focus-visible:outline-none focus-visible:shadow-[inset_0_0_0_2.5px_#FF6B5B,0_5px_0_#A87F10] sm:px-4'
+  'inline-flex h-11 items-center gap-2 rounded-cut bg-sun px-3 font-sans font-extrabold text-ink shadow-[inset_0_0_0_2.5px_#12171d,0_5px_0_#a98300] transition-[background-color,transform,box-shadow] duration-150 hover:bg-sun-hover hover:translate-y-[3px] hover:shadow-[inset_0_0_0_2.5px_#12171d,0_2px_0_#a98300] active:translate-y-[3px] active:shadow-[inset_0_0_0_2.5px_#12171d,0_2px_0_#a98300] focus-visible:outline-none focus-visible:shadow-[inset_0_0_0_2.5px_#FF6B5B,0_5px_0_#a98300] sm:px-4'
 
 function PlayerContent({
   project,
@@ -70,7 +70,7 @@ function PlayerContent({
   return (
     <>
       {!loaded && (
-        <div className="absolute inset-0 flex items-center justify-center bg-plum">
+        <div className="absolute inset-0 flex items-center justify-center bg-night">
           <div className="text-center">
             <img
               src="/design/logo-bulb-paper.png"
@@ -162,12 +162,12 @@ export default function ProjectViewer({ project, lang }: ProjectViewerProps) {
     })
 
   return (
-    <div className="fixed inset-0 z-50 flex flex-col bg-plum-deep" style={{ paddingTop: 'env(safe-area-inset-top)' }}>
+    <div className="fixed inset-0 z-50 flex flex-col bg-night-deep" style={{ paddingTop: 'env(safe-area-inset-top)' }}>
       <div className="flex-1 relative min-h-0">
         <PlayerContent project={project} loaded={loaded} onLoad={() => setLoaded(true)} loadingLabel={copy.loading} />
       </div>
       <div
-        className="relative flex-shrink-0 bg-plum text-sm text-paper shadow-[inset_0_1px_0_rgba(253,246,227,0.32)]"
+        className="relative flex-shrink-0 bg-night text-sm text-paper shadow-[inset_0_1px_0_rgba(255,253,247,0.32)]"
         style={{ paddingBottom: 'max(8px, env(safe-area-inset-bottom))' }}
       >
         <div className="grid min-h-[56px] w-full grid-cols-[1fr_auto_1fr] items-center gap-2 px-3 py-1.5 sm:gap-3 sm:px-4">
@@ -228,7 +228,7 @@ export default function ProjectViewer({ project, lang }: ProjectViewerProps) {
         </div>
         <span
           role="status"
-          className={`pointer-events-none absolute bottom-full right-4 mb-2 rounded-cut bg-butter px-3 py-1.5 font-mono text-xs font-semibold uppercase tracking-[0.12em] text-ink shadow-[inset_0_0_0_2px_#16110E,0_4px_0_rgba(22,17,14,0.35)] transition-opacity ${toast ? 'opacity-100' : 'opacity-0'}`}
+          className={`pointer-events-none absolute bottom-full right-4 mb-2 rounded-cut bg-butter px-3 py-1.5 font-mono text-xs font-semibold uppercase tracking-[0.12em] text-ink shadow-[inset_0_0_0_2px_#12171d,0_4px_0_rgba(18,23,29,0.35)] transition-opacity ${toast ? 'opacity-100' : 'opacity-0'}`}
         >
           {copy.copied}
         </span>

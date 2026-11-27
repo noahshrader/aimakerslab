@@ -25,7 +25,7 @@ export default function DemoDayCard({ project, lang, showLabel = true }: DemoDay
     <Link
       to={`${projectPath(lang, project.slug)}?from=demo-day`}
       onClick={rememberScroll}
-      className="group relative block aspect-[4/3] rounded-organic-lg overflow-hidden shadow-[inset_0_0_0_2px_rgba(22,17,14,0.42)] transition-transform duration-150 hover:-translate-y-1"
+      className="group relative block aspect-[4/3] rounded-organic-lg overflow-hidden shadow-[inset_0_0_0_2px_rgba(18,23,29,0.42)] transition-transform duration-150 hover:-translate-y-1"
     >
       <ProjectThumb project={project} />
       {showLabel && (

@@ -68,7 +68,7 @@ export default function DemoDay({ lang }: DemoDayProps) {
 
   return (
     <div lang={lang}>
-      <section className="relative flex flex-col items-center justify-center bg-plum-deep overflow-hidden min-h-screen">
+      <section className="relative flex flex-col items-center justify-center bg-night-deep overflow-hidden min-h-screen">
         <div className="absolute inset-0 opacity-[0.2]">
           {CAMP_PROJECTS.map((project, i) => (
             <div
@@ -114,7 +114,7 @@ export default function DemoDay({ lang }: DemoDayProps) {
       </section>
 
       <section id="stories" className="py-20 px-6 bg-paper border-t border-ink/15">
-        <div className="max-w-5xl mx-auto">
+        <div className="max-w-6xl mx-auto">
           <h2 className="mb-3 font-display text-2xl md:text-3xl font-normal text-ink">{copy.storiesTitle}</h2>
           <div className="mt-8 grid grid-cols-1 gap-6 sm:grid-cols-2">
             {STORY_PROJECTS.map((project) => (
@@ -124,8 +124,8 @@ export default function DemoDay({ lang }: DemoDayProps) {
         </div>
       </section>
 
-      <section id="showcase" className="pt-16 pb-20 px-6 bg-linen border-t border-ink/15">
-        <div className="max-w-5xl mx-auto">
+      <section id="showcase" className="pt-16 pb-20 px-6 bg-mist border-t border-ink/15">
+        <div className="max-w-6xl mx-auto">
           <h2 className="mb-6 font-display text-2xl font-normal text-ink">{copy.buildTitle}</h2>
           <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
             {SHOWCASE_PROJECTS.map((project) => (
@@ -141,7 +141,7 @@ export default function DemoDay({ lang }: DemoDayProps) {
           <p className="mb-8 text-lg leading-relaxed text-ink-2">{copy.whatsNextBody}</p>
           <a
             href="#contact"
-            className="inline-flex min-h-11 items-center justify-center rounded-cut bg-ember px-6 py-3 font-bold text-paper shadow-[inset_0_0_0_2.5px_#16110E,0_5px_0_#7C2D0A] transition-[background-color,transform,box-shadow] duration-150 hover:bg-ember-hover hover:translate-y-[3px] hover:shadow-[inset_0_0_0_2.5px_#16110E,0_2px_0_#7C2D0A] active:translate-y-[3px] active:shadow-[inset_0_0_0_2.5px_#16110E,0_2px_0_#7C2D0A]"
+            className="inline-flex min-h-11 items-center justify-center rounded-cut bg-cobalt px-6 py-3 font-bold text-paper shadow-[inset_0_0_0_2.5px_#12171d,0_5px_0_#26359a] transition-[background-color,transform,box-shadow] duration-150 hover:bg-cobalt-hover hover:translate-y-[3px] hover:shadow-[inset_0_0_0_2.5px_#12171d,0_2px_0_#26359a] active:translate-y-[3px] active:shadow-[inset_0_0_0_2.5px_#12171d,0_2px_0_#26359a]"
           >
             {copy.learnMore}
           </a>

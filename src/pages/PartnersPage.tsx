@@ -233,8 +233,8 @@ function En() {
   return (
     <main>
       <section className="mt-[var(--header-h)] bg-paper px-6 pt-12 pb-12">
-        <div className="max-w-3xl mx-auto">
-          <p className="mb-3 font-mono text-xs font-bold uppercase tracking-widest text-ember-deep">
+        <div className="max-w-6xl mx-auto page-column">
+          <p className="mb-3 font-mono text-xs font-bold uppercase tracking-widest text-cobalt-deep">
             For operators and partners
           </p>
           <h1 className="font-display font-normal text-4xl md:text-5xl lg:text-6xl mb-4">
@@ -249,9 +249,9 @@ function En() {
       </section>
       <section
         id="includes"
-        className="relative  py-14 md:py-20 px-5 md:px-6 bg-linen text-ink border-y border-ink/15 scroll-mt-28"
+        className="relative  py-14 md:py-20 px-5 md:px-6 bg-mist text-ink border-y border-ink/15 scroll-mt-28"
       >
-        <div className="relative z-10 max-w-5xl mx-auto">
+        <div className="relative z-10 max-w-6xl mx-auto">
           <h2 className="font-display font-normal text-2xl md:text-3xl mb-8 text-center">
             What a partnership includes
           </h2>
@@ -341,19 +341,19 @@ function En() {
         </div>
       </section>
       <section id="you-bring" className="relative  py-14 md:py-20 px-5 md:px-6 bg-paper text-ink  scroll-mt-28">
-        <div className="relative z-10 max-w-3xl mx-auto">
+        <div className="relative z-10 max-w-6xl mx-auto page-column">
           <h2 className="font-display font-normal text-2xl md:text-3xl mb-6">What you bring</h2>
           <ul className="space-y-3 mb-8">
             <li className="flex gap-3 text-ink-2 leading-relaxed">
-              <span className="mt-2 h-1.5 w-1.5 flex-shrink-0 rounded-full bg-ember" aria-hidden="true" />A local
+              <span className="mt-2 h-1.5 w-1.5 flex-shrink-0 rounded-full bg-cobalt" aria-hidden="true" />A local
               audience of families, or an existing academy, camp, or program
             </li>
             <li className="flex gap-3 text-ink-2 leading-relaxed">
-              <span className="mt-2 h-1.5 w-1.5 flex-shrink-0 rounded-full bg-ember" aria-hidden="true" />
+              <span className="mt-2 h-1.5 w-1.5 flex-shrink-0 rounded-full bg-cobalt" aria-hidden="true" />
               An instructor or educator we can train
             </li>
             <li className="flex gap-3 text-ink-2 leading-relaxed">
-              <span className="mt-2 h-1.5 w-1.5 flex-shrink-0 rounded-full bg-ember" aria-hidden="true" />
+              <span className="mt-2 h-1.5 w-1.5 flex-shrink-0 rounded-full bg-cobalt" aria-hidden="true" />
               Local operations: space, enrollment, and communication with families
             </li>
           </ul>
@@ -383,7 +383,7 @@ function En() {
       </section>
       <section
         id="partner-contact"
-        className="relative overflow-hidden py-14 md:py-20 px-5 md:px-6 bg-plum text-paper  scroll-mt-28"
+        className="relative overflow-hidden py-14 md:py-20 px-5 md:px-6 bg-night text-paper  scroll-mt-28"
       >
         <div className="starfield" aria-hidden="true">
           <div className="starfield-region starfield-band starfield-wide" aria-hidden="true">
@@ -396,25 +396,25 @@ function En() {
               focusable="false"
             >
               <defs>
-                <pattern id="starfield-plum-1440-20260731-35" patternUnits="userSpaceOnUse" width="1440" height="420">
+                <pattern id="starfield-night-1440-20260731-35" patternUnits="userSpaceOnUse" width="1440" height="420">
                   <path
-                    fill="#8B6A82"
+                    fill="#8394a8"
                     opacity="0.5"
                     d="M16 168h4v4h-4ZM464 72h2v2h-2ZM462 74h2v2h-2ZM464 74h2v2h-2ZM466 74h2v2h-2ZM464 76h2v2h-2ZM342 218h2v2h-2ZM146 182h2v2h-2ZM1354 256h2v2h-2ZM894 28h4v4h-4ZM1382 12h4v4h-4ZM452 100h2v2h-2ZM634 312h2v2h-2ZM630 316h2v2h-2ZM634 316h2v2h-2ZM638 316h2v2h-2ZM634 320h2v2h-2ZM12 380h4v4h-4ZM210 30h2v2h-2ZM208 32h2v2h-2ZM210 32h2v2h-2ZM212 32h2v2h-2ZM210 34h2v2h-2ZM512 172h2v2h-2ZM510 174h2v2h-2ZM512 174h2v2h-2ZM514 174h2v2h-2ZM512 176h2v2h-2ZM690 374h4v4h-4ZM72 142h4v4h-4ZM1432 390h2v2h-2ZM820 394h4v4h-4ZM330 242h4v4h-4ZM1044 64h2v2h-2ZM276 140h2v2h-2ZM312 278h4v4h-4ZM608 228h2v2h-2ZM98 106h4v4h-4ZM18 322h2v2h-2ZM16 324h2v2h-2ZM18 324h2v2h-2ZM20 324h2v2h-2ZM18 326h2v2h-2ZM1226 160h2v2h-2ZM898 374h2v2h-2ZM230 214h2v2h-2ZM228 216h2v2h-2ZM230 216h2v2h-2ZM232 216h2v2h-2ZM230 218h2v2h-2ZM10 222h2v2h-2ZM418 50h2v2h-2ZM768 128h2v2h-2ZM766 130h2v2h-2ZM768 130h2v2h-2ZM770 130h2v2h-2ZM768 132h2v2h-2ZM1066 198h2v2h-2ZM28 402h2v2h-2ZM914 264h4v4h-4ZM336 340h4v4h-4ZM510 390h4v4h-4ZM20 230h2v2h-2ZM18 232h2v2h-2ZM20 232h2v2h-2ZM22 232h2v2h-2ZM20 234h2v2h-2Z"
                   />
                   <path
-                    fill="#7A5A72"
+                    fill="#6f8197"
                     opacity="0.38"
                     d="M1246 68h4v4h-4ZM398 4h2v2h-2ZM398 424h2v2h-2ZM1344 328h2v2h-2ZM708 208h2v2h-2ZM352 110h2v2h-2ZM222 350h4v4h-4ZM196 136h2v2h-2ZM716 396h2v2h-2ZM1264 12h2v2h-2ZM1262 14h2v2h-2ZM1264 14h2v2h-2ZM1266 14h2v2h-2ZM1264 16h2v2h-2ZM266 316h4v4h-4ZM350 398h2v2h-2ZM1338 84h4v4h-4ZM1334 88h4v4h-4ZM1338 88h4v4h-4ZM1342 88h4v4h-4ZM1338 92h4v4h-4ZM152 338h2v2h-2ZM150 340h2v2h-2ZM152 340h2v2h-2ZM154 340h2v2h-2ZM152 342h2v2h-2ZM1248 188h4v4h-4ZM236 306h2v2h-2ZM232 310h2v2h-2ZM236 310h2v2h-2ZM240 310h2v2h-2ZM236 314h2v2h-2ZM1002 276h2v2h-2ZM324 246h4v4h-4ZM450 86h2v2h-2ZM448 88h2v2h-2ZM450 88h2v2h-2ZM452 88h2v2h-2ZM450 90h2v2h-2ZM726 360h2v2h-2ZM598 32h2v2h-2ZM1320 256h2v2h-2ZM1318 258h2v2h-2ZM1320 258h2v2h-2ZM1322 258h2v2h-2ZM1320 260h2v2h-2ZM1192 4h2v2h-2ZM1192 424h2v2h-2ZM1374 256h2v2h-2ZM1248 250h4v4h-4ZM82 98h4v4h-4ZM592 348h2v2h-2ZM284 332h2v2h-2ZM282 334h2v2h-2ZM284 334h2v2h-2ZM286 334h2v2h-2ZM284 336h2v2h-2ZM282 94h4v4h-4ZM1114 286h2v2h-2ZM1112 288h2v2h-2ZM1114 288h2v2h-2ZM1116 288h2v2h-2ZM1114 290h2v2h-2ZM854 304h2v2h-2ZM852 306h2v2h-2ZM854 306h2v2h-2ZM856 306h2v2h-2ZM854 308h2v2h-2ZM478 164h2v2h-2ZM324 266h2v2h-2ZM1252 24h4v4h-4ZM166 64h4v4h-4ZM50 402h2v2h-2Z"
                   />
                   <path
-                    fill="#FFC93D"
+                    fill="#ffd23f"
                     opacity="0.34"
                     d="M262 394h2v2h-2ZM260 396h2v2h-2ZM262 396h2v2h-2ZM264 396h2v2h-2ZM262 398h2v2h-2ZM1218 264h2v2h-2ZM922 346h2v2h-2ZM24 356h2v2h-2ZM708 354h2v2h-2ZM968 358h4v4h-4ZM1288 66h4v4h-4ZM728 242h2v2h-2ZM994 196h2v2h-2ZM992 198h2v2h-2ZM994 198h2v2h-2ZM996 198h2v2h-2ZM994 200h2v2h-2ZM720 96h2v2h-2ZM1012 312h2v2h-2ZM1008 316h2v2h-2ZM1012 316h2v2h-2ZM1016 316h2v2h-2ZM1012 320h2v2h-2ZM1344 44h2v2h-2ZM1342 46h2v2h-2ZM1344 46h2v2h-2ZM1346 46h2v2h-2ZM1344 48h2v2h-2ZM454 218h4v4h-4ZM546 38h4v4h-4ZM782 152h2v2h-2ZM900 234h2v2h-2ZM898 236h2v2h-2ZM900 236h2v2h-2ZM902 236h2v2h-2ZM900 238h2v2h-2Z"
                   />
                 </pattern>
               </defs>
-              <rect width="1440" height="100%" fill="url(#starfield-plum-1440-20260731-35)" />
+              <rect width="1440" height="100%" fill="url(#starfield-night-1440-20260731-35)" />
             </svg>
           </div>
           <div className="starfield-region starfield-band starfield-narrow" aria-hidden="true">
@@ -427,25 +427,25 @@ function En() {
               focusable="false"
             >
               <defs>
-                <pattern id="starfield-plum-380-20260731-9" patternUnits="userSpaceOnUse" width="380" height="420">
+                <pattern id="starfield-night-380-20260731-9" patternUnits="userSpaceOnUse" width="380" height="420">
                   <path
-                    fill="#8B6A82"
+                    fill="#8394a8"
                     opacity="0.5"
                     d="M4 168h4v4h-4ZM122 72h2v2h-2ZM120 74h2v2h-2ZM122 74h2v2h-2ZM124 74h2v2h-2ZM122 76h2v2h-2ZM90 218h2v2h-2ZM38 182h2v2h-2ZM358 256h2v2h-2ZM236 28h4v4h-4ZM364 12h4v4h-4ZM120 100h2v2h-2ZM168 312h2v2h-2ZM164 316h2v2h-2ZM168 316h2v2h-2ZM172 316h2v2h-2ZM168 320h2v2h-2Z"
                   />
                   <path
-                    fill="#7A5A72"
+                    fill="#6f8197"
                     opacity="0.38"
                     d="M330 68h4v4h-4ZM106 4h2v2h-2ZM106 424h2v2h-2ZM354 328h2v2h-2ZM186 208h2v2h-2ZM92 110h2v2h-2ZM58 350h4v4h-4ZM52 136h2v2h-2ZM190 396h2v2h-2ZM334 12h2v2h-2ZM332 14h2v2h-2ZM334 14h2v2h-2ZM336 14h2v2h-2ZM334 16h2v2h-2Z"
                   />
                   <path
-                    fill="#FFC93D"
+                    fill="#ffd23f"
                     opacity="0.34"
                     d="M70 394h2v2h-2ZM68 396h2v2h-2ZM70 396h2v2h-2ZM72 396h2v2h-2ZM70 398h2v2h-2ZM322 264h2v2h-2ZM244 346h2v2h-2ZM6 356h2v2h-2Z"
                   />
                 </pattern>
               </defs>
-              <rect width="380" height="100%" fill="url(#starfield-plum-380-20260731-9)" />
+              <rect width="380" height="100%" fill="url(#starfield-night-380-20260731-9)" />
             </svg>
           </div>
         </div>
@@ -468,26 +468,9 @@ function En() {
               <div className="flex flex-col sm:flex-row items-center justify-center gap-3">
                 <a
                   href="mailto:info@aikidsclub.org?subject=Partnering%20with%20AI%20Kids%20Club"
-                  className="inline-flex min-h-[48px] items-center justify-center rounded-cut px-6 py-3 font-bold text-paper shadow-[inset_0_0_0_2px_rgba(253,246,227,0.32)] transition-colors hover:bg-paper/10"
+                  className="inline-flex min-h-[48px] items-center justify-center rounded-cut px-6 py-3 font-bold text-paper shadow-[inset_0_0_0_2px_rgba(255,253,247,0.32)] transition-colors hover:bg-paper/10"
                 >
                   Email us
-                </a>
-                <a
-                  href="https://wa.me/34691855591"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-cut px-6 py-3 font-bold text-paper shadow-[inset_0_0_0_2px_rgba(253,246,227,0.32)] transition-colors hover:bg-paper/10"
-                >
-                  <svg
-                    viewBox="0 0 24 24"
-                    fill="currentColor"
-                    className="w-5 h-5 text-whatsapp"
-                    aria-hidden="true"
-                    focusable="false"
-                  >
-                    <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z" />
-                  </svg>
-                  WhatsApp
                 </a>
               </div>
             </div>
@@ -512,8 +495,8 @@ function Es() {
   return (
     <main>
       <section className="mt-[var(--header-h)] bg-paper px-6 pt-12 pb-12">
-        <div className="max-w-3xl mx-auto">
-          <p className="mb-3 font-mono text-xs font-bold uppercase tracking-widest text-ember-deep">
+        <div className="max-w-6xl mx-auto page-column">
+          <p className="mb-3 font-mono text-xs font-bold uppercase tracking-widest text-cobalt-deep">
             Para operadores y partners
           </p>
           <h1 className="font-display font-normal text-4xl md:text-5xl lg:text-6xl mb-4">
@@ -528,9 +511,9 @@ function Es() {
       </section>
       <section
         id="includes"
-        className="relative  py-14 md:py-20 px-5 md:px-6 bg-linen text-ink border-y border-ink/15 scroll-mt-28"
+        className="relative  py-14 md:py-20 px-5 md:px-6 bg-mist text-ink border-y border-ink/15 scroll-mt-28"
       >
-        <div className="relative z-10 max-w-5xl mx-auto">
+        <div className="relative z-10 max-w-6xl mx-auto">
           <h2 className="font-display font-normal text-2xl md:text-3xl mb-8 text-center">
             Qué incluye una colaboración
           </h2>
@@ -620,19 +603,19 @@ function Es() {
         </div>
       </section>
       <section id="you-bring" className="relative  py-14 md:py-20 px-5 md:px-6 bg-paper text-ink  scroll-mt-28">
-        <div className="relative z-10 max-w-3xl mx-auto">
+        <div className="relative z-10 max-w-6xl mx-auto page-column">
           <h2 className="font-display font-normal text-2xl md:text-3xl mb-6">Qué aportas tú</h2>
           <ul className="space-y-3 mb-8">
             <li className="flex gap-3 text-ink-2 leading-relaxed">
-              <span className="mt-2 h-1.5 w-1.5 flex-shrink-0 rounded-full bg-ember" aria-hidden="true" />
+              <span className="mt-2 h-1.5 w-1.5 flex-shrink-0 rounded-full bg-cobalt" aria-hidden="true" />
               Familias en tu zona, o una academia, campamento o programa ya en marcha
             </li>
             <li className="flex gap-3 text-ink-2 leading-relaxed">
-              <span className="mt-2 h-1.5 w-1.5 flex-shrink-0 rounded-full bg-ember" aria-hidden="true" />
+              <span className="mt-2 h-1.5 w-1.5 flex-shrink-0 rounded-full bg-cobalt" aria-hidden="true" />
               Un instructor o educador al que podamos formar
             </li>
             <li className="flex gap-3 text-ink-2 leading-relaxed">
-              <span className="mt-2 h-1.5 w-1.5 flex-shrink-0 rounded-full bg-ember" aria-hidden="true" />
+              <span className="mt-2 h-1.5 w-1.5 flex-shrink-0 rounded-full bg-cobalt" aria-hidden="true" />
               La operación local: espacio, inscripciones y comunicación con las familias
             </li>
           </ul>
@@ -663,7 +646,7 @@ function Es() {
       </section>
       <section
         id="partner-contact"
-        className="relative overflow-hidden py-14 md:py-20 px-5 md:px-6 bg-plum text-paper  scroll-mt-28"
+        className="relative overflow-hidden py-14 md:py-20 px-5 md:px-6 bg-night text-paper  scroll-mt-28"
       >
         <div className="starfield" aria-hidden="true">
           <div className="starfield-region starfield-band starfield-wide" aria-hidden="true">
@@ -676,25 +659,25 @@ function Es() {
               focusable="false"
             >
               <defs>
-                <pattern id="starfield-plum-1440-20260731-35" patternUnits="userSpaceOnUse" width="1440" height="420">
+                <pattern id="starfield-night-1440-20260731-35" patternUnits="userSpaceOnUse" width="1440" height="420">
                   <path
-                    fill="#8B6A82"
+                    fill="#8394a8"
                     opacity="0.5"
                     d="M16 168h4v4h-4ZM464 72h2v2h-2ZM462 74h2v2h-2ZM464 74h2v2h-2ZM466 74h2v2h-2ZM464 76h2v2h-2ZM342 218h2v2h-2ZM146 182h2v2h-2ZM1354 256h2v2h-2ZM894 28h4v4h-4ZM1382 12h4v4h-4ZM452 100h2v2h-2ZM634 312h2v2h-2ZM630 316h2v2h-2ZM634 316h2v2h-2ZM638 316h2v2h-2ZM634 320h2v2h-2ZM12 380h4v4h-4ZM210 30h2v2h-2ZM208 32h2v2h-2ZM210 32h2v2h-2ZM212 32h2v2h-2ZM210 34h2v2h-2ZM512 172h2v2h-2ZM510 174h2v2h-2ZM512 174h2v2h-2ZM514 174h2v2h-2ZM512 176h2v2h-2ZM690 374h4v4h-4ZM72 142h4v4h-4ZM1432 390h2v2h-2ZM820 394h4v4h-4ZM330 242h4v4h-4ZM1044 64h2v2h-2ZM276 140h2v2h-2ZM312 278h4v4h-4ZM608 228h2v2h-2ZM98 106h4v4h-4ZM18 322h2v2h-2ZM16 324h2v2h-2ZM18 324h2v2h-2ZM20 324h2v2h-2ZM18 326h2v2h-2ZM1226 160h2v2h-2ZM898 374h2v2h-2ZM230 214h2v2h-2ZM228 216h2v2h-2ZM230 216h2v2h-2ZM232 216h2v2h-2ZM230 218h2v2h-2ZM10 222h2v2h-2ZM418 50h2v2h-2ZM768 128h2v2h-2ZM766 130h2v2h-2ZM768 130h2v2h-2ZM770 130h2v2h-2ZM768 132h2v2h-2ZM1066 198h2v2h-2ZM28 402h2v2h-2ZM914 264h4v4h-4ZM336 340h4v4h-4ZM510 390h4v4h-4ZM20 230h2v2h-2ZM18 232h2v2h-2ZM20 232h2v2h-2ZM22 232h2v2h-2ZM20 234h2v2h-2Z"
                   />
                   <path
-                    fill="#7A5A72"
+                    fill="#6f8197"
                     opacity="0.38"
                     d="M1246 68h4v4h-4ZM398 4h2v2h-2ZM398 424h2v2h-2ZM1344 328h2v2h-2ZM708 208h2v2h-2ZM352 110h2v2h-2ZM222 350h4v4h-4ZM196 136h2v2h-2ZM716 396h2v2h-2ZM1264 12h2v2h-2ZM1262 14h2v2h-2ZM1264 14h2v2h-2ZM1266 14h2v2h-2ZM1264 16h2v2h-2ZM266 316h4v4h-4ZM350 398h2v2h-2ZM1338 84h4v4h-4ZM1334 88h4v4h-4ZM1338 88h4v4h-4ZM1342 88h4v4h-4ZM1338 92h4v4h-4ZM152 338h2v2h-2ZM150 340h2v2h-2ZM152 340h2v2h-2ZM154 340h2v2h-2ZM152 342h2v2h-2ZM1248 188h4v4h-4ZM236 306h2v2h-2ZM232 310h2v2h-2ZM236 310h2v2h-2ZM240 310h2v2h-2ZM236 314h2v2h-2ZM1002 276h2v2h-2ZM324 246h4v4h-4ZM450 86h2v2h-2ZM448 88h2v2h-2ZM450 88h2v2h-2ZM452 88h2v2h-2ZM450 90h2v2h-2ZM726 360h2v2h-2ZM598 32h2v2h-2ZM1320 256h2v2h-2ZM1318 258h2v2h-2ZM1320 258h2v2h-2ZM1322 258h2v2h-2ZM1320 260h2v2h-2ZM1192 4h2v2h-2ZM1192 424h2v2h-2ZM1374 256h2v2h-2ZM1248 250h4v4h-4ZM82 98h4v4h-4ZM592 348h2v2h-2ZM284 332h2v2h-2ZM282 334h2v2h-2ZM284 334h2v2h-2ZM286 334h2v2h-2ZM284 336h2v2h-2ZM282 94h4v4h-4ZM1114 286h2v2h-2ZM1112 288h2v2h-2ZM1114 288h2v2h-2ZM1116 288h2v2h-2ZM1114 290h2v2h-2ZM854 304h2v2h-2ZM852 306h2v2h-2ZM854 306h2v2h-2ZM856 306h2v2h-2ZM854 308h2v2h-2ZM478 164h2v2h-2ZM324 266h2v2h-2ZM1252 24h4v4h-4ZM166 64h4v4h-4ZM50 402h2v2h-2Z"
                   />
                   <path
-                    fill="#FFC93D"
+                    fill="#ffd23f"
                     opacity="0.34"
                     d="M262 394h2v2h-2ZM260 396h2v2h-2ZM262 396h2v2h-2ZM264 396h2v2h-2ZM262 398h2v2h-2ZM1218 264h2v2h-2ZM922 346h2v2h-2ZM24 356h2v2h-2ZM708 354h2v2h-2ZM968 358h4v4h-4ZM1288 66h4v4h-4ZM728 242h2v2h-2ZM994 196h2v2h-2ZM992 198h2v2h-2ZM994 198h2v2h-2ZM996 198h2v2h-2ZM994 200h2v2h-2ZM720 96h2v2h-2ZM1012 312h2v2h-2ZM1008 316h2v2h-2ZM1012 316h2v2h-2ZM1016 316h2v2h-2ZM1012 320h2v2h-2ZM1344 44h2v2h-2ZM1342 46h2v2h-2ZM1344 46h2v2h-2ZM1346 46h2v2h-2ZM1344 48h2v2h-2ZM454 218h4v4h-4ZM546 38h4v4h-4ZM782 152h2v2h-2ZM900 234h2v2h-2ZM898 236h2v2h-2ZM900 236h2v2h-2ZM902 236h2v2h-2ZM900 238h2v2h-2Z"
                   />
                 </pattern>
               </defs>
-              <rect width="1440" height="100%" fill="url(#starfield-plum-1440-20260731-35)" />
+              <rect width="1440" height="100%" fill="url(#starfield-night-1440-20260731-35)" />
             </svg>
           </div>
           <div className="starfield-region starfield-band starfield-narrow" aria-hidden="true">
@@ -707,25 +690,25 @@ function Es() {
               focusable="false"
             >
               <defs>
-                <pattern id="starfield-plum-380-20260731-9" patternUnits="userSpaceOnUse" width="380" height="420">
+                <pattern id="starfield-night-380-20260731-9" patternUnits="userSpaceOnUse" width="380" height="420">
                   <path
-                    fill="#8B6A82"
+                    fill="#8394a8"
                     opacity="0.5"
                     d="M4 168h4v4h-4ZM122 72h2v2h-2ZM120 74h2v2h-2ZM122 74h2v2h-2ZM124 74h2v2h-2ZM122 76h2v2h-2ZM90 218h2v2h-2ZM38 182h2v2h-2ZM358 256h2v2h-2ZM236 28h4v4h-4ZM364 12h4v4h-4ZM120 100h2v2h-2ZM168 312h2v2h-2ZM164 316h2v2h-2ZM168 316h2v2h-2ZM172 316h2v2h-2ZM168 320h2v2h-2Z"
                   />
                   <path
-                    fill="#7A5A72"
+                    fill="#6f8197"
                     opacity="0.38"
                     d="M330 68h4v4h-4ZM106 4h2v2h-2ZM106 424h2v2h-2ZM354 328h2v2h-2ZM186 208h2v2h-2ZM92 110h2v2h-2ZM58 350h4v4h-4ZM52 136h2v2h-2ZM190 396h2v2h-2ZM334 12h2v2h-2ZM332 14h2v2h-2ZM334 14h2v2h-2ZM336 14h2v2h-2ZM334 16h2v2h-2Z"
                   />
                   <path
-                    fill="#FFC93D"
+                    fill="#ffd23f"
                     opacity="0.34"
                     d="M70 394h2v2h-2ZM68 396h2v2h-2ZM70 396h2v2h-2ZM72 396h2v2h-2ZM70 398h2v2h-2ZM322 264h2v2h-2ZM244 346h2v2h-2ZM6 356h2v2h-2Z"
                   />
                 </pattern>
               </defs>
-              <rect width="380" height="100%" fill="url(#starfield-plum-380-20260731-9)" />
+              <rect width="380" height="100%" fill="url(#starfield-night-380-20260731-9)" />
             </svg>
           </div>
         </div>
@@ -747,26 +730,9 @@ function Es() {
               <div className="flex flex-col sm:flex-row items-center justify-center gap-3">
                 <a
                   href="mailto:info@aikidsclub.org?subject=Colaborar%20con%20AI%20Kids%20Club"
-                  className="inline-flex min-h-[48px] items-center justify-center rounded-cut px-6 py-3 font-bold text-paper shadow-[inset_0_0_0_2px_rgba(253,246,227,0.32)] transition-colors hover:bg-paper/10"
+                  className="inline-flex min-h-[48px] items-center justify-center rounded-cut px-6 py-3 font-bold text-paper shadow-[inset_0_0_0_2px_rgba(255,253,247,0.32)] transition-colors hover:bg-paper/10"
                 >
                   Escríbenos
-                </a>
-                <a
-                  href="https://wa.me/34691855591"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-cut px-6 py-3 font-bold text-paper shadow-[inset_0_0_0_2px_rgba(253,246,227,0.32)] transition-colors hover:bg-paper/10"
-                >
-                  <svg
-                    viewBox="0 0 24 24"
-                    fill="currentColor"
-                    className="w-5 h-5 text-whatsapp"
-                    aria-hidden="true"
-                    focusable="false"
-                  >
-                    <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z" />
-                  </svg>
-                  WhatsApp
                 </a>
               </div>
             </div>
